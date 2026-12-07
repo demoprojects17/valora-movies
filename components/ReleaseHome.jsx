@@ -305,7 +305,7 @@ export default function ReleaseHome({
       });
   };
 
-  const indicatorCount = Math.min(5, features.length);
+  const indicatorCount = Math.min(3, features.length);
   const activeIndicator = indicatorCount ? slide % indicatorCount : 0;
 
   return (

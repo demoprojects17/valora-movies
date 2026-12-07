@@ -217,12 +217,12 @@ html[data-theme="bright"] .app aside .nav.on svg {
   border-radius: 18px;
   background: linear-gradient(
     180deg,
-    rgba(19, 30, 26, 0.88) 0%,
-    rgba(11, 17, 15, 0.94) 100%
+    rgba(16, 24, 21, 0.76) 0%,
+    rgba(10, 15, 13, 0.84) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
 }
 
 .side-promo-star {
@@ -729,8 +729,8 @@ html[data-theme="bright"] .r-accent-bar {
 
 .r-trend-card {
   position: relative;
-  aspect-ratio: 16 / 10.6;
-  border-radius: 14px;
+  aspect-ratio: 16 / 11.8;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background: #101614;
@@ -770,32 +770,32 @@ html[data-theme="bright"] .r-trend-card:hover {
 .r-trend-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 10, 9, 0.18) 0%,
-    rgba(6, 10, 9, 0.04) 44%,
-    rgba(6, 10, 9, 0.88) 100%
-  );
+  background:
+    radial-gradient(90px 54px at 94% 8%, rgba(4, 8, 7, 0.62), transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(6, 10, 9, 0.14) 0%,
+      rgba(6, 10, 9, 0.02) 44%,
+      rgba(6, 10, 9, 0.88) 100%
+    );
   pointer-events: none;
   z-index: 1;
 }
 
 .r-trend-rating {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 9px;
+  right: 10px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 7px;
-  border-radius: 99px;
-  background: rgba(7, 11, 10, 0.62);
-  backdrop-filter: blur(6px);
+  padding: 0;
   color: #ffffff;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 11.5px;
+  font-weight: 700;
   line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
   pointer-events: none;
 }
 
@@ -878,7 +878,9 @@ html[data-theme="bright"] .r-trend-card:hover {
   overflow-x: auto;
   overflow-anchor: none;
   scrollbar-width: none;
-  padding: 2px 0;
+  padding: 2px 30px 2px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 91%, transparent 100%);
 }
 
 .r-genres-track::-webkit-scrollbar {
