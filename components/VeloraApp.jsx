@@ -454,7 +454,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [sort, setSort] = useState("new"),
     [modal, setModal] = useState(null),
     [pendingRemove, setPendingRemove] = useState(null),
-    [confirmLogout, setConfirmLogout] = useState(false);
+    [confirmLogout, setConfirmLogout] = useState(false),
+    [showPassword, setShowPassword] = useState(false);
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
     [searchMessage, setSearchMessage] = useState("");
@@ -760,18 +761,20 @@ export default function VeloraApp({ initialPage = "discover" }) {
           : w("Stored on this device", "შენახულია ამ მოწყობილობაზე");
   const authTitle =
     authMode === "signup"
-      ? w("Register", "რეგისტრაცია")
+      ? w("Create account", "შექმენი ანგარიში")
       : authMode === "reset"
         ? w("Reset password", "პაროლის აღდგენა")
         : authMode === "update"
           ? w("Set a new password", "ახალი პაროლის დაყენება")
-          : w("Sign In", "შესვლა");
+          : w("Welcome!", "მოგესალმები!");
   const authSubmit =
     authMode === "reset"
       ? w("Send reset link", "აღდგენის ბმულის გაგზავნა")
       : authMode === "update"
         ? w("Save new password", "ახალი პაროლის შენახვა")
-        : authTitle;
+        : authMode === "signup"
+          ? w("Sign Up", "რეგისტრაცია")
+          : w("Log In", "შესვლა");
   const navButton = (id, label) => (
     <button
       key={id}
@@ -1654,185 +1657,193 @@ export default function VeloraApp({ initialPage = "discover" }) {
         />
       )}
       <Dialog id="authDlg" open={modal === "auth"} onClose={close}>
-        <div style={headerStyle}>
-          <h3 id="authTitle" style={{ margin: 0 }}>
-            {authTitle}
-          </h3>
+        <div className="auth-card">
+          <div className="auth-wave auth-wave-tl" aria-hidden="true" />
+          <div className="auth-wave auth-wave-br" aria-hidden="true" />
           <button
             id="closeAuth"
             type="button"
-            className="x"
-            style={closeStyle}
+            className="auth-close"
+            aria-label={w("Close", "დახურვა")}
             onClick={close}
           >
-            ×
+            <Icon name="close" size={16} />
           </button>
-        </div>
-        <p className="m" id="authSub" style={{ margin: "0 0 14px" }}>
-          {authMode === "reset"
-            ? w(
-                "Enter your email to receive a password reset link.",
-                "ჩაწერეთ ელფოსტა პაროლის აღდგენის ბმულის მისაღებად.",
-              )
-            : authMode === "update"
-              ? w(
-                  "Enter your new password below.",
-                  "შეიყვანეთ თქვენი ახალი პაროლი ქვემოთ.",
-                )
-              : w(
-                  "Save your series and movies in the cloud to access them anywhere.",
-                  "შეინახეთ სერიალები და ფილმები ღრუბელში ყველა მოწყობილობიდან წვდომისთვის.",
-                )}
-        </p>
-        <div
-          className="auth-tabs"
-          id="authTabs"
-          style={{
-            display: ["signin", "signup"].includes(authMode) ? "flex" : "none",
-          }}
-        >
-          <button
-            type="button"
-            id="tabSignIn"
-            className={`tab${authMode === "signin" ? " on" : ""}`}
-            onClick={() => setAuthMode("signin")}
-          >
-            {w("Sign In", "შესვლა")}
-          </button>
-          <button
-            type="button"
-            id="tabSignUp"
-            className={`tab${authMode === "signup" ? " on" : ""}`}
-            onClick={() => setAuthMode("signup")}
-          >
-            {w("Register", "რეგისტრაცია")}
-          </button>
-        </div>
-        <form
-          id="authForm"
-          style={{ display: "flex", flexDirection: "column", gap: 10 }}
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const mode = authMode;
-            const result = await authenticate(mode, email.trim(), password);
-            if (result && (mode === "signin" || mode === "update")) {
-              close();
-              if (mode === "update") setAuthMode("signin");
-            }
-          }}
-        >
-          <div
-            id="authEmailWrap"
-            style={{ display: authMode === "update" ? "none" : "block" }}
-          >
-            <label
-              htmlFor="authEmail"
-              className="m"
-              style={{ display: "block", fontSize: 12, marginBottom: 4 }}
-            >
-              {w("Email", "ელფოსტა")}
-            </label>
-            <input
-              type="email"
-              id="authEmail"
-              required={authMode !== "update"}
-              placeholder="you@example.com"
-              style={{ width: "100%" }}
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div
-            id="authPasswordWrap"
-            style={{ display: authMode === "reset" ? "none" : "block" }}
-          >
-            <label
-              htmlFor="authPassword"
-              className="m"
-              id="authPassLabel"
-              style={{ display: "block", fontSize: 12, marginBottom: 4 }}
-            >
-              {authMode === "update"
-                ? w("New password", "ახალი პაროლი")
-                : w(
-                    "Password (at least 6 characters)",
-                    "პაროლი (მინიმუმ 6 სიმბოლო)",
-                  )}
-            </label>
-            <input
-              type="password"
-              id="authPassword"
-              required={authMode !== "reset"}
-              minLength={6}
-              placeholder="••••••••"
-              style={{ width: "100%" }}
-              autoComplete={
-                authMode === "signin" ? "current-password" : "new-password"
-              }
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <div
-              id="authForgotRow"
-              style={{
-                textAlign: "right",
-                marginTop: 4,
-                display: authMode === "signin" ? "block" : "none",
-              }}
-            >
-              <button
-                type="button"
-                id="authForgotBtn"
-                className="link"
-                style={{ fontSize: 12 }}
-                onClick={() => setAuthMode("reset")}
-              >
-                {w("Forgot password?", "დაგავიწყდათ პაროლი?")}
-              </button>
+          {["signin", "signup"].includes(authMode) && (
+            <div className="auth-switch-wrap">
+              <div className="auth-tabs" id="authTabs">
+                <button
+                  type="button"
+                  id="tabSignIn"
+                  className={`tab${authMode === "signin" ? " on" : ""}`}
+                  onClick={() => setAuthMode("signin")}
+                >
+                  <Icon name="login" size={15} />
+                  <span>{w("Login", "შესვლა")}</span>
+                </button>
+                <button
+                  type="button"
+                  id="tabSignUp"
+                  className={`tab${authMode === "signup" ? " on" : ""}`}
+                  onClick={() => setAuthMode("signup")}
+                >
+                  <Icon name="userPlus" size={15} />
+                  <span>{w("Sign Up", "რეგისტრაცია")}</span>
+                </button>
+              </div>
             </div>
+          )}
+          <div className="auth-head">
+            <h3 id="authTitle">{authTitle}</h3>
+            <p id="authSub">
+              {authMode === "reset"
+                ? w(
+                    "Enter your email to receive a password reset link.",
+                    "ჩაწერე ელფოსტა პაროლის აღდგენის ბმულის მისაღებად.",
+                  )
+                : authMode === "update"
+                  ? w(
+                      "Enter your new password below.",
+                      "შეიყვანე ახალი პაროლი ქვემოთ.",
+                    )
+                  : authMode === "signup"
+                    ? w(
+                        "Save your movies and series in the cloud.",
+                        "შეინახე შენი ფილმები და სერიალები ღრუბელში.",
+                      )
+                    : w(
+                        "Please enter your details to login.",
+                        "შესასვლელად შეიყვანე შენი მონაცემები.",
+                      )}
+            </p>
           </div>
-          <div
-            id="authAlert"
-            role="status"
-            className={`auth-alert${authError ? " error" : authMessage ? " success" : ""}`}
+          <form
+            id="authForm"
+            className="auth-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const mode = authMode;
+              const result = await authenticate(mode, email.trim(), password);
+              if (result && (mode === "signin" || mode === "update")) {
+                close();
+                if (mode === "update") setAuthMode("signin");
+              }
+            }}
           >
-            {translateAuthMessage(lang, authError || authMessage)}
+            <div
+              id="authEmailWrap"
+              className="auth-field"
+              style={{ display: authMode === "update" ? "none" : "flex" }}
+            >
+              <label htmlFor="authEmail" className="auth-label">
+                {w("Email address", "ელფოსტა")}
+              </label>
+              <input
+                type="email"
+                id="authEmail"
+                className="auth-input"
+                required={authMode !== "update"}
+                placeholder={w(
+                  "Enter your email address",
+                  "შეიყვანე შენი ელფოსტა",
+                )}
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div
+              id="authPasswordWrap"
+              className="auth-field"
+              style={{ display: authMode === "reset" ? "none" : "flex" }}
+            >
+              <div className="auth-label-row">
+                <label
+                  htmlFor="authPassword"
+                  id="authPassLabel"
+                  className="auth-label"
+                >
+                  {authMode === "update"
+                    ? w("New password", "ახალი პაროლი")
+                    : w("Password", "პაროლი")}
+                </label>
+                {authMode === "signin" && (
+                  <button
+                    type="button"
+                    id="authForgotBtn"
+                    className="auth-forgot"
+                    onClick={() => setAuthMode("reset")}
+                  >
+                    {w("Forgot password?", "დაგავიწყდა პაროლი?")}
+                  </button>
+                )}
+              </div>
+              <div className="auth-pass-box">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  id="authPassword"
+                  className="auth-input auth-input-pass"
+                  required={authMode !== "reset"}
+                  minLength={6}
+                  placeholder={w("Enter your password", "შეიყვანე პაროლი")}
+                  autoComplete={
+                    authMode === "signin" ? "current-password" : "new-password"
+                  }
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="auth-eye"
+                  aria-label={
+                    showPassword
+                      ? w("Hide password", "პაროლის დამალვა")
+                      : w("Show password", "პაროლის ჩვენება")
+                  }
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((v) => !v)}
+                >
+                  <Icon name={showPassword ? "eye" : "eyeOff"} size={17} />
+                </button>
+              </div>
+            </div>
+            <div
+              id="authAlert"
+              role="status"
+              className={`auth-alert${authError ? " error" : authMessage ? " success" : ""}`}
+            >
+              {translateAuthMessage(lang, authError || authMessage)}
+            </div>
+            <button
+              type="submit"
+              className="auth-submit"
+              id="authSubmit"
+              disabled={authBusy}
+            >
+              {authBusy ? w("Processing…", "მუშავდება…") : authSubmit}
+            </button>
+          </form>
+          <div className="auth-footer">
+            <span id="authToggleHint">
+              {authMode === "signin"
+                ? w("Don't have an account yet?", "ჯერ არ გაქვს ანგარიში?")
+                : authMode === "signup"
+                  ? w("Already have an account?", "უკვე გაქვს ანგარიში?")
+                  : ""}
+            </span>
+            <button
+              type="button"
+              id="authToggleBtn"
+              className="auth-toggle-link"
+              onClick={() =>
+                setAuthMode(authMode === "signin" ? "signup" : "signin")
+              }
+            >
+              {authMode === "signin"
+                ? w("Sign up", "რეგისტრაცია")
+                : w("Back to login", "უკან შესვლაზე")}
+            </button>
           </div>
-          <button
-            type="submit"
-            className="primary"
-            id="authSubmit"
-            disabled={authBusy}
-            style={{ padding: 10, marginTop: 6, width: "100%" }}
-          >
-            {authBusy ? w("⏳ Processing…", "⏳ მუშავდება…") : authSubmit}
-          </button>
-        </form>
-        <div
-          className="m"
-          style={{ marginTop: 14, textAlign: "center", fontSize: 12 }}
-        >
-          <span id="authToggleHint">
-            {authMode === "signin"
-              ? w("Don't have an account?", "არ გაქვთ ანგარიში?")
-              : authMode === "signup"
-                ? w("Already have an account?", "უკვე გაქვთ ანგარიში?")
-                : ""}
-          </span>
-          <button
-            type="button"
-            id="authToggleBtn"
-            className="link"
-            style={{ marginLeft: 4 }}
-            onClick={() =>
-              setAuthMode(authMode === "signin" ? "signup" : "signin")
-            }
-          >
-            {authMode === "signin"
-              ? w("Create account", "ახალი რეგისტრაცია")
-              : w("Back to sign in", "უკან შესვლაზე")}
-          </button>
         </div>
       </Dialog>
       <Dialog
