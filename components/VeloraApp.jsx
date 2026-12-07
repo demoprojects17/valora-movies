@@ -8,7 +8,6 @@ import CabinetProfile from "./CabinetProfile";
 import ReleaseHome from "./ReleaseHome";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
-import RemoveConfirmDialog from "./RemoveConfirmDialog";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
 import {
@@ -205,7 +204,7 @@ function Card({
               aria-label={`${words("Remove", "წაშლა")} ${i.title}`}
               onClick={(e) => {
                 e.stopPropagation();
-                remove(i);
+                remove(i.id);
               }}
             >
               <Icon name="close" size={13} />
@@ -453,8 +452,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [filter, setFilter] = useState("all"),
     [sort, setSort] = useState("new"),
     [modal, setModal] = useState(null),
-    [pendingRemove, setPendingRemove] = useState(null),
-    [confirmLogout, setConfirmLogout] = useState(false),
     [showPassword, setShowPassword] = useState(false);
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
@@ -671,9 +668,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
       setToast(e.message);
     }
   };
-  const signOut = () => setConfirmLogout(true);
-  const performLogout = async () => {
-    setConfirmLogout(false);
+  const signOut = async () => {
     if (await logout()) close();
   };
   const playTrailer = async (item) => {
@@ -726,7 +721,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           onDetails={setDetailItem}
           onEpisode={openEpisode}
           update={updateItem}
-          remove={setPendingRemove}
+          remove={removeItem}
           notify={setToast}
         />
       ))}
@@ -1629,31 +1624,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
             </button>
           }
-        />
-      )}
-      {pendingRemove && (
-        <RemoveConfirmDialog
-          title={pendingRemove.title}
-          lang={lang}
-          onCancel={() => setPendingRemove(null)}
-          onConfirm={() => {
-            removeItem(pendingRemove.id);
-            setPendingRemove(null);
-          }}
-        />
-      )}
-      {confirmLogout && (
-        <RemoveConfirmDialog
-          icon="logout"
-          lang={lang}
-          heading={w("Log out of your account?", "გახვიდე ანგარიშიდან?")}
-          message={w(
-            "Are you sure you want to log out?",
-            "ნამდვილად გსურს ანგარიშიდან გამოსვლა?",
-          )}
-          confirmLabel={w("OK", "გასვლა")}
-          onCancel={() => setConfirmLogout(false)}
-          onConfirm={performLogout}
         />
       )}
       <Dialog id="authDlg" open={modal === "auth"} onClose={close}>
