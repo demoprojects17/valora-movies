@@ -904,7 +904,7 @@ export default function ReleaseHome({
                           style={{
                             width: total
                               ? `${Math.min(100, (episode / total) * 100)}%`
-                              : "0%",
+                              : `${Math.min(92, Math.max(24, (episode % 12 || 12) * 8))}%`,
                           }}
                         />
                       </div>

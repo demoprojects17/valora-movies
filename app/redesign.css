@@ -1380,6 +1380,129 @@ html[data-theme="bright"] .r-scroll-button {
   background: var(--panel);
 }
 
+.app .r-home .j-track {
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+}
+
+.app .r-home .j-track span {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2ad877 0%, #72f5a8 100%);
+  box-shadow: 0 0 10px rgba(72, 232, 138, 0.55);
+}
+
+.app .r-home .j-next {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(16, 34, 24, 0.85);
+  border: 1px solid rgba(92, 224, 139, 0.52);
+  color: #72f5a8 !important;
+  box-shadow: 0 0 14px rgba(52, 211, 120, 0.16);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.app .r-home .j-next:hover:not(:disabled) {
+  background: rgba(46, 227, 127, 0.24);
+  border-color: #72f5a8;
+  color: #ffffff !important;
+  transform: scale(1.05);
+}
+
+html[data-theme="bright"] .app .r-home .j-track {
+  background: #dcebe2;
+}
+
+html[data-theme="bright"] .app .r-home .j-track span {
+  background: linear-gradient(90deg, #1b9b53 0%, #38c574 100%);
+  box-shadow: none;
+}
+
+html[data-theme="bright"] .app .r-home .j-next {
+  background: #dff4e6;
+  border-color: #8ad3a6;
+  color: #14532d !important;
+  box-shadow: none;
+}
+
+html[data-theme="bright"] .app .r-home .j-next:hover:not(:disabled) {
+  background: #156b3d;
+  border-color: #156b3d;
+  color: #ffffff !important;
+}
+
+/* Settings Profile Emerald Accent Override (removes legacy brown accents) */
+.app .settings-profile {
+  --settings-accent: #5ce08b;
+}
+
+.app .settings-profile .c-hero {
+  border-color: rgba(92, 224, 139, 0.24);
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(92, 224, 139, 0.14), transparent 60%),
+    linear-gradient(120deg, #111b16, #0a100d);
+}
+
+.app .settings-profile .c-avatar,
+.app .settings-profile .p-avatar {
+  border-color: rgba(92, 224, 139, 0.36);
+  background: linear-gradient(135deg, #163324, #0d1913);
+  color: #8df0a5;
+}
+
+.app .settings-profile .c-edit {
+  border-color: rgba(92, 224, 139, 0.38);
+  background: rgba(16, 34, 24, 0.85);
+  color: #aef7c2 !important;
+}
+
+.app .settings-profile .c-watching-title > span {
+  color: #72f5a8;
+}
+
+.app .settings-profile .c-next {
+  border-color: #5ce08b;
+  background: #5ce08b;
+  color: #05160c !important;
+}
+
+.app .settings-profile .c-watch-progress {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="bright"] .app .settings-profile {
+  --settings-accent: #156b3d;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-hero {
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(92, 224, 139, 0.24), transparent 70%),
+    linear-gradient(120deg, #f8fcf9, #e5f3ea);
+  border-color: #cde3d5;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-avatar,
+html[data-theme="bright"] .app .settings-profile .p-avatar {
+  background: linear-gradient(135deg, #d7f2e1, #eef9f2);
+  border-color: #9bd6b1;
+  color: #14532d;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-edit {
+  background: #e6f6ec;
+  color: #14532d !important;
+  border-color: #9cd6b1;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-watch-progress {
+  background: #dcebe2;
+}
+
 /* Cabinet Streaming Cards (Dark + Light) */
 .app .profile-cover-change {
   padding: 9px 16px;
