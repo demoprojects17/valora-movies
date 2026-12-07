@@ -3009,9 +3009,6 @@ dialog.title-details .td-star-base {
 dialog.title-details .td-star-fill {
   color: #5ce08b;
   filter: drop-shadow(0 0 8px rgba(92, 224, 139, 0.58));
-  transition:
-    clip-path 0.14s ease,
-    opacity 0.14s ease;
 }
 
 dialog.title-details .td-stars button[data-fill="empty"] .td-star-fill {
