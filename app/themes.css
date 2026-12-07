@@ -403,11 +403,6 @@ html[data-theme="night"] .r-tabs {
 html[data-theme="night"] .r-slide-number {
   color: #858591;
 }
-html[data-theme="night"] .r-current {
-  background: #111116cc;
-  border-color: #ffffff30;
-  color: #eeeef2;
-}
 html[data-theme="night"] .r-card-image {
   background: #16161b;
   border-color: #313139;

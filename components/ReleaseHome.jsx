@@ -1,11 +1,16 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import TitleDetails from "./TitleDetails";
 import ReleaseRow from "./ReleaseRow";
 import { useDragScroll } from "../lib/useDragScroll";
 import { discoverMoodPage } from "../lib/media";
-import { releaseCatalog } from "../lib/releases";
+import {
+  featuredReleases,
+  pickInitialFeatureIndex,
+  releaseCatalog,
+  rotateReleases,
+} from "../lib/releases";
 export default function ReleaseHome({
   items,
   onSave,
@@ -20,13 +25,14 @@ export default function ReleaseHome({
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
   const [slide, setSlide] = useState(0),
+    [startIndex, setStartIndex] = useState(0),
+    [startReady, setStartReady] = useState(false),
     [detail, setDetail] = useState(null);
-  const features = [
-    releaseCatalog[0],
-    releaseCatalog[1],
-    releaseCatalog[8],
-    ...releaseCatalog.filter((_, index) => ![0, 1, 8].includes(index)),
-  ];
+  const pickedStart = useRef(false);
+  const features = useMemo(
+    () => rotateReleases(featuredReleases, startIndex),
+    [startIndex],
+  );
   const [mood, setMood] = useState("all");
   useEffect(() => {
     setMood("all");
@@ -102,6 +108,15 @@ export default function ReleaseHome({
     wheelTime = useRef(-Infinity);
   const heroDrag = useDragScroll(heroTrack);
   const [autoplayPaused, setAutoplayPaused] = useState(false);
+  useEffect(() => {
+    if (!pickedStart.current) {
+      pickedStart.current = true;
+      setStartIndex(pickInitialFeatureIndex(featuredReleases));
+      setSlide(0);
+      heroTrack.current?.scrollTo({ left: 0, behavior: "auto" });
+    }
+    setStartReady(true);
+  }, []);
   function goToSlide(index) {
     const track = heroTrack.current;
     if (!track) return;
@@ -115,7 +130,7 @@ export default function ReleaseHome({
   useEffect(() => {
     const track = heroTrack.current;
     const hero = track?.parentElement;
-    if (!hero || detail || autoplayPaused) return;
+    if (!hero || detail || autoplayPaused || !startReady) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lastActivity = Date.now();
     let delay = 2500;
@@ -182,7 +197,7 @@ export default function ReleaseHome({
       window.removeEventListener("pointercancel", up);
       document.removeEventListener("visibilitychange", activity);
     };
-  }, [detail, autoplayPaused, features.length]);
+  }, [detail, autoplayPaused, startReady, features.length]);
 
   useEffect(() => {
     const track = heroTrack.current;
@@ -270,6 +285,7 @@ export default function ReleaseHome({
     <div className="r-home">
       <section
         className="r-hero"
+        data-ready={startReady}
         aria-label={w("Featured releases", "გამორჩეული ახალი რელიზები")}
       >
         <div
@@ -314,16 +330,12 @@ export default function ReleaseHome({
               <img
                 className="r-hero-image"
                 src={featured.backdrop || featured.poster}
-                loading={index === 0 ? "eager" : "lazy"}
+                loading={startReady && index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 alt=""
                 style={{ objectPosition: featured.position || "center" }}
               />
               <div className="r-hero-shade" />
-              <span className="r-current">
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(features.length).padStart(2, "0")}
-              </span>
               <div className="r-hero-content">
                 <div className="r-kicker">
                   <span className="r-kicker-dot" />
