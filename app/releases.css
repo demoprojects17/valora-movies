@@ -269,6 +269,8 @@
   z-index: 3;
   width: 31px;
   height: 31px;
+  padding: 0;
+  line-height: 1;
   border: 1px solid #ffffff30;
   border-radius: 7px;
   background: #08170dcb;
@@ -731,6 +733,7 @@
   display: grid;
   place-items: center;
   padding: 0;
+  line-height: 1;
   border-radius: 50%;
   background: #121216bb;
   color: #fff;
@@ -898,6 +901,8 @@
   place-items: center;
   width: 38px;
   height: 38px;
+  padding: 0;
+  line-height: 1;
   border: 1px solid #645438;
   background: #2a241b;
   color: #e5c48d !important;
@@ -1389,6 +1394,10 @@ html[data-theme="bright"] .m-footer-hint {
   top: 16px;
   width: 40px;
   height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
   border-radius: 50%;
   background: #111b;
   color: white;

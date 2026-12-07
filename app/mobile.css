@@ -36,6 +36,8 @@
     place-items: center;
     width: 44px;
     height: 44px;
+    padding: 0;
+    line-height: 1;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 12px;
