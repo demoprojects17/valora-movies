@@ -796,15 +796,17 @@ export default function VeloraApp({ initialPage = "discover" }) {
     </button>
   );
   function changePersonalDetails(item, patch) {
-    const existing = items.find(
-      (entry) =>
-        (item.tmdbId &&
-          entry.tmdbId === item.tmdbId &&
-          entry.media === item.media) ||
-        keyOf(entry) === keyOf(item) ||
-        (item.category &&
-          entry.title.toLowerCase() === item.title.toLowerCase()),
-    );
+    const existing =
+      (item.id != null && items.find((entry) => entry.id === item.id)) ||
+      items.find(
+        (entry) =>
+          (item.tmdbId &&
+            entry.tmdbId === item.tmdbId &&
+            entry.media === item.media) ||
+          keyOf(entry) === keyOf(item) ||
+          (item.category &&
+            entry.title.toLowerCase() === item.title.toLowerCase()),
+      );
     if (existing) updateItem(existing.id, patch);
     else
       addItems([
@@ -1604,9 +1606,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
       {detailItem && (
         <TitleDetails
           item={detailItem}
-          personalItem={items.find(
-            (entry) => keyOf(entry) === keyOf(detailItem),
-          )}
+          personalItem={
+            items.find((entry) => entry.id === detailItem.id) ||
+            items.find((entry) => keyOf(entry) === keyOf(detailItem))
+          }
           onPersonalChange={changePersonalDetails}
           onRemove={removeItem}
           lang={lang}

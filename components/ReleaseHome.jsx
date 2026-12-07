@@ -957,9 +957,19 @@ export default function ReleaseHome({
       {detail && (
         <TitleDetails
           item={localizeRelease(detail, lang)}
-          personalItem={items.find(
-            (entry) => entry.title.toLowerCase() === detail.title.toLowerCase(),
-          )}
+          personalItem={
+            items.find((entry) => entry.id === detail.id) ||
+            items.find(
+              (entry) =>
+                detail.tmdbId &&
+                entry.tmdbId === detail.tmdbId &&
+                entry.media === detail.media,
+            ) ||
+            items.find(
+              (entry) =>
+                entry.title.toLowerCase() === detail.title.toLowerCase(),
+            )
+          }
           onPersonalChange={onPersonalChange}
           onRemove={onRemove}
           lang={lang}

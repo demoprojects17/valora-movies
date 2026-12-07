@@ -292,7 +292,13 @@ export default function TitleDetails({
                             onClick={() => {
                               setHoverScore(null);
                               onPersonalChange(
-                                { ...data, ...item },
+                                {
+                                  ...data,
+                                  ...item,
+                                  ...(personalItem?.id != null
+                                    ? { id: personalItem.id }
+                                    : {}),
+                                },
                                 { rating: targetScore },
                               );
                             }}
@@ -341,7 +347,16 @@ export default function TitleDetails({
                   },
                 ]}
                 onChange={(next) =>
-                  onPersonalChange({ ...data, ...item }, { status: next })
+                  onPersonalChange(
+                    {
+                      ...data,
+                      ...item,
+                      ...(personalItem?.id != null
+                        ? { id: personalItem.id }
+                        : {}),
+                    },
+                    { status: next },
+                  )
                 }
               />
               <span className="td-note">
