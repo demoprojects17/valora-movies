@@ -2006,8 +2006,7 @@ html[data-theme="bright"] .app .stats.profile-stats .stat span {
   white-space: nowrap;
   transition:
     border-color 0.16s ease,
-    box-shadow 0.16s ease,
-    background-color 0.16s ease;
+    box-shadow 0.16s ease;
 }
 
 .neon-trigger:hover,
@@ -2187,15 +2186,19 @@ html[data-theme="bright"] .app .stats.profile-stats .stat span {
   color: rgba(200, 214, 206, 0.72);
 }
 
-html[data-theme="bright"] .neon-trigger {
-  background: rgba(255, 255, 255, 0.9);
+html[data-theme="bright"] .neon-trigger,
+html[data-theme="bright"] .app .neon-trigger {
+  background: rgba(255, 255, 255, 0.92);
   border-color: rgba(17, 36, 26, 0.14);
   color: #102018;
   box-shadow: 0 3px 10px rgba(15, 42, 28, 0.06);
 }
 
 html[data-theme="bright"] .neon-trigger:hover,
-html[data-theme="bright"] .neon-trigger.open {
+html[data-theme="bright"] .neon-trigger.open,
+html[data-theme="bright"] .app .neon-trigger:hover,
+html[data-theme="bright"] .app .neon-trigger.open {
+  background: #ffffff;
   border-color: #42be74;
   box-shadow: 0 0 0 3px rgba(66, 190, 116, 0.16);
 }
