@@ -10,6 +10,7 @@ import {
   pickInitialFeatureIndex,
   releaseCatalog,
   rotateReleases,
+  wrapSlideIndex,
 } from "../lib/releases";
 export default function ReleaseHome({
   items,
@@ -119,13 +120,17 @@ export default function ReleaseHome({
   }, []);
   function goToSlide(index) {
     const track = heroTrack.current;
-    if (!track) return;
+    if (!track || !features.length) return;
+    const target = wrapSlideIndex(index, features.length);
+    const isWrap = index < 0 || index >= features.length;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     track.scrollTo({
-      left: index * track.clientWidth,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      left: target * track.clientWidth,
+      behavior: reducedMotion || isWrap ? "auto" : "smooth",
     });
+    if (reducedMotion || isWrap) setSlide(target);
   }
   useEffect(() => {
     const track = heroTrack.current;
@@ -184,7 +189,7 @@ export default function ReleaseHome({
       )
         return;
       const current = Math.round(track.scrollLeft / track.clientWidth);
-      goToSlide((current + 1) % features.length);
+      goToSlide(current + 1);
       delay = 2500;
       lastActivity = Date.now();
     }, 250);
@@ -211,7 +216,6 @@ export default function ReleaseHome({
         return;
       const index = Math.round(track.scrollLeft / track.clientWidth),
         direction = e.deltaY > 0 ? 1 : -1;
-      if (index + direction < 0 || index + direction >= features.length) return;
       e.preventDefault();
       const now = performance.now();
       if (now - wheelTime.current < 550) return;
@@ -307,15 +311,7 @@ export default function ReleaseHome({
               ["ArrowLeft", "ArrowRight"].includes(e.key)
             ) {
               e.preventDefault();
-              goToSlide(
-                Math.max(
-                  0,
-                  Math.min(
-                    features.length - 1,
-                    slide + (e.key === "ArrowRight" ? 1 : -1),
-                  ),
-                ),
-              );
+              goToSlide(slide + (e.key === "ArrowRight" ? 1 : -1));
             }
           }}
         >
@@ -399,7 +395,7 @@ export default function ReleaseHome({
           <button
             type="button"
             aria-label={w("Previous title", "წინა სათაური")}
-            disabled={slide === 0}
+            disabled={features.length <= 1}
             onClick={() => goToSlide(slide - 1)}
           >
             <Icon name="arrow" />
@@ -407,7 +403,7 @@ export default function ReleaseHome({
           <button
             type="button"
             aria-label={w("Next title", "შემდეგი სათაური")}
-            disabled={slide === features.length - 1}
+            disabled={features.length <= 1}
             onClick={() => goToSlide(slide + 1)}
           >
             <Icon name="arrow" />
@@ -436,9 +432,6 @@ export default function ReleaseHome({
                   / {item.label}
                 </span>
                 <strong>{item.title}</strong>
-              </div>
-              <div className="r-slide-number">
-                {String(i + 1).padStart(2, "0")}
               </div>
             </button>
           ))}

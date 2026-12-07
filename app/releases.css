@@ -153,11 +153,6 @@
   color: var(--r-muted);
   display: block;
 }
-.r-slide-number {
-  margin-left: auto;
-  color: #6c8e7b;
-  font-size: 11px;
-}
 .r-jumps {
   display: flex;
   justify-content: space-between;
@@ -390,9 +385,6 @@
   }
   .r-slide strong {
     font-size: 10px;
-  }
-  .r-slide-number {
-    display: none;
   }
   .r-jump-buttons {
     gap: 13px;
@@ -1580,9 +1572,6 @@ html[data-theme="bright"] .r-home .r-slide.active {
 }
 html[data-theme="bright"] .r-home .r-slide.active span {
   color: #d3dadd;
-}
-html[data-theme="bright"] .r-home .r-slide.active .r-slide-number {
-  color: #c2ccd1;
 }
 html[data-theme="bright"] .r-home .r-slide.active::before {
   background: #e5e9ec;

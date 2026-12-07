@@ -400,9 +400,6 @@ html[data-theme="night"] .r-tabs {
   background: #101014e8;
   border-color: #ffffff16;
 }
-html[data-theme="night"] .r-slide-number {
-  color: #858591;
-}
 html[data-theme="night"] .r-card-image {
   background: #16161b;
   border-color: #313139;

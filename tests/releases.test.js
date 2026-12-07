@@ -6,6 +6,7 @@ import {
   pickInitialFeatureIndex,
   pickNextStartIndex,
   rotateReleases,
+  wrapSlideIndex,
 } from "../lib/releases.js";
 
 test("pickNextStartIndex never repeats the previous starting index", () => {
@@ -55,4 +56,13 @@ test("pickInitialFeatureIndex stays safe when storage throws", () => {
   };
   const index = pickInitialFeatureIndex(featuredReleases, brokenStorage, () => 0.4);
   assert.ok(index >= 0 && index < featuredReleases.length);
+});
+
+test("wrapSlideIndex loops cleanly past both ends", () => {
+  assert.equal(wrapSlideIndex(0, 36), 0);
+  assert.equal(wrapSlideIndex(36, 36), 0);
+  assert.equal(wrapSlideIndex(37, 36), 1);
+  assert.equal(wrapSlideIndex(-1, 36), 35);
+  assert.equal(wrapSlideIndex(-37, 36), 35);
+  assert.equal(wrapSlideIndex(5, 0), 0);
 });
