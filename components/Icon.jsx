@@ -5,6 +5,8 @@ export default function Icon({ name, size = 20 }) {
       "m12 2.4 2.95 6 6.62.96-4.79 4.67 1.13 6.59L12 17.5l-5.91 3.12 1.13-6.59L2.43 9.36l6.62-.96L12 2.4Z",
     crownFill:
       "M3.5 18.5h17v1.8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-1.8Zm0-1.5L2.3 8.2a.8.8 0 0 1 1.3-.7l4.2 3.3 3.4-5.7a.9.9 0 0 1 1.6 0l3.4 5.7 4.2-3.3a.8.8 0 0 1 1.3.7L20.5 17h-17Z",
+    trash:
+      "M9 3.6A1.6 1.6 0 0 1 10.6 2h2.8A1.6 1.6 0 0 1 15 3.6V5h4.2a1 1 0 1 1 0 2H4.8a1 1 0 1 1 0-2H9V3.6ZM6 8.5h12l-.95 11.4A2 2 0 0 1 15.06 21.7H8.94a2 2 0 0 1-1.99-1.8L6 8.5Zm2.6 2.8v6.8a.75.75 0 1 0 1.5 0v-6.8a.75.75 0 1 0-1.5 0Zm2.65 0v6.8a.75.75 0 1 0 1.5 0v-6.8a.75.75 0 1 0-1.5 0Zm2.65 0v6.8a.75.75 0 1 0 1.5 0v-6.8a.75.75 0 1 0-1.5 0Z",
   };
   const paths = {
     moon: "M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z",
@@ -71,7 +73,7 @@ export default function Icon({ name, size = 20 }) {
         fill="currentColor"
         aria-hidden="true"
       >
-        <path d={filled[name]} />
+        <path d={filled[name]} fillRule="evenodd" clipRule="evenodd" />
       </svg>
     );
   }

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
 import Icon from "./Icon";
 import NeonSelect from "./NeonSelect";
+import RemoveConfirmDialog from "./RemoveConfirmDialog";
 
 export default function TitleDetails({
   item,
@@ -18,6 +19,7 @@ export default function TitleDetails({
   const [state, setState] = useState("loading");
   const [retry, setRetry] = useState(0);
   const [hoverScore, setHoverScore] = useState(null);
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const w = (en, ka) => (lang === "ka" ? ka : en);
   useEffect(() => {
     const el = dialog.current;
@@ -372,19 +374,7 @@ export default function TitleDetails({
                 <button
                   type="button"
                   className="td-remove"
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        w(
-                          `Remove "${item.title}" from your collection?`,
-                          `წაიშალოს „${item.title}“ კოლექციიდან?`,
-                        ),
-                      )
-                    ) {
-                      onRemove(personalItem.id);
-                      onClose();
-                    }
-                  }}
+                  onClick={() => setConfirmRemove(true)}
                 >
                   {w("Remove from collection", "კოლექციიდან წაშლა")}
                 </button>
@@ -402,6 +392,18 @@ export default function TitleDetails({
           </span>
         </div>
       </div>
+      {confirmRemove && personalItem && onRemove && (
+        <RemoveConfirmDialog
+          title={item.title}
+          lang={lang}
+          onCancel={() => setConfirmRemove(false)}
+          onConfirm={() => {
+            setConfirmRemove(false);
+            onRemove(personalItem.id);
+            onClose();
+          }}
+        />
+      )}
     </dialog>
   );
 }

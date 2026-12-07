@@ -8,6 +8,7 @@ import CabinetProfile from "./CabinetProfile";
 import ReleaseHome from "./ReleaseHome";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
+import RemoveConfirmDialog from "./RemoveConfirmDialog";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
 import {
@@ -204,8 +205,7 @@ function Card({
               aria-label={`${words("Remove", "წაშლა")} ${i.title}`}
               onClick={(e) => {
                 e.stopPropagation();
-                if (confirm(`${words("Remove", "წაიშალოს")} "${i.title}"?`))
-                  remove(i.id);
+                remove(i);
               }}
             >
               <Icon name="close" size={13} />
@@ -452,7 +452,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [query, setQuery] = useState(""),
     [filter, setFilter] = useState("all"),
     [sort, setSort] = useState("new"),
-    [modal, setModal] = useState(null);
+    [modal, setModal] = useState(null),
+    [pendingRemove, setPendingRemove] = useState(null);
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
     [searchMessage, setSearchMessage] = useState("");
@@ -727,7 +728,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           onDetails={setDetailItem}
           onEpisode={openEpisode}
           update={updateItem}
-          remove={removeItem}
+          remove={setPendingRemove}
           notify={setToast}
         />
       ))}
@@ -1628,6 +1629,17 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
             </button>
           }
+        />
+      )}
+      {pendingRemove && (
+        <RemoveConfirmDialog
+          title={pendingRemove.title}
+          lang={lang}
+          onCancel={() => setPendingRemove(null)}
+          onConfirm={() => {
+            removeItem(pendingRemove.id);
+            setPendingRemove(null);
+          }}
         />
       )}
       <Dialog id="authDlg" open={modal === "auth"} onClose={close}>

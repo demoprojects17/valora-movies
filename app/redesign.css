@@ -3340,3 +3340,285 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
     padding: 0;
   }
 }
+
+/* Neon Green Collection Removal Confirmation Dialog */
+dialog.rm-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(464px, calc(100vw - 32px));
+  max-width: min(464px, calc(100vw - 32px));
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  color: #f4faf6;
+}
+
+dialog.rm-dialog::backdrop {
+  background: rgba(3, 10, 7, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+dialog.rm-dialog .rm-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 36px 32px 30px;
+  text-align: center;
+  background:
+    radial-gradient(
+      120% 85% at 14% 0%,
+      rgba(54, 214, 120, 0.24) 0%,
+      rgba(14, 48, 30, 0.12) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      95% 80% at 96% 96%,
+      rgba(42, 206, 112, 0.22) 0%,
+      rgba(12, 42, 26, 0.08) 46%,
+      transparent 72%
+    ),
+    linear-gradient(155deg, rgba(10, 26, 19, 0.96) 0%, rgba(6, 14, 11, 0.98) 54%, rgba(9, 24, 17, 0.96) 100%);
+  border: 1px solid rgba(74, 232, 136, 0.48);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(46, 213, 115, 0.24),
+    inset 0 1px 0 rgba(178, 255, 210, 0.3);
+}
+
+dialog.rm-dialog .rm-wave {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+dialog.rm-dialog .rm-wave-tl {
+  top: -130px;
+  left: -95px;
+  width: 340px;
+  height: 250px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(62, 232, 132, 0.16) 0%,
+    rgba(32, 148, 82, 0.06) 52%,
+    transparent 74%
+  );
+  border: 1px solid rgba(92, 242, 152, 0.14);
+  transform: rotate(-16deg);
+}
+
+dialog.rm-dialog .rm-wave-br {
+  right: -72px;
+  bottom: -90px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(
+    circle at center,
+    rgba(52, 224, 124, 0.22) 0%,
+    rgba(24, 128, 68, 0.08) 56%,
+    transparent 74%
+  );
+  border: 1px solid rgba(92, 242, 152, 0.18);
+}
+
+dialog.rm-dialog .rm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(240, 248, 243, 0.88);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+dialog.rm-dialog .rm-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(140, 248, 182, 0.45);
+  color: #ffffff;
+}
+
+dialog.rm-dialog .rm-badge {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #62f6a2;
+  border: 2px solid #3ce882;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(56, 206, 118, 0.28) 0%,
+    rgba(11, 38, 24, 0.86) 74%
+  );
+  box-shadow:
+    0 0 28px rgba(58, 232, 128, 0.52),
+    inset 0 0 18px rgba(58, 232, 128, 0.24);
+}
+
+dialog.rm-dialog .rm-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #f7fbf8;
+}
+
+dialog.rm-dialog .rm-desc {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 28px;
+  max-width: 340px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(218, 232, 224, 0.78);
+}
+
+dialog.rm-dialog .rm-actions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+dialog.rm-dialog .rm-btn-cancel,
+dialog.rm-dialog .rm-btn-ok {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+dialog.rm-dialog .rm-btn-cancel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f2f7f4;
+  font-weight: 600;
+}
+
+dialog.rm-dialog .rm-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+dialog.rm-dialog .rm-btn-ok {
+  background: linear-gradient(180deg, #43ea87 0%, #22c55e 100%);
+  border: 1px solid rgba(176, 255, 208, 0.48);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow:
+    0 0 24px rgba(46, 213, 115, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+dialog.rm-dialog .rm-btn-ok:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 30px rgba(58, 232, 128, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+html[data-theme="bright"] dialog.rm-dialog::backdrop {
+  background: rgba(15, 30, 22, 0.42);
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-card {
+  background:
+    radial-gradient(
+      115% 85% at 12% 0%,
+      rgba(34, 197, 94, 0.14) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      95% 80% at 95% 96%,
+      rgba(22, 163, 74, 0.12) 0%,
+      transparent 66%
+    ),
+    #ffffff;
+  border-color: rgba(22, 163, 74, 0.35);
+  box-shadow:
+    0 24px 64px rgba(15, 35, 24, 0.18),
+    0 0 24px rgba(22, 163, 74, 0.12);
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-close {
+  border-color: rgba(16, 36, 24, 0.14);
+  background: rgba(16, 36, 24, 0.04);
+  color: #365242;
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-close:hover {
+  background: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.35);
+  color: #102418;
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-badge {
+  color: #16a34a;
+  border-color: #22c55e;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(34, 197, 94, 0.16) 0%,
+    rgba(220, 252, 231, 0.85) 80%
+  );
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.24);
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-title {
+  color: #0f2017;
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-desc {
+  color: #4b6155;
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-btn-cancel {
+  background: #f3f7f4;
+  border-color: rgba(16, 36, 24, 0.15);
+  color: #173022;
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-btn-cancel:hover {
+  background: #e7f0ea;
+  border-color: rgba(16, 36, 24, 0.25);
+}
+
+html[data-theme="bright"] dialog.rm-dialog .rm-btn-ok {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: #16a34a;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+}
+
+@media (max-width: 480px) {
+  dialog.rm-dialog .rm-card {
+    padding: 30px 22px 24px;
+    border-radius: 22px;
+  }
+
+  dialog.rm-dialog .rm-title {
+    font-size: 22px;
+  }
+
+  dialog.rm-dialog .rm-actions {
+    gap: 10px;
+  }
+}
