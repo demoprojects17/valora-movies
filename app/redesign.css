@@ -2702,8 +2702,12 @@ dialog.title-details .td-genres span svg {
 }
 
 dialog.title-details .td-rating {
-  min-width: 148px;
-  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 144px;
+  padding: 13px 18px;
   border-radius: 16px;
   background: rgba(12, 26, 19, 0.78);
   border: 1px solid rgba(92, 224, 139, 0.38);
