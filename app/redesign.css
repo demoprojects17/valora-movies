@@ -1381,6 +1381,39 @@ html[data-theme="bright"] .r-scroll-button {
 }
 
 /* Cabinet Streaming Cards (Dark + Light) */
+.app .profile-cover-change {
+  padding: 9px 16px;
+  border: 1.5px solid rgba(140, 236, 168, 0.85);
+  border-radius: 999px;
+  background: rgba(12, 30, 20, 0.78);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.34),
+    0 0 14px rgba(110, 236, 152, 0.16);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.app .profile-cover-change svg {
+  color: #8df0a5;
+  flex-shrink: 0;
+}
+
+.app .profile-cover-change:hover:not(:disabled) {
+  background: rgba(16, 42, 28, 0.9);
+  border-color: #a4f6ba;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(110, 236, 152, 0.28);
+  transform: translateY(-1px);
+}
+
 html[data-theme="bright"] .app .stats.profile-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

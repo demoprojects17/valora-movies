@@ -91,7 +91,7 @@ export default function CabinetProfile({
     >
       {!showSettings && <div className="p-cover">
         {user?.user_metadata?.cover_url ? <img className="profile-cover-image" src={user.user_metadata.cover_url} alt=""/> : <div className="profile-art" />}
-        <button className="profile-cover-change" disabled={coverBusy} onClick={() => user ? coverInput.current?.click() : onSignIn()}><Icon name="plus" size={16}/>{coverBusy ? w("Uploading…", "იტვირთება…") : w("Change cover photo", "ბანერის ფოტოს შეცვლა")}</button>
+        <button className="profile-cover-change" disabled={coverBusy} onClick={() => user ? coverInput.current?.click() : onSignIn()}><Icon name="pencil" size={15}/>{coverBusy ? w("Uploading…", "იტვირთება…") : w("Change cover photo", "ბანერის ფოტოს შეცვლა")}</button>
         <span className="p-cover-caption">
           {w("Your personal story space", "შენი ამბების პირადი სივრცე")}
         </span>
