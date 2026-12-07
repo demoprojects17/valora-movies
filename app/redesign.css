@@ -56,11 +56,11 @@ html[data-theme="bright"] body {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='20%25' cy='4%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%2323a360' stop-opacity='0.22'/%3E%3Cstop offset='55%25' stop-color='%23103b28' stop-opacity='0.08'/%3E%3Cstop offset='100%25' stop-color='%23090b0c' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%233be089' stop-opacity='0'/%3E%3Cstop offset='45%25' stop-color='%232db872' stop-opacity='0.08'/%3E%3Cstop offset='100%25' stop-color='%23184a36' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='24'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23g1)'/%3E%3Cpath d='M180 900 C460 660 880 760 1440 420 L1440 900 Z' fill='url(%23w1)' filter='url(%23b)'/%3E%3C/svg%3E");
+  background-image: url("/assets/wave-canvas-dark.png");
 }
 
 html[data-theme="bright"] .app::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='lw1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23cbead7' stop-opacity='0.52'/%3E%3Cstop offset='52%25' stop-color='%23e0f2e7' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23f6f8f7' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='lw2' x1='100%25' y1='100%25' x2='20%25' y2='30%25'%3E%3Cstop offset='0%25' stop-color='%23b5e2c9' stop-opacity='0.52'/%3E%3Cstop offset='50%25' stop-color='%23d8efe1' stop-opacity='0.24'/%3E%3Cstop offset='100%25' stop-color='%23f6f8f7' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='lb' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M1040 -40 C1160 140 1280 220 1480 260 L1480 -40 Z' fill='url(%23lw1)' filter='url(%23lb)'/%3E%3Cpath d='M920 -20 C1120 80 1210 260 1480 340 L1480 190 C1270 120 1180 20 1080 -40 Z' fill='%23ffffff' fill-opacity='0.48' filter='url(%23lb)'/%3E%3Cpath d='M1020 920 C1150 750 1310 680 1490 610 L1490 920 Z' fill='url(%23lw2)' filter='url(%23lb)'/%3E%3Cpath d='M1140 920 C1240 810 1350 760 1490 725 L1490 830 C1380 855 1290 885 1230 920 Z' fill='%23ffffff' fill-opacity='0.52' filter='url(%23lb)'/%3E%3C/svg%3E");
+  background-image: url("/assets/wave-canvas-light.png");
 }
 
 .app aside {
@@ -83,8 +83,9 @@ html[data-theme="bright"] .app::before {
   pointer-events: none;
   z-index: -1;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s1' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%232cd97d' stop-opacity='0.26'/%3E%3Cstop offset='50%25' stop-color='%231b8f54' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23080b0b' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='s2' x1='0%25' y1='65%25' x2='100%25' y2='35%25'%3E%3Cstop offset='0%25' stop-color='%237cf5b2' stop-opacity='0.44'/%3E%3Cstop offset='55%25' stop-color='%2333c978' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%23175a38' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3Cfilter id='sb' x='-30%25' y='-20%25' width='160%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3Cfilter id='sb2' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-40 660 C40 530 145 505 260 390 L260 590 C145 640 50 715 -40 820 Z' fill='url(%23s1)' filter='url(%23sb)'/%3E%3Cpath d='M-30 570 C55 510 140 495 255 415' fill='none' stroke='url(%23s2)' stroke-width='3' filter='url(%23sb2)'/%3E%3Cpath d='M-25 635 C65 545 155 545 255 470' fill='none' stroke='url(%23s2)' stroke-width='1.8' stroke-opacity='0.72' filter='url(%23sb2)'/%3E%3Cpath d='M-20 490 C70 430 155 450 255 340' fill='none' stroke='%234de896' stroke-opacity='0.18' stroke-width='2' filter='url(%23sb2)'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  background-image: url("/assets/wave-sidebar-dark.png");
 }
 
 html[data-theme="bright"] .app aside {
@@ -93,7 +94,7 @@ html[data-theme="bright"] .app aside {
 }
 
 html[data-theme="bright"] .app aside::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='ls1' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23b5e1c8' stop-opacity='0.58'/%3E%3Cstop offset='55%25' stop-color='%23d4eee0' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23f7f9f8' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='ls2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.75'/%3E%3Cstop offset='100%25' stop-color='%23c3e8d4' stop-opacity='0.36'/%3E%3C/linearGradient%3E%3Cfilter id='lsb' x='-30%25' y='-20%25' width='160%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-40 610 C35 495 145 480 265 365 L265 565 C150 610 55 680 -40 780 Z' fill='url(%23ls1)' filter='url(%23lsb)'/%3E%3Cpath d='M-40 870 C50 760 155 750 265 650 L265 920 L-40 920 Z' fill='url(%23ls1)' filter='url(%23lsb)'/%3E%3Cpath d='M-25 570 C55 490 150 495 260 415' fill='none' stroke='url(%23ls2)' stroke-width='5' filter='url(%23lsb)'/%3E%3Cpath d='M-20 650 C70 570 150 580 260 510' fill='none' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='3' filter='url(%23lsb)'/%3E%3C/svg%3E");
+  background-image: url("/assets/wave-sidebar-light.png");
 }
 
 .app .logo {
