@@ -892,7 +892,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           <div id="nav" style={{ display: "contents" }}>
             <Link
               className={discover && !releaseCategory ? "nav on" : "nav"}
-              aria-current={discover ? "page" : undefined}
+              aria-current={discover && !releaseCategory ? "page" : undefined}
               href="/"
               onClick={() => {
                 setReleaseCategory(null);
