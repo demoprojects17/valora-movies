@@ -212,52 +212,90 @@ html[data-theme="bright"] .app aside .nav.on svg {
   filter: none;
 }
 
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5ce08b;
+  box-shadow: 0 0 8px rgba(92, 224, 139, 0.8);
+  flex-shrink: 0;
+}
+
+html[data-theme="bright"] .nav-dot {
+  background: #16a34a;
+  box-shadow: none;
+}
+
+.nav-divider {
+  height: 1px;
+  margin: 10px 6px 8px;
+  background: rgba(255, 255, 255, 0.085);
+  flex-shrink: 0;
+}
+
+html[data-theme="bright"] .nav-divider {
+  background: rgba(17, 36, 26, 0.1);
+}
+
+.nav-group-title {
+  padding: 4px 14px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(206, 220, 213, 0.62);
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="bright"] .nav-group-title {
+  color: #5b6e64;
+}
+
 /* Sidebar Promo Card */
 .side-promo {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 20px 15px 17px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 16px 16px;
   border-radius: 18px;
   background: linear-gradient(
     180deg,
-    rgba(16, 24, 21, 0.76) 0%,
-    rgba(10, 15, 13, 0.84) 100%
+    rgba(16, 24, 21, 0.78) 0%,
+    rgba(10, 15, 13, 0.88) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(14px);
 }
 
+.side-promo-crown,
 .side-promo-star {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  color: #5ce08b;
+  width: 30px;
+  height: 30px;
+  color: #5ee390;
   margin-bottom: 10px;
-  filter: drop-shadow(0 0 12px rgba(92, 224, 139, 0.5));
+  filter: drop-shadow(0 0 12px rgba(92, 224, 139, 0.55));
 }
 
 .side-promo strong {
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: #f4faf6;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #f6fbf8;
   margin-bottom: 6px;
 }
 
 .side-promo p {
-  margin: 0 0 15px;
-  font-size: 11.5px;
+  margin: 0 0 16px;
+  font-size: 12px;
   line-height: 1.48;
-  color: #8fa098;
+  color: #95a79e;
 }
 
 .side-promo-cta {
   width: 100%;
-  height: 36px;
+  height: 38px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
@@ -267,9 +305,9 @@ html[data-theme="bright"] .app aside .nav.on svg {
   gap: 6px;
   background: linear-gradient(180deg, #6ef09c 0%, #49d17b 100%);
   color: #05180d;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 0 22px rgba(92, 224, 139, 0.28);
+  box-shadow: 0 0 24px rgba(92, 224, 139, 0.3);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
@@ -279,12 +317,13 @@ html[data-theme="bright"] .app aside .nav.on svg {
 }
 
 html[data-theme="bright"] .app .side-promo {
-  background: rgba(246, 250, 248, 0.74);
-  border-color: rgba(190, 214, 200, 0.72);
+  background: rgba(246, 250, 248, 0.82);
+  border-color: rgba(190, 214, 200, 0.78);
   box-shadow: 0 8px 24px rgba(15, 40, 26, 0.06);
   backdrop-filter: blur(14px);
 }
 
+html[data-theme="bright"] .app .side-promo-crown,
 html[data-theme="bright"] .app .side-promo-star {
   color: #16a34a;
   filter: none;

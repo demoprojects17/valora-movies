@@ -933,9 +933,53 @@ export default function VeloraApp({ initialPage = "discover" }) {
               aria-current={!discover && !settings ? "page" : undefined}
               href="/cabinet"
             >
-              <Icon name="settings" />
-              {t("cabinet")}
+              <Icon name="bookmark" />
+              <span>{t("cabinet")}</span>
+              <span className="nav-dot" aria-hidden="true" />
             </Link>
+            {discover && (
+              <>
+                <div className="nav-divider" aria-hidden="true" />
+                <div className="nav-group-title">
+                  {w("Explore", "აღმოაჩინე")}
+                </div>
+                {[
+                  {
+                    id: "trending",
+                    label: w("Trending", "ტრენდული"),
+                    icon: "flame",
+                  },
+                  {
+                    id: "top-rated",
+                    label: w("Top Rated", "მაღალი რეიტინგი"),
+                    icon: "trophy",
+                  },
+                  {
+                    id: "new-releases",
+                    label: w("New Releases", "ახალი რელიზები"),
+                    icon: "sparkles",
+                  },
+                  {
+                    id: "recommendations",
+                    label: w("Recommendations", "რეკომენდაციები"),
+                    icon: "wand",
+                  },
+                ].map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className={`nav${releaseCategory === entry.id ? " on" : ""}`}
+                    onClick={() => {
+                      setSearch("");
+                      setReleaseCategory(entry.id);
+                    }}
+                  >
+                    <Icon name={entry.icon} />
+                    {entry.label}
+                  </button>
+                ))}
+              </>
+            )}
             {!discover && navButton("library", t("library"))}
             {!discover && kinds.map((k) => navButton(k.id, k.label))}
             {!discover && <div className="grp">{t("yourStuff")}</div>}
@@ -943,35 +987,40 @@ export default function VeloraApp({ initialPage = "discover" }) {
             {!discover && navButton("done", t("history"))}
           </div>
           <div className="sp" />
-          {!user && (
-            <div className="side-promo">
-              <span className="side-promo-star" aria-hidden="true">
-                <Icon name="starFill" size={24} />
-              </span>
-              <strong>
-                {w("Create your watchlist", "შექმენი სანახავი სია")}
-              </strong>
-              <p>
-                {w(
-                  "Save movies, anime and series you love.",
-                  "შეინახე ფილმები, ანიმეები და სერიალები.",
-                )}
-              </p>
-              <button
-                type="button"
-                className="side-promo-cta"
-                onClick={() => {
+          <div className="side-promo">
+            <span className="side-promo-crown" aria-hidden="true">
+              <Icon name="crownFill" size={26} />
+            </span>
+            <strong>{w("Go Premium", "გახდი პრემიუმი")}</strong>
+            <p>
+              {w(
+                "Unlock more features and enjoy an ad-free experience.",
+                "გახსენი მეტი ფუნქცია და ისიამოვნე რეკლამების გარეშე.",
+              )}
+            </p>
+            <button
+              type="button"
+              className="side-promo-cta"
+              onClick={() => {
+                if (!user) {
                   setAuthMode("signin");
                   setEmail("");
                   setPassword("");
                   setModal("auth");
-                }}
-              >
-                <span>{w("Sign in", "შესვლა")}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          )}
+                } else {
+                  setToast(
+                    w(
+                      "✨ RateIO Premium is coming soon!",
+                      "✨ RateIO Premium მალე დაემატება!",
+                    ),
+                  );
+                }
+              }}
+            >
+              <span>{w("Upgrade", "გააქტიურება")}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
           <>
             <input
               id="lbFile"

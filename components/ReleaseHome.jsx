@@ -484,11 +484,7 @@ export default function ReleaseHome({
             <button
               type="button"
               className="v-link"
-              onClick={() =>
-                document
-                  .getElementById("new-movies")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
-              }
+              onClick={() => setCategory("trending")}
             >
               {w("See all", "ყველას ნახვა")}
               <Icon name="arrow" size={14} />
@@ -613,13 +609,84 @@ export default function ReleaseHome({
         </div>
       )}
 
-      {sections
-        .filter(
-          (s) =>
-            (!category || s.id === category) &&
-            visibleCatalog.some((item) => item.category === s.id),
-        )
-        .map((section) => (
+      {(() => {
+        const exploreViews = {
+          trending: {
+            id: "trending",
+            title: w("Trending", "ტრენდული"),
+            subtitle: w(
+              "Most popular movies, anime and series right now",
+              "ყველაზე პოპულარული ფილმები, ანიმეები და სერიალები ახლა",
+            ),
+            list: [
+              ...new Map(
+                [...trendingReleases, ...releaseCatalog].map((item) => [
+                  item.id,
+                  item,
+                ]),
+              ).values(),
+            ],
+          },
+          "top-rated": {
+            id: "top-rated",
+            title: w("Top Rated", "მაღალი რეიტინგი"),
+            subtitle: w(
+              "Highest-rated picks across movies, anime and series",
+              "ყველაზე მაღალშეფასებული ფილმები, ანიმეები და სერიალები",
+            ),
+            list: [...releaseCatalog].sort(
+              (a, b) => (b.rating || 0) - (a.rating || 0),
+            ),
+          },
+          "new-releases": {
+            id: "new-releases",
+            title: w("New Releases", "ახალი რელიზები"),
+            subtitle: w(
+              "Fresh premieres and upcoming 2026 seasons",
+              "ახალი პრემიერები და 2026 წლის სეზონები",
+            ),
+            list: releaseCatalog.filter(
+              (item) => !String(item.id).startsWith("catalog-"),
+            ),
+          },
+          recommendations: {
+            id: "recommendations",
+            title: w("Recommendations", "რეკომენდაციები"),
+            subtitle: w(
+              "Handpicked titles tailored to your watchlist",
+              "შენი კოლექციის მიხედვით შერჩეული სათაურები",
+            ),
+            list: (() => {
+              const counts = { movies: 0, anime: 0, series: 0 };
+              for (const entry of items) {
+                if (entry.kind === "Anime") counts.anime++;
+                else if (entry.kind === "Series") counts.series++;
+                else counts.movies++;
+              }
+              const unseen = releaseCatalog.filter((item) => !isSaved(item));
+              const pool = unseen.length ? unseen : releaseCatalog;
+              return [...pool].sort(
+                (a, b) =>
+                  (counts[b.category] || 0) - (counts[a.category] || 0) ||
+                  (b.rating || 0) - (a.rating || 0),
+              );
+            })(),
+          },
+        };
+        const activeExplore = category ? exploreViews[category] : null;
+        const activeSections = activeExplore
+          ? [activeExplore]
+          : sections
+              .filter(
+                (s) =>
+                  (!category || s.id === category) &&
+                  visibleCatalog.some((item) => item.category === s.id),
+              )
+              .map((s) => ({
+                ...s,
+                list: visibleCatalog.filter((item) => item.category === s.id),
+              }));
+        return activeSections.map((section) => (
           <section
             className="r-section"
             id={`new-${section.id}`}
@@ -645,99 +712,101 @@ export default function ReleaseHome({
               )}
             </div>
             <ReleaseRow
-              key={mood}
+              key={`${mood}-${section.id}`}
               title={section.title}
               lang={lang}
               scroll={!category}
             >
-              {visibleCatalog
-                .filter((item) => item.category === section.id)
-                .map((item) => {
-                  const score = item.rating || item.tmdbRating;
-                  const cardYear =
-                    item.year ||
-                    String(item.date || "").match(/\b\d{4}\b/)?.[0] ||
-                    item.date ||
-                    "2026";
-                  const kindIcon =
-                    item.category === "anime"
-                      ? "spark"
-                      : item.category === "series"
-                        ? "tv"
-                        : "clapper";
-                  const kindLabel =
-                    item.category === "anime"
-                      ? w("Anime", "ანიმე")
-                      : item.category === "series"
-                        ? w("Series", "სერიალი")
-                        : w("Movie", "ფილმი");
-                  return (
-                    <article className="r-card" key={item.id}>
-                      <div className="r-card-image">
-                        <img
-                          src={item.poster}
-                          alt={item.title}
-                          loading="lazy"
-                        />
-                        <div className="r-card-scrim" aria-hidden="true" />
-                        <button
-                          type="button"
-                          className="r-card-open"
-                          aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
-                          onClick={() => setDetail(item)}
-                        />
-                        <span className="r-card-badge">
-                          <Icon name={kindIcon} size={13} />
-                          <span>{item.label}</span>
+              {section.list.map((item) => {
+                const score = item.rating || item.tmdbRating;
+                const cardYear =
+                  item.year ||
+                  String(item.date || "").match(/\b\d{4}\b/)?.[0] ||
+                  item.date ||
+                  "2026";
+                const kindIcon =
+                  item.category === "anime"
+                    ? "spark"
+                    : item.category === "series"
+                      ? "tv"
+                      : "clapper";
+                const kindLabel =
+                  item.category === "anime"
+                    ? w("Anime", "ანიმე")
+                    : item.category === "series"
+                      ? w("Series", "სერიალი")
+                      : w("Movie", "ფილმი");
+                return (
+                  <article className="r-card" key={item.id}>
+                    <div className="r-card-image">
+                      <img
+                        src={item.poster}
+                        alt={item.title}
+                        loading="lazy"
+                      />
+                      <div className="r-card-scrim" aria-hidden="true" />
+                      <button
+                        type="button"
+                        className="r-card-open"
+                        aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
+                        onClick={() => setDetail(item)}
+                      />
+                      <span className="r-card-badge">
+                        <Icon name={kindIcon} size={13} />
+                        <span>{item.label}</span>
+                      </span>
+                      {score && (
+                        <span className="r-card-rating">
+                          <Icon name="starFill" size={12} />
+                          <span>{Number(score).toFixed(1)}</span>
                         </span>
-                        {score && (
-                          <span className="r-card-rating">
-                            <Icon name="starFill" size={12} />
-                            <span>{Number(score).toFixed(1)}</span>
+                      )}
+                      <div className="r-card-body">
+                        <div className="r-card-main">
+                          <div className="r-card-copy">
+                            <h3>{item.title}</h3>
+                            <p>{item.genre}</p>
+                          </div>
+                          <button
+                            type="button"
+                            className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
+                            disabled={isSaved(item)}
+                            aria-label={`${item.title} — ${
+                              isSaved(item)
+                                ? w("In your collection", "უკვე კოლექციაშია")
+                                : w("Save to watchlist", "სიაში შენახვა")
+                            }`}
+                            onClick={() => save(item)}
+                          >
+                            <Icon
+                              name={isSaved(item) ? "check" : "plus"}
+                              size={18}
+                            />
+                          </button>
+                        </div>
+                        <div className="r-card-meta-bar">
+                          <span className="r-card-meta-item">
+                            <Icon name="calendar" size={12} />
+                            <span>{cardYear}</span>
                           </span>
-                        )}
-                        <div className="r-card-body">
-                          <div className="r-card-main">
-                            <div className="r-card-copy">
-                              <h3>{item.title}</h3>
-                              <p>{item.genre}</p>
-                            </div>
-                            <button
-                              type="button"
-                              className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
-                              disabled={isSaved(item)}
-                              aria-label={`${item.title} — ${
-                                isSaved(item)
-                                  ? w("In your collection", "უკვე კოლექციაშია")
-                                  : w("Save to watchlist", "სიაში შენახვა")
-                              }`}
-                              onClick={() => save(item)}
-                            >
-                              <Icon
-                                name={isSaved(item) ? "check" : "plus"}
-                                size={18}
-                              />
-                            </button>
-                          </div>
-                          <div className="r-card-meta-bar">
-                            <span className="r-card-meta-item">
-                              <Icon name="calendar" size={12} />
-                              <span>{cardYear}</span>
-                            </span>
-                            <span className="r-card-meta-sep" aria-hidden="true" />
-                            <span className="r-card-meta-item">
-                              <Icon name={kindIcon} size={12} />
-                              <span>{kindLabel}</span>
-                            </span>
-                          </div>
+                          <span
+                            className="r-card-meta-sep"
+                            aria-hidden="true"
+                          />
+                          <span className="r-card-meta-item">
+                            <Icon name={kindIcon} size={12} />
+                            <span>{kindLabel}</span>
+                          </span>
                         </div>
                       </div>
-                    </article>
-                  );
-                })}
+                    </div>
+                  </article>
+                );
+              })}
             </ReleaseRow>
           </section>
-        ))}
+        ));
+      })()}
 
       {mood !== "all" && (
         <div className="mood-pagination" aria-live="polite">
