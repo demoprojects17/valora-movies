@@ -113,11 +113,17 @@ export default function ReleaseHome({
     if (!pickedStart.current) {
       pickedStart.current = true;
       setStartIndex(pickInitialFeatureIndex(featuredReleases));
-      setSlide(0);
-      heroTrack.current?.scrollTo({ left: 0, behavior: "auto" });
     }
     setStartReady(true);
   }, []);
+  useEffect(() => {
+    if (!startReady) return;
+    heroTrack.current?.scrollTo({ left: 0, behavior: "auto" });
+    heroTrack.current?.parentElement
+      ?.querySelector(".r-tabs")
+      ?.scrollTo({ left: 0, behavior: "auto" });
+    setSlide(0);
+  }, [startIndex, startReady]);
   function goToSlide(index) {
     const track = heroTrack.current;
     if (!track || !features.length) return;
@@ -303,6 +309,7 @@ export default function ReleaseHome({
           )}
           onScroll={(e) => {
             const track = e.currentTarget;
+            if (!startReady || !track.clientWidth) return;
             setSlide(Math.round(track.scrollLeft / track.clientWidth));
           }}
           onKeyDown={(e) => {
@@ -318,7 +325,7 @@ export default function ReleaseHome({
           {features.map((featured, index) => (
             <article
               className="r-hero-panel"
-              key={featured.id}
+              key={`${startIndex}-${featured.id}`}
               data-active={slide === index}
               aria-hidden={slide !== index}
               inert={slide !== index}
@@ -416,7 +423,7 @@ export default function ReleaseHome({
         >
           {features.map((item, i) => (
             <button
-              key={item.id}
+              key={`${startIndex}-${item.id}`}
               className={`r-slide ${slide === i ? "active" : ""}`}
               aria-pressed={slide === i}
               onClick={() => goToSlide(i)}

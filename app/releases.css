@@ -106,6 +106,7 @@
   grid-auto-flow: column;
   grid-auto-columns: calc(100% / 3);
   overflow-x: auto;
+  overflow-anchor: none;
   scrollbar-width: none;
   gap: 0;
   z-index: 2;
@@ -588,6 +589,7 @@
   grid-auto-columns: 100%;
   width: 100%;
   overflow-x: auto;
+  overflow-anchor: none;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -624,6 +626,7 @@
   grid-auto-flow: column;
   grid-auto-columns: max(180px, 28%);
   overflow-x: auto;
+  overflow-anchor: none;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
