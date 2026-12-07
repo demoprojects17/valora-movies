@@ -70,7 +70,7 @@ html[data-theme="bright"] .app::before {
   overflow-y: auto;
   overflow-x: hidden;
   isolation: isolate;
-  padding: 22px 16px 20px;
+  padding: 18px 16px 20px;
   gap: 6px;
   background: #080b0b;
   border-right: 1px solid rgba(255, 255, 255, 0.075);
@@ -102,17 +102,20 @@ html[data-theme="bright"] .app aside::before {
   align-items: center;
   justify-content: center;
   width: 100%;
-  gap: 10px;
-  padding: 2px 0 18px;
-  font-size: 20px;
+  height: 42px;
+  margin: 0 0 12px;
+  padding: 0;
+  gap: 9px;
+  font-size: 21px;
   font-weight: 750;
+  line-height: 1;
   letter-spacing: -0.5px;
   color: var(--ink);
 }
 
 .app .logo i {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   background: transparent !important;
@@ -123,8 +126,8 @@ html[data-theme="bright"] .app aside::before {
 }
 
 .app .logo i svg {
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
   display: block;
 }
 
@@ -1439,6 +1442,8 @@ html[data-theme="bright"] .r-scroll-button {
 @media (max-width: 600px) {
   .app .logo {
     width: auto;
+    height: auto;
+    margin: 0;
     justify-content: flex-start;
     padding: 0;
   }
