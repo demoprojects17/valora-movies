@@ -3008,22 +3008,38 @@ dialog.title-details .td-star-base {
 
 dialog.title-details .td-star-fill {
   color: #5ce08b;
-  filter: drop-shadow(0 0 8px rgba(92, 224, 139, 0.58));
+  filter: drop-shadow(0 0 6px rgba(92, 224, 139, 0.45));
+}
+
+dialog.title-details .td-star-clip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
 dialog.title-details .td-stars button[data-fill="empty"] .td-star-fill {
-  clip-path: inset(0 100% 0 0);
   opacity: 0;
 }
 
+dialog.title-details .td-stars button[data-fill="empty"] .td-star-clip {
+  clip-path: inset(0 100% 0 0);
+}
+
 dialog.title-details .td-stars button[data-fill="half"] .td-star-fill {
-  clip-path: inset(0 50% 0 0);
   opacity: 1;
 }
 
+dialog.title-details .td-stars button[data-fill="half"] .td-star-clip {
+  clip-path: inset(0 50% 0 0);
+}
+
 dialog.title-details .td-stars button[data-fill="full"] .td-star-fill {
-  clip-path: inset(0 0 0 0);
   opacity: 1;
+}
+
+dialog.title-details .td-stars button[data-fill="full"] .td-star-clip {
+  clip-path: inset(0 0 0 0);
 }
 
 dialog.title-details .td-status-select {

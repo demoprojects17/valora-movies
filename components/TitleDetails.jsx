@@ -248,9 +248,12 @@ export default function TitleDetails({
                 const currentRating = Number(personalItem?.rating) || 0;
                 const displayScore = hoverScore ?? currentRating;
                 const nextRatingFor = (starIdx) => {
-                  const half = starIdx * 2 - 1;
+                  const prevFull = (starIdx - 1) * 2;
+                  const half = starIdx * 2 - 0.5;
                   const full = starIdx * 2;
-                  return currentRating === half ? full : half;
+                  const isCurrentHalf =
+                    currentRating > prevFull && currentRating < full;
+                  return isCurrentHalf ? full : half;
                 };
                 return (
                   <>
@@ -266,12 +269,12 @@ export default function TitleDetails({
                       onMouseLeave={() => setHoverScore(null)}
                     >
                       {[1, 2, 3, 4, 5].map((starIdx) => {
-                        const half = starIdx * 2 - 1;
+                        const prevFull = (starIdx - 1) * 2;
                         const full = starIdx * 2;
                         const fillState =
                           displayScore >= full
                             ? "full"
-                            : displayScore === half
+                            : displayScore > prevFull
                               ? "half"
                               : "empty";
                         const targetScore = nextRatingFor(starIdx);
@@ -286,7 +289,7 @@ export default function TitleDetails({
                               `დააჭირე ${targetScore}/10-სთვის (ორჯერ დაჭერა: ${full}/10)`,
                             )}
                             aria-pressed={
-                              currentRating === half || currentRating === full
+                              currentRating > prevFull && currentRating <= full
                             }
                             onMouseEnter={() => setHoverScore(targetScore)}
                             onFocus={() => setHoverScore(targetScore)}
@@ -311,7 +314,9 @@ export default function TitleDetails({
                                 <Icon name="starFill" size={26} />
                               </span>
                               <span className="td-star-fill">
-                                <Icon name="starFill" size={26} />
+                                <span className="td-star-clip">
+                                  <Icon name="starFill" size={26} />
+                                </span>
                               </span>
                             </span>
                           </button>

@@ -76,8 +76,8 @@ const toKindOptions = (kinds) =>
     icon: kindIcons[k.id] || "film",
   }));
 function Rating({ first, value, onChange, id, className = "", plain }) {
-  const scores = Array.from({ length: 10 }, (_, idx) => {
-    const n = 10 - idx;
+  const scores = Array.from({ length: 19 }, (_, idx) => {
+    const n = 10 - idx * 0.5;
     return { value: String(n), label: String(n), icon: "starFill" };
   });
   const options = value
