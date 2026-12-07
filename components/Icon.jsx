@@ -58,6 +58,9 @@ export default function Icon({ name, size = 20 }) {
     playOutline: "M7.5 5.2v13.6L18.5 12 7.5 5.2Z",
     flag: "M5 21V4m0 1h13l-2.2 4.5L18 14H5m4.2-9v9m4.3-9v9M5 9.5h10.8",
     ban: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM5.7 5.7l12.6 12.6",
+    external:
+      "M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5",
+    refresh: "M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5",
   };
   if (filled[name]) {
     return (

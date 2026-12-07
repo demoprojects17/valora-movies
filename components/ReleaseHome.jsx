@@ -968,7 +968,7 @@ export default function ReleaseHome({
             <>
               <button
                 type="button"
-                className="v-button"
+                className="td-btn-primary"
                 onClick={() => {
                   const selected = detail;
                   setDetail(null);
@@ -986,17 +986,21 @@ export default function ReleaseHome({
                   });
                 }}
               >
-                ▶ {w("Watch trailer", "თრეილერის ნახვა")}
+                <Icon name="playFill" size={14} />
+                <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
               </button>
               <button
                 type="button"
-                className="v-button primary"
+                className={`td-btn-ghost${isSaved(detail) ? " saved" : ""}`}
                 disabled={isSaved(detail)}
                 onClick={() => save(detail)}
               >
-                {isSaved(detail)
-                  ? w("In your collection", "შენახულია სანახავ სიაში")
-                  : w("Add to watchlist", "სანახავ სიაში დამატება")}
+                <Icon name={isSaved(detail) ? "check" : "plus"} size={15} />
+                <span>
+                  {isSaved(detail)
+                    ? w("In your collection", "შენახულია სანახავ სიაში")
+                    : w("Add to watchlist", "სანახავ სიაში დამატება")}
+                </span>
               </button>
             </>
           }

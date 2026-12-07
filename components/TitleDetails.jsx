@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
+import Icon from "./Icon";
 import NeonSelect from "./NeonSelect";
 
 export default function TitleDetails({
@@ -49,7 +50,38 @@ export default function TitleDetails({
   const coverSource =
     item.backdrop || data?.backdrop || data?.poster || item.poster;
   const coverImage = upgradeTmdbImage(coverSource, "original");
-  const rating = info.tmdbRating;
+  const rating = info.tmdbRating || item.rating || null;
+  const isAnime = item.category === "anime" || item.kind === "Anime";
+  const isSeries = item.category === "series" || item.kind === "Series";
+  const categoryLabel = isAnime
+    ? w("Anime", "ანიმე")
+    : isSeries
+      ? w("Series", "სერიალი")
+      : w("Movie", "ფილმი");
+  const rateHeading = isAnime
+    ? w("Rate this anime", "შეაფასე ანიმე")
+    : isSeries
+      ? w("Rate this series", "შეაფასე სერიალი")
+      : w("Rate this movie", "შეაფასე ფილმი");
+  const releaseYear =
+    info.year ||
+    item.year ||
+    String(item.date || "").match(/\b\d{4}\b/)?.[0] ||
+    "";
+  const genreList = data?.genres?.length
+    ? data.genres.slice(0, 3)
+    : item.genre
+      ? String(item.genre)
+          .split("·")
+          .map((g) => g.trim())
+          .filter(Boolean)
+      : [];
+  const tmdbHref =
+    data?.tmdbId && data?.media
+      ? `https://www.themoviedb.org/${data.media}/${data.tmdbId}`
+      : item.tmdbId && item.media
+        ? `https://www.themoviedb.org/${item.media}/${item.tmdbId}`
+        : null;
   return (
     <dialog
       ref={dialog}
@@ -74,40 +106,51 @@ export default function TitleDetails({
           <img
             className="td-cover-image"
             src={coverImage}
-            onError={(event) => { if (item.poster && event.currentTarget.getAttribute("src") !== item.poster) event.currentTarget.src = item.poster; }}
+            onError={(event) => {
+              const fallback = upgradeTmdbImage(item.poster, "w780");
+              if (fallback && event.currentTarget.getAttribute("src") !== fallback)
+                event.currentTarget.src = fallback;
+            }}
             alt=""
           />
         )}
         <div className="td-cover-shade" />
         <span className="td-category">
-          {item.category === "anime" || item.kind === "Anime"
-            ? w("Anime", "ანიმე")
-            : item.category === "series" || item.kind === "Series"
-              ? w("Series", "სერიალი")
-              : w("Movie", "ფილმი")}{" "}
-          / {info.year || item.year || ""}
+          {categoryLabel}
+          {releaseYear ? ` / ${releaseYear}` : ""}
         </span>
         <button
+          type="button"
           className="td-close"
           aria-label={w("Close", "დახურვა")}
           onClick={onClose}
         >
-          ×
+          <Icon name="close" size={17} />
         </button>
       </div>
       <div className="td-content">
         <div className="td-heading">
           <div className="td-title">
             <span className="td-kicker">
-              {w("Your next story", "შენი შემდეგი ისტორია")}
+              <span className="td-kicker-dot" aria-hidden="true" />
+              <span>{w("Your next story", "შენი შემდეგი ისტორია")}</span>
             </span>
             <h2>{item.title}</h2>
             <div className="td-genres">
-              {(data?.genres || (item.genre ? [item.genre] : [])).map((g) => (
-                <span key={g}>{g}</span>
+              {genreList.map((g, idx) => (
+                <span key={g}>
+                  <Icon
+                    name={idx === 0 ? "clapper" : idx === 1 ? "starFill" : "spark"}
+                    size={12}
+                  />
+                  {g}
+                </span>
               ))}
-              {(info.year || item.date) && (
-                <span>{info.year || item.date}</span>
+              {releaseYear && (
+                <span>
+                  <Icon name="calendar" size={12} />
+                  {releaseYear}
+                </span>
               )}
             </div>
           </div>
@@ -115,23 +158,41 @@ export default function TitleDetails({
             className="td-rating"
             aria-label={w("TMDB rating", "TMDB რეიტინგი")}
           >
-            <div>
-              <span aria-hidden="true">★</span>{" "}
+            <div className="td-rating-score">
+              <Icon name="starFill" size={20} />
               <strong>{rating ? Number(rating).toFixed(1) : "—"}</strong>
               <small>/ 10</small>
             </div>
-            <span>
-              TMDB
-              {data?.votes
-                ? ` · ${data.votes.toLocaleString()} ${w("votes", "შეფასება")}`
-                : ""}
-            </span>
+            {tmdbHref ? (
+              <a
+                className="td-rating-src"
+                href={tmdbHref}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>
+                  TMDB
+                  {data?.votes
+                    ? ` · ${data.votes.toLocaleString()}`
+                    : ""}
+                </span>
+                <Icon name="external" size={12} />
+              </a>
+            ) : (
+              <span className="td-rating-src">
+                <span>TMDB</span>
+                <Icon name="external" size={12} />
+              </span>
+            )}
           </div>
         </div>
         {actions && <div className="td-actions">{actions}</div>}
         <div className="td-columns">
           <section className="td-about">
-            <h3>{w("About the story", "ისტორიის შესახებ")}</h3>
+            <div className="td-card-head">
+              <span className="td-card-bar" aria-hidden="true" />
+              <h3>{w("About the story", "ისტორიის შესახებ")}</h3>
+            </div>
             <p className="td-overview">
               {(lang === "ka" && item.description) ||
                 info.overview ||
@@ -141,51 +202,59 @@ export default function TitleDetails({
                   "აღწერა ჯერ არ არის ხელმისაწვდომი.",
                 )}
             </p>
-            {[
-              [w("Release", "გამოშვება"), info.year || item.date || item.year],
-              [
-                w("Runtime", "ხანგრძლივობა"),
-                info.runtime ? `${info.runtime} ${w("min", "წთ")}` : null,
-              ],
-              [w("Seasons", "სეზონები"), info.seasons],
-              [w("Episodes", "ეპიზოდები"), info.episodes],
-            ]
-              .filter(([, value]) => value)
-              .map(([label, value]) => (
-                <div className="td-info-row" key={label}>
-                  <span>{label}</span>
-                  <strong>{value}</strong>
-                </div>
-              ))}
-            <div role="status" className="td-status">
-              {state === "loading" &&
-                w("Loading details…", "ინფორმაცია იტვირთება…")}
-              {state === "error" && (
-                <>
-                  {w(
-                    "Couldn't load additional details.",
-                    "დამატებითი ინფორმაციის ჩატვირთვა ვერ მოხერხდა.",
-                  )}{" "}
-                  <button onClick={() => setRetry((n) => n + 1)}>
-                    {w("Retry", "ხელახლა ცდა")}
-                  </button>
-                </>
-              )}
+            <div className="td-info-list">
+              {[
+                [w("Release", "გამოშვება"), info.year || item.date || item.year],
+                [
+                  w("Runtime", "ხანგრძლივობა"),
+                  info.runtime ? `${info.runtime} ${w("min", "წთ")}` : null,
+                ],
+                [w("Seasons", "სეზონები"), info.seasons],
+                [w("Episodes", "ეპიზოდები"), info.episodes],
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div className="td-info-row" key={label}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                  </div>
+                ))}
             </div>
+            {(state === "loading" || state === "error") && (
+              <div role="status" className="td-status">
+                {state === "loading" &&
+                  w("Loading details…", "ინფორმაცია იტვირთება…")}
+                {state === "error" && (
+                  <>
+                    <span>
+                      {w(
+                        "Couldn't load additional details.",
+                        "დამატებითი ინფორმაციის ჩატვირთვა ვერ მოხერხდა.",
+                      )}
+                    </span>
+                    <button
+                      type="button"
+                      className="td-retry"
+                      onClick={() => setRetry((n) => n + 1)}
+                    >
+                      <Icon name="refresh" size={13} />
+                      <span>{w("Retry", "ხელახლა ცდა")}</span>
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
           </section>
           {onPersonalChange && (
             <section className="td-personal">
-              <span className="td-kicker">
-                {w("Your film journal", "შენი კინოჟურნალი")}
-              </span>
-              <h3>{w("Your rating", "შენი შეფასება")}</h3>
-              <p>
+              <div className="td-card-head">
+                <span className="td-card-bar" aria-hidden="true" />
+                <h3>{rateHeading}</h3>
+              </div>
+              <p className="td-personal-sub">
                 {personalItem?.rating
-                  ? `${personalItem.rating} / 10`
-                  : w(
-                      "What impression did it leave?",
-                      "რა შთაბეჭდილება დაგრჩა?",
-                    )}
+                  ? `${w("Your rating", "შენი შეფასება")}: ${personalItem.rating} / 10`
+                  : w("Your rating", "შენი შეფასება")}
               </p>
               <div
                 className="td-stars"
@@ -203,7 +272,7 @@ export default function TitleDetails({
                     }
                     className={personalItem?.rating >= score ? "selected" : ""}
                   >
-                    ★
+                    <Icon name="starFill" size={24} />
                   </button>
                 ))}
               </div>
@@ -213,31 +282,72 @@ export default function TitleDetails({
                 ariaLabel={w("Watch status", "ყურების სტატუსი")}
                 value={personalItem?.status || "want"}
                 options={[
-                  { value: "want", label: w("Want to watch", "მინდა ვუყურო"), icon: "playOutline" },
-                  { value: "watching", label: w("Watching", "ვუყურებ"), icon: "check" },
-                  { value: "seen", label: w("Watched", "ნანახი"), icon: "flag" },
-                  { value: "dropped", label: w("Dropped", "მიტოვებული"), icon: "ban" },
+                  {
+                    value: "want",
+                    label: w("Want to watch", "მინდა ვუყურო"),
+                    icon: "playOutline",
+                  },
+                  {
+                    value: "watching",
+                    label: w("Watching", "ვუყურებ"),
+                    icon: "check",
+                  },
+                  {
+                    value: "seen",
+                    label: w("Watched", "ნანახი"),
+                    icon: "flag",
+                  },
+                  {
+                    value: "dropped",
+                    label: w("Dropped", "მიტოვებული"),
+                    icon: "ban",
+                  },
                 ]}
                 onChange={(next) =>
                   onPersonalChange({ ...data, ...item }, { status: next })
                 }
               />
               <span className="td-note">
-                {w(
-                  "Your rating and watch status are saved to your collection.",
-                  "შეფასება და სტატუსი შენს კოლექციაში ინახება.",
-                )}
+                <Icon name="check" size={14} />
+                <span>
+                  {w(
+                    "Your rating and watch status are saved to your collection.",
+                    "შეფასება და სტატუსი შენს კოლექციაში ინახება.",
+                  )}
+                </span>
               </span>
-              {personalItem && onRemove && <button type="button" className="td-remove" onClick={() => { if (window.confirm(w(`Remove "${item.title}" from your collection?`, `წაიშალოს „${item.title}“ კოლექციიდან?`))) { onRemove(personalItem.id); onClose(); } }}>{w("Remove from collection", "კოლექციიდან წაშლა")}</button>}
+              {personalItem && onRemove && (
+                <button
+                  type="button"
+                  className="td-remove"
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        w(
+                          `Remove "${item.title}" from your collection?`,
+                          `წაიშალოს „${item.title}“ კოლექციიდან?`,
+                        ),
+                      )
+                    ) {
+                      onRemove(personalItem.id);
+                      onClose();
+                    }
+                  }}
+                >
+                  {w("Remove from collection", "კოლექციიდან წაშლა")}
+                </button>
+              )}
             </section>
           )}
         </div>
         <div className="td-foot">
-          ✧{" "}
-          {w(
-            "Save it for your next movie night.",
-            "შეინახე შენი შემდეგი კინოსაღამოსთვის.",
-          )}
+          <Icon name="moon" size={15} />
+          <span>
+            {w(
+              "Save it for your next movie night.",
+              "შეინახე შენი შემდეგი კინოსაღამოსთვის.",
+            )}
+          </span>
         </div>
       </div>
     </dialog>

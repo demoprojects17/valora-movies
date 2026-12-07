@@ -1613,14 +1613,16 @@ export default function VeloraApp({ initialPage = "discover" }) {
           onClose={() => setDetailItem(null)}
           actions={
             <button
-              className="primary"
+              type="button"
+              className="td-btn-primary"
               onClick={() => {
                 const selected = detailItem;
                 setDetailItem(null);
                 void playTrailer(selected);
               }}
             >
-              {w("Watch trailer", "თრეილერის ნახვა")}
+              <Icon name="playFill" size={14} />
+              <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
             </button>
           }
         />
