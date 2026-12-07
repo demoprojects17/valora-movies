@@ -20,6 +20,7 @@ export default function TitleDetails({
   const [retry, setRetry] = useState(0);
   const [hoverScore, setHoverScore] = useState(null);
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const lastPointerType = useRef("mouse");
   const w = (en, ka) => (lang === "ka" ? ka : en);
   useEffect(() => {
     const el = dialog.current;
@@ -247,13 +248,18 @@ export default function TitleDetails({
               {(() => {
                 const currentRating = Number(personalItem?.rating) || 0;
                 const displayScore = hoverScore ?? currentRating;
-                const nextRatingFor = (starIdx) => {
+                const toggleRatingFor = (starIdx) => {
                   const prevFull = (starIdx - 1) * 2;
                   const half = starIdx * 2 - 0.5;
                   const full = starIdx * 2;
                   const isCurrentHalf =
                     currentRating > prevFull && currentRating < full;
                   return isCurrentHalf ? full : half;
+                };
+                const scoreFromPointer = (e, starIdx) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const isLeftHalf = e.clientX < rect.left + rect.width / 2;
+                  return isLeftHalf ? starIdx * 2 - 0.5 : starIdx * 2;
                 };
                 return (
                   <>
@@ -267,9 +273,11 @@ export default function TitleDetails({
                       role="group"
                       aria-label={w("Your rating", "შენი შეფასება")}
                       onMouseLeave={() => setHoverScore(null)}
+                      onPointerLeave={() => setHoverScore(null)}
                     >
                       {[1, 2, 3, 4, 5].map((starIdx) => {
                         const prevFull = (starIdx - 1) * 2;
+                        const half = starIdx * 2 - 0.5;
                         const full = starIdx * 2;
                         const fillState =
                           displayScore >= full
@@ -277,24 +285,51 @@ export default function TitleDetails({
                             : displayScore > prevFull
                               ? "half"
                               : "empty";
-                        const targetScore = nextRatingFor(starIdx);
+                        const toggleScore = toggleRatingFor(starIdx);
                         return (
                           <button
                             type="button"
                             key={starIdx}
                             data-fill={fillState}
-                            aria-label={`${targetScore} / 10`}
-                            title={w(
-                              `Click for ${targetScore}/10 (click twice for ${full}/10)`,
-                              `დააჭირე ${targetScore}/10-სთვის (ორჯერ დაჭერა: ${full}/10)`,
-                            )}
+                            aria-label={`${half} / ${full} / 10`}
+                            title={`${half} / 10 · ${full} / 10`}
                             aria-pressed={
                               currentRating > prevFull && currentRating <= full
                             }
-                            onMouseEnter={() => setHoverScore(targetScore)}
-                            onFocus={() => setHoverScore(targetScore)}
+                            onPointerDown={(e) => {
+                              lastPointerType.current =
+                                e.pointerType || "mouse";
+                            }}
+                            onPointerMove={(e) => {
+                              if (e.pointerType === "touch") return;
+                              lastPointerType.current =
+                                e.pointerType || "mouse";
+                              setHoverScore(scoreFromPointer(e, starIdx));
+                            }}
+                            onMouseMove={(e) => {
+                              if (lastPointerType.current === "touch") return;
+                              setHoverScore(scoreFromPointer(e, starIdx));
+                            }}
+                            onFocus={() => {
+                              if (lastPointerType.current === "touch") return;
+                              setHoverScore(toggleScore);
+                            }}
                             onBlur={() => setHoverScore(null)}
-                            onClick={() => {
+                            onClick={(e) => {
+                              const isTouch =
+                                lastPointerType.current === "touch" ||
+                                (typeof window !== "undefined" &&
+                                  window.matchMedia?.(
+                                    "(hover: none) and (pointer: coarse)",
+                                  )?.matches &&
+                                  e.clientX === 0 &&
+                                  e.clientY === 0);
+                              const hasPointerCoords =
+                                e.clientX !== 0 || e.clientY !== 0;
+                              const chosenScore =
+                                isTouch || !hasPointerCoords
+                                  ? toggleScore
+                                  : scoreFromPointer(e, starIdx);
                               setHoverScore(null);
                               onPersonalChange(
                                 {
@@ -304,7 +339,7 @@ export default function TitleDetails({
                                     ? { id: personalItem.id }
                                     : {}),
                                 },
-                                { rating: targetScore },
+                                { rating: chosenScore },
                               );
                             }}
                             className={fillState !== "empty" ? "selected" : ""}
