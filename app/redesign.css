@@ -144,7 +144,6 @@ html[data-theme="bright"] .app .logo i svg {
   font-weight: 500;
   text-decoration: none;
   transition:
-    background 0.16s ease,
     border-color 0.16s ease,
     color 0.16s ease;
 }
@@ -266,6 +265,7 @@ html[data-theme="bright"] .app aside .nav.on svg {
   font-size: 12.5px;
   font-weight: 700;
   box-shadow: 0 0 22px rgba(92, 224, 139, 0.28);
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .side-promo-cta:hover {
@@ -274,9 +274,10 @@ html[data-theme="bright"] .app aside .nav.on svg {
 }
 
 html[data-theme="bright"] .app .side-promo {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: #d9e7de;
+  background: rgba(246, 250, 248, 0.74);
+  border-color: rgba(190, 214, 200, 0.72);
   box-shadow: 0 8px 24px rgba(15, 40, 26, 0.06);
+  backdrop-filter: blur(14px);
 }
 
 html[data-theme="bright"] .app .side-promo-star {
@@ -900,7 +901,6 @@ html[data-theme="bright"] .r-trend-card:hover {
   font-size: 13px;
   font-weight: 500;
   transition:
-    background 0.16s ease,
     border-color 0.16s ease,
     color 0.16s ease,
     box-shadow 0.16s ease;
@@ -924,8 +924,9 @@ html[data-theme="bright"] .r-trend-card:hover {
 }
 
 html[data-theme="bright"] .app .r-home .r-genre-pill {
-  background: #eef2f0;
-  border: 1px solid #dfe6e2;
+  background: rgba(238, 242, 240, 0.84);
+  border: 1px solid rgba(204, 218, 210, 0.85);
+  backdrop-filter: blur(8px);
   color: #24302a;
 }
 
