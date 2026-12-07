@@ -1,6 +1,6 @@
 {
-  "name": "Velora",
-  "short_name": "Velora",
+  "name": "RateIO",
+  "short_name": "RateIO",
   "description": "Movies, anime and series tracker",
   "start_url": "./",
   "display": "standalone",

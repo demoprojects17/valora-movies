@@ -726,9 +726,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
     <>
       <div className="app">
         <aside>
-          <a className="logo" href="/" aria-label={w("Velora — Home", "Velora — მთავარი გვერდი")} style={{ color: "inherit", textDecoration: "none" }}>
+          <a className="logo" href="/" aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")} style={{ color: "inherit", textDecoration: "none" }}>
             <i />
-            Velora
+            RateIO
           </a>
           <div className="mobile-tools">
             <button

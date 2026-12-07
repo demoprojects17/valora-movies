@@ -1,8 +1,8 @@
-# Velora
+# RateIO
 
-[გახსენი Velora / Open website](https://velora.demurigegia0.workers.dev/)
+[გახსენი RateIO / Open website](https://velora.demurigegia0.workers.dev/)
 
-Movies, anime and series tracker built with Next.js App Router and React. The app keeps the original Velora design, Georgian/English interface, local library and Supabase synchronization.
+Movies, anime and series tracker built with Next.js App Router and React. The app keeps the original RateIO design, Georgian/English interface, local library and Supabase synchronization.
 
 ## Run locally
 

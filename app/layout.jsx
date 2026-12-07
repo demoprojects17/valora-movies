@@ -5,14 +5,14 @@ import "./mobile.css";
 import "./themes.css";
 
 export const metadata = {
-  title: "Velora — Movies & Series Tracker",
+  title: "RateIO — Movies & Series Tracker",
   description:
     "Movies, anime and series in one library, saved and synced across all your devices.",
   manifest: "/manifest.json",
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   appleWebApp: {
     capable: true,
-    title: "Velora",
+    title: "RateIO",
     statusBarStyle: "black-translucent",
   },
   robots: { index: false, follow: false },
