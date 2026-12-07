@@ -7,6 +7,7 @@ import TitleDetails from "./TitleDetails";
 import CabinetProfile from "./CabinetProfile";
 import ReleaseHome from "./ReleaseHome";
 import ProfileAvatar from "./ProfileAvatar";
+import NeonSelect from "./NeonSelect";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
 import {
@@ -50,23 +51,49 @@ function Dialog({ id, open, onClose, children, style }) {
     </dialog>
   );
 }
-function Options({ values }) {
-  return values.map((v) => (
-    <option key={v.id} value={v.id}>
-      {v.label}
-    </option>
-  ));
-}
-function Rating({ first, plain = false, ...props }) {
+const statusIcons = {
+  want: "playOutline",
+  watching: "check",
+  seen: "flag",
+  dropped: "ban",
+};
+const kindIcons = {
+  Film: "film",
+  Anime: "spark",
+  Series: "tv",
+};
+const toStatusOptions = (statuses) =>
+  statuses.map((s) => ({
+    value: s.id,
+    label: s.label,
+    icon: statusIcons[s.id] || "check",
+  }));
+const toKindOptions = (kinds) =>
+  kinds.map((k) => ({
+    value: k.id,
+    label: k.label,
+    icon: kindIcons[k.id] || "film",
+  }));
+function Rating({ first, value, onChange, id, className = "", plain }) {
+  const scores = Array.from({ length: 10 }, (_, idx) => {
+    const n = 10 - idx;
+    return { value: String(n), label: String(n), icon: "starFill" };
+  });
+  const options = value
+    ? [...scores, { value: "", label: first, clear: true }]
+    : scores;
   return (
-    <select aria-label="Rating" {...props}>
-      <option value="">{first}</option>
-      {Array.from({ length: 10 }, (_, i) => 10 - i).map((n) => (
-        <option key={n} value={n}>
-          {plain ? n : `★ ${n}`}
-        </option>
-      ))}
-    </select>
+    <NeonSelect
+      id={id}
+      variant="rating"
+      className={className}
+      ariaLabel="Rating"
+      leadingIcon="starFill"
+      placeholder={first}
+      value={value ? String(value) : ""}
+      options={options}
+      onChange={(next) => onChange({ target: { value: next } })}
+    />
   );
 }
 function Card({
@@ -288,40 +315,26 @@ function Card({
           </div>
 
           <div className="cab-controls">
-            <div className="cab-select-wrap status">
-              <span className="cab-select-lead" aria-hidden="true">
-                <Icon name="calendar" size={13} />
-              </span>
-              <select
-                aria-label="Status"
-                value={status.id}
-                onChange={(e) => update(i.id, { status: e.target.value })}
-              >
-                <Options values={statuses} />
-              </select>
-              <span className="cab-select-chev" aria-hidden="true">
-                <Icon name="chevronDown" size={14} />
-              </span>
-            </div>
-
-            <div className="cab-select-wrap rating">
-              <span className="cab-select-lead star" aria-hidden="true">
-                <Icon name="starFill" size={12} />
-              </span>
-              <Rating
-                plain
-                first="1–10"
-                value={i.rating || ""}
-                onChange={(e) =>
-                  update(i.id, {
-                    rating: e.target.value ? Number(e.target.value) : null,
-                  })
-                }
-              />
-              <span className="cab-select-chev" aria-hidden="true">
-                <Icon name="chevronDown" size={14} />
-              </span>
-            </div>
+            <NeonSelect
+              variant="status"
+              className="cab-select-status"
+              ariaLabel="Status"
+              leadingIcon="calendar"
+              value={status.id}
+              options={toStatusOptions(statuses)}
+              onChange={(next) => update(i.id, { status: next })}
+            />
+            <Rating
+              plain
+              className="cab-select-rating"
+              first="1–10"
+              value={i.rating || ""}
+              onChange={(e) =>
+                update(i.id, {
+                  rating: e.target.value ? Number(e.target.value) : null,
+                })
+              }
+            />
           </div>
         </div>
       </div>
@@ -351,13 +364,14 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
             .join(" · ")}
         </div>
       </div>
-      <select
-        aria-label="Type"
+      <NeonSelect
+        variant="status"
+        className="neon-compact"
+        ariaLabel="Type"
         value={kind}
-        onChange={(e) => setKind(e.target.value)}
-      >
-        <Options values={kinds} />
-      </select>
+        options={toKindOptions(kinds)}
+        onChange={(next) => setKind(next)}
+      />
       <button
         className={have ? "" : "primary"}
         disabled={have}
@@ -1239,13 +1253,13 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   />
                 )}
                 <div className="f2" hidden={search.trim().length < 2}>
-                  <select
-                    aria-label="Add with status"
+                  <NeonSelect
+                    variant="status"
+                    ariaLabel="Add with status"
                     value={sStatus}
-                    onChange={(e) => setSStatus(e.target.value)}
-                  >
-                    <Options values={statuses} />
-                  </select>
+                    options={toStatusOptions(statuses)}
+                    onChange={(next) => setSStatus(next)}
+                  />
                   <Rating
                     first={t("notRated")}
                     value={sRating}
@@ -1340,19 +1354,18 @@ export default function VeloraApp({ initialPage = "discover" }) {
                             </button>
                           ),
                         )}
-                      <select
-                        aria-label="Sort"
+                      <NeonSelect
+                        variant="status"
+                        className="neon-compact"
+                        ariaLabel="Sort"
                         value={sort}
-                        onChange={(e) => setSort(e.target.value)}
-                      >
-                        <Options
-                          values={[
-                            { id: "new", label: t("sortRecent") },
-                            { id: "rating", label: t("sortRating") },
-                            { id: "title", label: t("sortTitle") },
-                          ]}
-                        />
-                      </select>
+                        options={[
+                          { id: "new", value: "new", label: t("sortRecent"), icon: "clock" },
+                          { id: "rating", value: "rating", label: t("sortRating"), icon: "starFill" },
+                          { id: "title", value: "title", label: t("sortTitle"), icon: "grid" },
+                        ]}
+                        onChange={(next) => setSort(next)}
+                      />
                     </div>
                     {filtered.length ? (
                       cards(filtered, "grid")
@@ -1369,14 +1382,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
       <Dialog id="dlg" open={modal === "add"} onClose={close}>
         <h3>{w("Add a title", "სათაურის დამატება")}</h3>
         <div className="f2" style={{ margin: "0 0 8px" }}>
-          <select
+          <NeonSelect
             id="sStatus"
-            aria-label="Status"
+            variant="status"
+            ariaLabel="Status"
             value={sStatus}
-            onChange={(e) => setSStatus(e.target.value)}
-          >
-            <Options values={statuses} />
-          </select>
+            options={toStatusOptions(statuses)}
+            onChange={(next) => setSStatus(next)}
+          />
           <Rating
             id="sRating"
             first={t("notRated")}
@@ -1459,14 +1472,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
-              <select
+              <NeonSelect
                 id="kind"
-                aria-label="Type"
+                variant="status"
+                ariaLabel="Type"
                 value={kind}
-                onChange={(e) => setKind(e.target.value)}
-              >
-                <Options values={kinds} />
-              </select>
+                options={toKindOptions(kinds)}
+                onChange={(next) => setKind(next)}
+              />
               <input
                 id="year"
                 placeholder={w("Year", "წელი")}
@@ -1478,14 +1491,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
               />
             </div>
             <div className="f2">
-              <select
+              <NeonSelect
                 id="status"
-                aria-label="Status"
+                variant="status"
+                ariaLabel="Status"
                 value={status}
-                onChange={(e) => setStatus(e.target.value)}
-              >
-                <Options values={statuses} />
-              </select>
+                options={toStatusOptions(statuses)}
+                onChange={(next) => setStatus(next)}
+              />
               <Rating
                 id="rating"
                 first={t("notRated")}
@@ -1521,22 +1534,22 @@ export default function VeloraApp({ initialPage = "discover" }) {
             onChange={(e) => setBulk(e.target.value)}
           />
           <div className="f2">
-            <select
+            <NeonSelect
               id="bKind"
-              aria-label="Type for all"
+              variant="status"
+              ariaLabel="Type for all"
               value={bKind}
-              onChange={(e) => setBKind(e.target.value)}
-            >
-              <Options values={kinds} />
-            </select>
-            <select
+              options={toKindOptions(kinds)}
+              onChange={(next) => setBKind(next)}
+            />
+            <NeonSelect
               id="bStatus"
-              aria-label="Status for all"
+              variant="status"
+              ariaLabel="Status for all"
               value={bStatus}
-              onChange={(e) => setBStatus(e.target.value)}
-            >
-              <Options values={statuses} />
-            </select>
+              options={toStatusOptions(statuses)}
+              onChange={(next) => setBStatus(next)}
+            />
             <button
               className="primary"
               id="bAdd"

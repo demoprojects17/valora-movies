@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
+import NeonSelect from "./NeonSelect";
 
 export default function TitleDetails({
   item,
@@ -206,27 +207,21 @@ export default function TitleDetails({
                   </button>
                 ))}
               </div>
-              <select
-                aria-label={w("Watch status", "ყურების სტატუსი")}
+              <NeonSelect
+                variant="status"
+                className="td-status-select"
+                ariaLabel={w("Watch status", "ყურების სტატუსი")}
                 value={personalItem?.status || "want"}
-                onChange={(e) =>
-                  onPersonalChange(
-                    { ...data, ...item },
-                    { status: e.target.value },
-                  )
+                options={[
+                  { value: "want", label: w("Want to watch", "მინდა ვუყურო"), icon: "playOutline" },
+                  { value: "watching", label: w("Watching", "ვუყურებ"), icon: "check" },
+                  { value: "seen", label: w("Watched", "ნანახი"), icon: "flag" },
+                  { value: "dropped", label: w("Dropped", "მიტოვებული"), icon: "ban" },
+                ]}
+                onChange={(next) =>
+                  onPersonalChange({ ...data, ...item }, { status: next })
                 }
-              >
-                {[
-                  ["want", w("Want to watch", "მინდა ვუყურო")],
-                  ["watching", w("Watching", "ვუყურებ")],
-                  ["seen", w("Watched", "ნანახი")],
-                  ["dropped", w("Dropped", "მიტოვებული")],
-                ].map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
+              />
               <span className="td-note">
                 {w(
                   "Your rating and watch status are saved to your collection.",
