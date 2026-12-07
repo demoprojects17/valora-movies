@@ -10,8 +10,10 @@ import {
   pickInitialFeatureIndex,
   releaseCatalog,
   rotateReleases,
+  trendingReleases,
   wrapSlideIndex,
 } from "../lib/releases";
+
 export default function ReleaseHome({
   items,
   onSave,
@@ -38,19 +40,25 @@ export default function ReleaseHome({
   useEffect(() => {
     setMood("all");
   }, [category]);
-  const moods = [
-    { id: "all", label: w("All stories", "ყველა ისტორია"), icon: "grid" },
-    { id: "tense", label: w("Tense", "დაძაბული"), icon: "film" },
-    { id: "light", label: w("Light", "მსუბუქი"), icon: "sun" },
-    { id: "fantasy", label: w("Fantastic", "ფანტასტიკური"), icon: "spark" },
-    { id: "emotional", label: w("Emotional", "ემოციური"), icon: "bookmark" },
+
+  const genres = [
+    { id: "action", label: w("Action", "მძაფრსიუჟეტიანი"), icon: "clapper" },
+    { id: "drama", label: w("Drama", "დრამა"), icon: "mask" },
+    { id: "comedy", label: w("Comedy", "კომედია"), icon: "smile" },
+    { id: "scifi", label: w("Sci-Fi", "ფანტასტიკა"), icon: "scifi" },
+    { id: "thriller", label: w("Thriller", "თრილერი"), icon: "ghost" },
+    { id: "romance", label: w("Romance", "რომანტიკა"), icon: "heart" },
+    { id: "fantasy", label: w("Fantasy", "ფენტეზი"), icon: "sword" },
+    { id: "anime", label: w("Anime", "ანიმე"), icon: "gamepad" },
   ];
+
   const [moodResults, setMoodResults] = useState([]),
     [moodPage, setMoodPage] = useState(0),
     [moodPages, setMoodPages] = useState({ movie: 500, tv: 500 }),
     [moodBusy, setMoodBusy] = useState(false),
     [moodError, setMoodError] = useState("");
   const moodRequest = useRef({ epoch: 0, busy: false });
+
   async function loadMood(page, epoch, limits = { movie: 500, tv: 500 }) {
     if (moodRequest.current.busy) return;
     moodRequest.current.busy = true;
@@ -86,6 +94,7 @@ export default function ReleaseHome({
       }
     }
   }
+
   useEffect(() => {
     const epoch = ++moodRequest.current.epoch;
     moodRequest.current.busy = false;
@@ -99,16 +108,21 @@ export default function ReleaseHome({
       moodRequest.current.epoch++;
     };
   }, [mood, lang]);
+
   const visibleCatalog = mood === "all" ? releaseCatalog : moodResults;
   const watching = items
     .filter(
       (i) => i.status === "watching" && ["Series", "Anime"].includes(i.kind),
     )
     .slice(0, 2);
+
   const heroTrack = useRef(null),
+    genreTrack = useRef(null),
     wheelTime = useRef(-Infinity);
   const heroDrag = useDragScroll(heroTrack);
+  const genreDrag = useDragScroll(genreTrack);
   const [autoplayPaused, setAutoplayPaused] = useState(false);
+
   useEffect(() => {
     if (!pickedStart.current) {
       pickedStart.current = true;
@@ -116,14 +130,13 @@ export default function ReleaseHome({
     }
     setStartReady(true);
   }, []);
+
   useEffect(() => {
     if (!startReady) return;
     heroTrack.current?.scrollTo({ left: 0, behavior: "auto" });
-    heroTrack.current?.parentElement
-      ?.querySelector(".r-tabs")
-      ?.scrollTo({ left: 0, behavior: "auto" });
     setSlide(0);
   }, [startIndex, startReady]);
+
   function goToSlide(index) {
     const track = heroTrack.current;
     if (!track || !features.length) return;
@@ -138,6 +151,19 @@ export default function ReleaseHome({
     });
     if (reducedMotion || isWrap) setSlide(target);
   }
+
+  function scrollGenresRight() {
+    const el = genreTrack.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    el.scrollTo({
+      left: atEnd ? 0 : el.scrollLeft + Math.max(220, el.clientWidth * 0.55),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
   useEffect(() => {
     const track = heroTrack.current;
     const hero = track?.parentElement;
@@ -232,20 +258,6 @@ export default function ReleaseHome({
     return () => track.removeEventListener("wheel", wheel);
   }, []);
 
-  useEffect(() => {
-    const active =
-      heroTrack.current?.parentElement.querySelector(".r-slide.active");
-    const tabs = active?.parentElement;
-    if (tabs)
-      tabs.scrollTo({
-        left: Math.max(
-          0,
-          active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2,
-        ),
-        behavior: "auto",
-      });
-  }, [slide]);
-
   const sections = [
     {
       id: "movies",
@@ -269,6 +281,7 @@ export default function ReleaseHome({
       icon: "tv",
     },
   ];
+
   const isSaved = (item) =>
     items.some((i) => i.title.toLowerCase() === item.title.toLowerCase());
   const save = (item) => {
@@ -291,6 +304,10 @@ export default function ReleaseHome({
         rating: null,
       });
   };
+
+  const indicatorCount = Math.min(5, features.length);
+  const activeIndicator = indicatorCount ? slide % indicatorCount : 0;
+
   return (
     <div className="r-home">
       <section
@@ -322,67 +339,98 @@ export default function ReleaseHome({
             }
           }}
         >
-          {features.map((featured, index) => (
-            <article
-              className="r-hero-panel"
-              key={`${startIndex}-${featured.id}`}
-              data-active={slide === index}
-              aria-hidden={slide !== index}
-              inert={slide !== index}
-            >
-              <img
-                className="r-hero-image"
-                src={featured.backdrop || featured.poster}
-                loading={startReady && index === 0 ? "eager" : "lazy"}
-                decoding="async"
-                alt=""
-                style={{ objectPosition: featured.position || "center" }}
-              />
-              <div className="r-hero-shade" />
-              <div className="r-hero-content">
-                <div className="r-kicker">
-                  <span className="r-kicker-dot" />
-                  {featured.label} · {featured.year || "2026"}
+          {features.map((featured, index) => {
+            const heroYear =
+              featured.year ||
+              String(featured.date || "").match(/\b\d{4}\b/)?.[0] ||
+              "2026";
+            return (
+              <article
+                className="r-hero-panel"
+                key={`${startIndex}-${featured.id}`}
+                data-active={slide === index}
+                aria-hidden={slide !== index}
+                inert={slide !== index}
+              >
+                <img
+                  className="r-hero-image"
+                  src={featured.backdrop || featured.poster}
+                  loading={startReady && index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  alt=""
+                  style={{ objectPosition: featured.position || "center 24%" }}
+                />
+                <div className="r-hero-shade" />
+                <div className="r-hero-content">
+                  <div className="r-kicker">
+                    <span className="r-kicker-dot" />
+                    <span>
+                      {featured.genre} · {heroYear}
+                    </span>
+                  </div>
+                  <h2>{featured.title}</h2>
+                  <p className="r-description">{featured.description}</p>
+                  <div className="r-hero-actions">
+                    <button
+                      type="button"
+                      className="v-button primary"
+                      onClick={() => setDetail(featured)}
+                    >
+                      <Icon name="playFill" size={14} />
+                      {w("Watch Now", "ვრცლად")}
+                    </button>
+                    <button
+                      type="button"
+                      className="v-button ghost"
+                      disabled={isSaved(featured)}
+                      onClick={() => save(featured)}
+                    >
+                      <Icon
+                        name={isSaved(featured) ? "check" : "plus"}
+                        size={16}
+                      />
+                      {isSaved(featured)
+                        ? w("In Watchlist", "შენახულია")
+                        : w("Add to Watchlist", "სანახავ სიაში")}
+                    </button>
+                  </div>
                 </div>
-                <h2>{featured.title}</h2>
-                <div className="r-meta">
-                  <span>{featured.genre}</span>
-                  <span>·</span>
-                  <span>{featured.date}</span>
-                </div>
-                <p className="r-description">{featured.description}</p>
-                <div className="r-hero-actions">
-                  <button
-                    className="v-button primary"
-                    onClick={() => setDetail(featured)}
-                  >
-                    {w("Details", "ვრცლად")}
-                    <Icon name="arrow" size={16} />
-                  </button>
-                  <button
-                    className="v-button ghost"
-                    disabled={isSaved(featured)}
-                    onClick={() => save(featured)}
-                  >
-                    <Icon
-                      name={isSaved(featured) ? "check" : "plus"}
-                      size={16}
-                    />
-                    {isSaved(featured)
-                      ? w("In your collection", "შენახულია")
-                      : w("Watchlist", "სანახავ სიაში")}
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
+        {indicatorCount > 1 && (
+          <div
+            className="r-hero-indicators"
+            role="group"
+            aria-label={w("Slide progress", "სლაიდის ინდიკატორი")}
+          >
+            {Array.from({ length: indicatorCount }, (_, barIndex) => {
+              const isBarActive = barIndex === activeIndicator;
+              return (
+                <button
+                  key={barIndex}
+                  type="button"
+                  className={`r-hero-bar${isBarActive ? " active" : ""}`}
+                  aria-label={
+                    isBarActive
+                      ? w("Current featured slide", "მიმდინარე სლაიდი")
+                      : w("Switch featured slide", "სხვა სლაიდზე გადასვლა")
+                  }
+                  aria-pressed={isBarActive}
+                  onClick={() => goToSlide(slide - activeIndicator + barIndex)}
+                />
+              );
+            })}
+          </div>
+        )}
         <div
           className="r-hero-controls"
           aria-label={w("Featured navigation", "ბანერის გადაფურცვლა")}
         >
           <button
             type="button"
+            className="r-hero-pause"
             aria-label={
               autoplayPaused
                 ? w(
@@ -397,181 +445,174 @@ export default function ReleaseHome({
             aria-pressed={autoplayPaused}
             onClick={() => setAutoplayPaused((value) => !value)}
           >
-            <span aria-hidden="true">{autoplayPaused ? "▶" : "Ⅱ"}</span>
+            <Icon name={autoplayPaused ? "playFill" : "pause"} size={14} />
           </button>
           <button
             type="button"
             aria-label={w("Previous title", "წინა სათაური")}
-            disabled={features.length <= 1}
             onClick={() => goToSlide(slide - 1)}
           >
-            <Icon name="arrow" />
+            <Icon name="chevronLeft" size={18} />
           </button>
           <button
             type="button"
             aria-label={w("Next title", "შემდეგი სათაური")}
-            disabled={features.length <= 1}
             onClick={() => goToSlide(slide + 1)}
           >
-            <Icon name="arrow" />
+            <Icon name="chevronRight" size={18} />
           </button>
         </div>
-        <div
-          className="r-tabs"
-          role="group"
-          aria-label={w("Choose release", "რელიზის არჩევა")}
-        >
-          {features.map((item, i) => (
-            <button
-              key={`${startIndex}-${item.id}`}
-              className={`r-slide ${slide === i ? "active" : ""}`}
-              aria-pressed={slide === i}
-              onClick={() => goToSlide(i)}
-            >
-              <img src={item.poster} alt="" />
-              <div>
-                <span>
-                  {item.category === "movies"
-                    ? w("Movie", "ფილმი")
-                    : item.category === "anime"
-                      ? w("Anime", "ანიმე")
-                      : w("Series", "სერიალი")}{" "}
-                  / {item.label}
-                </span>
-                <strong>{item.title}</strong>
-              </div>
-            </button>
-          ))}
-        </div>
       </section>
-      <div className="r-jumps">
-        <div className="r-jump-buttons">
-          {sections.map((n) => (
-            <button
-              key={n.id}
-              onClick={() => {
-                setCategory(null);
-                requestAnimationFrame(() =>
-                  document
-                    .getElementById(`new-${n.id}`)
-                    ?.scrollIntoView({ block: "start" }),
-                );
-              }}
-            >
-              <Icon name={n.icon} />
-              {n.title}
-            </button>
-          ))}
-        </div>
-        <span className="r-update">
-          {w("October selection", "ოქტომბრის არჩევანი")} · 12.10.2026
-        </span>
-      </div>
+
       {!category && (
         <section
-          className="j-moods"
-          aria-label={w("Choose a mood", "განწყობის არჩევა")}
+          className="r-trending"
+          aria-label={w("Trending Now", "ტრენდული ახლა")}
         >
-          <div className="j-mood-heading">
-            <div>
-              <span className="j-overline">
-                {w("Your evening · Your choice", "შენი საღამო · შენი არჩევანი")}
-              </span>
-              <h2>{w("What will you watch today?", "რას უყურებ დღეს?")}</h2>
-              <p className="m-intro">
-                {w(
-                  "Choose a mood — find your next story.",
-                  "აირჩიე განწყობა — იპოვე შენი შემდეგი ისტორია.",
-                )}
-              </p>
+          <div className="r-section-head">
+            <div className="r-bar-heading">
+              <span className="r-accent-bar" aria-hidden="true" />
+              <h2>{w("Trending Now", "ტრენდული ახლა")}</h2>
             </div>
             <button
               type="button"
-              className={`m-all ${mood === "all" ? "is-active" : ""}`}
-              aria-pressed={mood === "all"}
-              onClick={() => setMood("all")}
+              className="v-link"
+              onClick={() =>
+                document
+                  .getElementById("new-movies")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
             >
-              <Icon name="grid" size={14} />
-              {w("All stories", "ყველა ისტორია")}
+              {w("See all", "ყველას ნახვა")}
+              <Icon name="arrow" size={14} />
             </button>
           </div>
-          <div className="j-mood-options">
-            {moods
-              .filter((m) => m.id !== "all")
-              .map((m) => (
+          <ReleaseRow
+            title={w("Trending Now", "ტრენდული ახლა")}
+            lang={lang}
+            scroll
+            className="r-trending-carousel"
+          >
+            {trendingReleases.map((item) => (
+              <article className="r-trend-card" key={item.id}>
+                <img
+                  src={item.backdrop || item.poster}
+                  alt={item.title}
+                  loading="lazy"
+                />
+                <div className="r-trend-shade" aria-hidden="true" />
                 <button
                   type="button"
-                  key={m.id}
-                  className={mood === m.id ? "selected" : ""}
-                  aria-label={m.label}
-                  aria-pressed={mood === m.id}
-                  onClick={() => setMood(mood === m.id ? "all" : m.id)}
+                  className="r-card-open"
+                  aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
+                  onClick={() => setDetail(item)}
+                />
+                {item.rating && (
+                  <span
+                    className="r-trend-rating"
+                    aria-label={`${w("Rating", "რეიტინგი")} ${item.rating}`}
+                  >
+                    <Icon name="starFill" size={12} />
+                    <span>{Number(item.rating).toFixed(1)}</span>
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className={`r-trend-save${isSaved(item) ? " saved" : ""}`}
+                  disabled={isSaved(item)}
+                  aria-label={`${item.title} — ${
+                    isSaved(item)
+                      ? w("In your collection", "უკვე კოლექციაშია")
+                      : w("Save to watchlist", "სიაში შენახვა")
+                  }`}
+                  onClick={() => save(item)}
                 >
-                  <span className="m-tile-top">
-                    <span className={`m-icon m-icon-${m.id}`}>
-                      <Icon name={m.icon} size={21} />
-                    </span>
-                    <span className="m-check">
-                      <Icon
-                        name={mood === m.id ? "check" : "arrow"}
-                        size={13}
-                      />
-                    </span>
-                  </span>
-                  <strong>{m.label}</strong>
-                  <span className="m-caption">
-                    {
-                      {
-                        tense: w(
-                          "Intrigue and adrenaline",
-                          "ინტრიგა და ადრენალინი",
-                        ),
-                        light: w(
-                          "Smiles and good vibes",
-                          "ღიმილი და კარგი განწყობა",
-                        ),
-                        fantasy: w(
-                          "Beyond the everyday",
-                          "ყოველდღიურობის მიღმა",
-                        ),
-                        emotional: w(
-                          "Stories that stay with you",
-                          "ამბები, რომლებიც გრჩება",
-                        ),
-                      }[m.id]
-                    }
-                  </span>
+                  <Icon name={isSaved(item) ? "check" : "plus"} size={15} />
                 </button>
-              ))}
+                <h3 className="r-trend-title">{item.title}</h3>
+              </article>
+            ))}
+          </ReleaseRow>
+        </section>
+      )}
+
+      {!category && (
+        <section
+          className="r-genres"
+          aria-label={w("Popular Genres", "პოპულარული ჟანრები")}
+        >
+          <div className="r-section-head">
+            <div className="r-bar-heading">
+              <span className="r-accent-bar" aria-hidden="true" />
+              <h2>{w("Popular Genres", "პოპულარული ჟანრები")}</h2>
+            </div>
+            {mood !== "all" && (
+              <button
+                type="button"
+                className="r-genre-clear"
+                onClick={() => setMood("all")}
+              >
+                <Icon name="close" size={13} />
+                {w("Clear filter", "ფილტრის მოხსნა")}
+              </button>
+            )}
           </div>
-          <div className="m-panel-footer" role="status">
-            <span className="m-result">
-              <span className="m-result-dot" />
-              {mood === "all"
-                ? w("Every mood", "ყველა განწყობა")
-                : moods.find((m) => m.id === mood)?.label}
-              <span className="m-result-divider">/</span>
-              {visibleCatalog.length} {w("titles", "სათაური")}
-            </span>
-            <span className="m-footer-hint">
-              {w("Your selection — below", "შენი არჩევანი — ქვემოთ")}
-              <Icon name="arrow" size={12} />
-            </span>
+          <div className="r-genres-bar">
+            <div
+              {...genreDrag}
+              ref={genreTrack}
+              className="r-genres-track"
+              role="group"
+              aria-label={w("Filter by genre", "ჟანრის მიხედვით გაფილტვრა")}
+            >
+              {genres.map((g) => {
+                const active = mood === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className={`r-genre-pill${active ? " active" : ""}`}
+                    aria-pressed={active}
+                    onClick={() => setMood(active ? "all" : g.id)}
+                  >
+                    <Icon name={g.icon} size={17} />
+                    <span>{g.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="r-genre-next"
+              aria-label={w("Scroll genres", "ჟანრების გადაწევა")}
+              onClick={scrollGenresRight}
+            >
+              <Icon name="arrow" size={16} />
+            </button>
           </div>
         </section>
       )}
+
       {category && (
-        <button className="link" onClick={() => setCategory(null)}>
-          {w("Show all categories", "ყველა კატეგორიის ჩვენება")}
-        </button>
+        <div className="r-category-back">
+          <button
+            type="button"
+            className="r-genre-clear"
+            onClick={() => setCategory(null)}
+          >
+            <Icon name="chevronLeft" size={15} />
+            {w("Show all categories", "ყველა კატეგორიის ჩვენება")}
+          </button>
+        </div>
       )}
+
       {sections
         .filter(
           (s) =>
             (!category || s.id === category) &&
             visibleCatalog.some((item) => item.category === s.id),
         )
-        .map((section, index) => (
+        .map((section) => (
           <section
             className="r-section"
             id={`new-${section.id}`}
@@ -579,19 +620,22 @@ export default function ReleaseHome({
           >
             <div className="r-section-head">
               <div>
-                <div className="r-section-title">
+                <div className="r-bar-heading">
+                  <span className="r-accent-bar" aria-hidden="true" />
                   <h2>{section.title}</h2>
-                  <span>/ 0{index + 1}</span>
                 </div>
                 <p className="r-section-subtitle">{section.subtitle}</p>
               </div>
-              <button
-                className="v-link"
-                onClick={() => setCategory(section.id)}
-              >
-                {w("View category", "კატეგორიის ნახვა")}
-                <Icon name="arrow" size={14} />
-              </button>
+              {!category && (
+                <button
+                  type="button"
+                  className="v-link"
+                  onClick={() => setCategory(section.id)}
+                >
+                  {w("View category", "კატეგორიის ნახვა")}
+                  <Icon name="arrow" size={14} />
+                </button>
+              )}
             </div>
             <ReleaseRow
               key={mood}
@@ -601,36 +645,56 @@ export default function ReleaseHome({
             >
               {visibleCatalog
                 .filter((item) => item.category === section.id)
-                .map((item) => (
-                  <article className="r-card" key={item.id}>
-                    <div className="r-card-image">
-                      <img src={item.poster} alt={item.title} loading="lazy" />
-                      <button
-                        className="r-card-open"
-                        aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
-                        onClick={() => setDetail(item)}
-                      />
-                      <span className="r-card-badge">{item.label}</span>
-                      <button
-                        className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
-                        disabled={isSaved(item)}
-                        aria-label={`${item.title} — ${isSaved(item) ? w("In your collection", "უკვე კოლექციაშია") : w("Save to watchlist", "სიაში შენახვა")}`}
-                        onClick={() => save(item)}
-                      >
-                        <Icon
-                          name={isSaved(item) ? "check" : "plus"}
-                          size={16}
+                .map((item) => {
+                  const score = item.rating || item.tmdbRating;
+                  return (
+                    <article className="r-card" key={item.id}>
+                      <div className="r-card-image">
+                        <img
+                          src={item.poster}
+                          alt={item.title}
+                          loading="lazy"
                         />
-                      </button>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.genre}</p>
-                    <div className="r-card-date">{item.date}</div>
-                  </article>
-                ))}
+                        <button
+                          type="button"
+                          className="r-card-open"
+                          aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
+                          onClick={() => setDetail(item)}
+                        />
+                        <span className="r-card-badge">{item.label}</span>
+                        {score && (
+                          <span className="r-card-rating">
+                            <Icon name="starFill" size={11} />
+                            <span>{Number(score).toFixed(1)}</span>
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
+                          disabled={isSaved(item)}
+                          aria-label={`${item.title} — ${
+                            isSaved(item)
+                              ? w("In your collection", "უკვე კოლექციაშია")
+                              : w("Save to watchlist", "სიაში შენახვა")
+                          }`}
+                          onClick={() => save(item)}
+                        >
+                          <Icon
+                            name={isSaved(item) ? "check" : "plus"}
+                            size={16}
+                          />
+                        </button>
+                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.genre}</p>
+                      <div className="r-card-date">{item.date}</div>
+                    </article>
+                  );
+                })}
             </ReleaseRow>
           </section>
         ))}
+
       {mood !== "all" && (
         <div className="mood-pagination" aria-live="polite">
           {moodError && <p role="alert">{moodError}</p>}
@@ -662,6 +726,7 @@ export default function ReleaseHome({
           )}
         </div>
       )}
+
       {!category && (
         <section
           className="j-continue"
@@ -669,12 +734,15 @@ export default function ReleaseHome({
         >
           <div className="r-section-head">
             <div>
-              <div className="j-overline">
-                {w("Your cinema journal", "შენი კინოჟურნალი")}
+              <div className="r-bar-heading">
+                <span className="r-accent-bar" aria-hidden="true" />
+                <h2>{w("Continue watching", "გააგრძელე ყურება")}</h2>
               </div>
-              <h2>{w("Continue watching", "გააგრძელე ყურება")}</h2>
+              <p className="r-section-subtitle">
+                {w("Your cinema journal", "შენი კინოჟურნალი")}
+              </p>
             </div>
-            <button className="v-link" onClick={onCollection}>
+            <button type="button" className="v-link" onClick={onCollection}>
               {w("My collection", "ჩემი კოლექცია")}
               <Icon name="arrow" size={14} />
             </button>
@@ -714,6 +782,7 @@ export default function ReleaseHome({
                       </span>
                     </div>
                     <button
+                      type="button"
                       className="j-next"
                       disabled={total > 0 && episode >= total}
                       aria-label={`${item.title} — ${w("Mark next episode", "შემდეგი სერიის მონიშვნა")}`}
@@ -740,6 +809,7 @@ export default function ReleaseHome({
           )}
         </section>
       )}
+
       <div className="r-source-note">
         <Icon name="clock" size={14} />
         <span>
@@ -749,6 +819,7 @@ export default function ReleaseHome({
           )}
         </span>
       </div>
+
       {detail && (
         <TitleDetails
           item={detail}
@@ -762,6 +833,7 @@ export default function ReleaseHome({
           actions={
             <>
               <button
+                type="button"
                 className="v-button"
                 onClick={() => {
                   const selected = detail;
@@ -783,6 +855,7 @@ export default function ReleaseHome({
                 ▶ {w("Watch trailer", "თრეილერის ნახვა")}
               </button>
               <button
+                type="button"
                 className="v-button primary"
                 disabled={isSaved(detail)}
                 onClick={() => save(detail)}

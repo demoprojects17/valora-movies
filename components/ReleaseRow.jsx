@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Icon from "./Icon";
 import { useDragScroll } from "../lib/useDragScroll";
-function ReleaseCarousel({ title, lang, children }) {
+function ReleaseCarousel({ title, lang, className = "", children }) {
   const row = useRef(null),
     id = useId();
   const dragHandlers = useDragScroll(row);
@@ -26,6 +26,7 @@ function ReleaseCarousel({ title, lang, children }) {
     const el = row.current;
     if (!el) return;
     const cards = Array.from(el.children);
+    if (!cards.length) return;
     const current = cards.reduce(
       (best, card, index) =>
         Math.abs(card.offsetLeft - el.offsetLeft - el.scrollLeft) <
@@ -54,7 +55,7 @@ function ReleaseCarousel({ title, lang, children }) {
   }
 
   return (
-    <div className="r-carousel">
+    <div className={`r-carousel${className ? ` ${className}` : ""}`}>
       <div
         {...dragHandlers}
         ref={row}
@@ -82,34 +83,46 @@ function ReleaseCarousel({ title, lang, children }) {
         {children}
       </div>
       <button
+        type="button"
         className="r-scroll-button r-scroll-left"
         aria-label={`${title} — ${lang === "ka" ? "მარცხნივ" : "Scroll left"}`}
         aria-controls={id}
         disabled={!edges.left}
         onClick={() => scroll(-1)}
       >
-        <Icon name="arrow" size={18} />
+        <Icon name="chevronLeft" size={18} />
       </button>
       <button
+        type="button"
         className="r-scroll-button r-scroll-right"
         aria-label={`${title} — ${lang === "ka" ? "მარჯვნივ" : "Scroll right"}`}
         aria-controls={id}
         disabled={!edges.right}
         onClick={() => scroll(1)}
       >
-        <Icon name="arrow" size={18} />
+        <Icon name="chevronRight" size={18} />
       </button>
     </div>
   );
 }
 
-export default function ReleaseRow({ scroll = false, title, lang, children }) {
+export default function ReleaseRow({
+  scroll = false,
+  title,
+  lang,
+  className = "",
+  children,
+}) {
   return scroll ? (
-    <ReleaseCarousel title={title} lang={lang}>
+    <ReleaseCarousel title={title} lang={lang} className={className}>
       {children}
     </ReleaseCarousel>
   ) : (
-    <div className="r-row" role="region" aria-label={title}>
+    <div
+      className={`r-row${className ? ` ${className}` : ""}`}
+      role="region"
+      aria-label={title}
+    >
       {children}
     </div>
   );

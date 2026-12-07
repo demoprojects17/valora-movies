@@ -281,9 +281,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
           ? "ნათელი რეჟიმის ჩართვა / Bright mode"
           : "ღამის რეჟიმის ჩართვა / Night mode"
       }
+      title={
+        theme === "night"
+          ? "ნათელი რეჟიმის ჩართვა / Bright mode"
+          : "ღამის რეჟიმის ჩართვა / Night mode"
+      }
       aria-pressed={theme === "bright"}
     >
-      <Icon name={theme === "night" ? "moon" : "sun"} />
+      <Icon name={theme === "night" ? "sun" : "moon"} size={18} />
     </button>
   );
   const [releaseCategory, setReleaseCategory] = useState(null);
@@ -726,8 +731,38 @@ export default function VeloraApp({ initialPage = "discover" }) {
     <>
       <div className="app">
         <aside>
-          <a className="logo" href="/" aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")} style={{ color: "inherit", textDecoration: "none" }}>
-            <i />
+          <a
+            className="logo"
+            href="/"
+            aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")}
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            <i aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
+                  fill="url(#rateioLogoGrad)"
+                />
+                <path
+                  d="M14 12.1 17.15 4.38A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.6 2.6 0 0 1-2.35 1.45V12.1Z"
+                  fill="#29a95c"
+                  fillOpacity="0.38"
+                />
+                <defs>
+                  <linearGradient
+                    id="rateioLogoGrad"
+                    x1="3"
+                    y1="3"
+                    x2="22"
+                    y2="25"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#7ef2a8" />
+                    <stop offset="1" stopColor="#46d47a" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </i>
             RateIO
           </a>
           <div className="mobile-tools">
@@ -800,6 +835,35 @@ export default function VeloraApp({ initialPage = "discover" }) {
             {!discover && navButton("done", t("history"))}
           </div>
           <div className="sp" />
+          {!user && (
+            <div className="side-promo">
+              <span className="side-promo-star" aria-hidden="true">
+                <Icon name="star" size={22} />
+              </span>
+              <strong>
+                {w("Create your watchlist", "შექმენი სანახავი სია")}
+              </strong>
+              <p>
+                {w(
+                  "Save movies, anime and series you love.",
+                  "შეინახე ფილმები, ანიმეები და სერიალები.",
+                )}
+              </p>
+              <button
+                type="button"
+                className="side-promo-cta"
+                onClick={() => {
+                  setAuthMode("signin");
+                  setEmail("");
+                  setPassword("");
+                  setModal("auth");
+                }}
+              >
+                <span>{w("Sign in", "შესვლა")}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          )}
           <>
             <input
               id="lbFile"
@@ -859,27 +923,33 @@ export default function VeloraApp({ initialPage = "discover" }) {
         </aside>
         <main>
           <div className="top">
-            {discover ? (
-              <input
-                id="catalogSearch"
-                type="search"
-                aria-label="Search movies and series"
-                placeholder={t("catalogSearch")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            ) : (
-              <input
-                id="q"
-                type="search"
-                aria-label="Search"
-                placeholder={t("searchPlaceholder")}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            )}
+            <div className="top-search">
+              <span className="top-search-icon" aria-hidden="true">
+                <Icon name="search" size={16} />
+              </span>
+              {discover ? (
+                <input
+                  id="catalogSearch"
+                  type="search"
+                  aria-label="Search movies and series"
+                  placeholder={t("catalogSearch")}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              ) : (
+                <input
+                  id="q"
+                  type="search"
+                  aria-label="Search"
+                  placeholder={t("searchPlaceholder")}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              )}
+            </div>
             <button
               id="langBtn"
+              type="button"
               className="lang-btn"
               title="შეცვალეთ ენა / Switch Language"
               onClick={() => {
@@ -890,7 +960,11 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 } catch {}
               }}
             >
-              {lang === "ka" ? "🇬🇪 GE" : "🇬🇧 EN"}
+              <span className="lang-flag" aria-hidden="true">
+                {lang === "ka" ? "🇬🇪" : "🇬🇧"}
+              </span>
+              <span>{lang === "ka" ? "GE" : "EN"}</span>
+              <Icon name="chevronDown" size={13} />
             </button>
             <div id="authArea" className="auth-area">
               {themeButton}
@@ -901,7 +975,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 title={w("Settings", "პარამეტრები")}
                 aria-current={settings ? "page" : undefined}
               >
-                <Icon name="settings" />
+                <Icon name="settings" size={18} />
               </Link>
               {user ? (
                 <button
@@ -920,7 +994,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 </button>
               ) : (
                 <button
-                  className="auth-btn"
+                  type="button"
+                  className="theme-toggle auth-btn"
+                  aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
+                  title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
                   onClick={() => {
                     setAuthMode("signin");
                     setEmail("");
@@ -928,45 +1005,47 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     setModal("auth");
                   }}
                 >
-                  👤 {w("Sign In / Register", "შესვლა / რეგისტრაცია")}
+                  <Icon name="user" size={18} />
                 </button>
               )}
             </div>
           </div>
-          <div className="page-heading">
-            <div>
-              <h1>
-                {settings
-                  ? w("Settings", "პარამეტრები")
-                  : discover
-                    ? t("discoverTitle")
-                    : q
-                      ? w("Search results", "ძიების შედეგები")
-                      : view === "library"
-                        ? t("cabinet")
-                        : view === "want"
-                          ? t("watchlist")
-                          : view === "done"
-                            ? t("history")
-                            : kinds.find((k) => k.id === view)?.label}
-              </h1>
-              <p>
-                {w(
-                  discover
-                    ? "New movies, anime and series — in one place."
-                    : "Every story that stays with you.",
-                  discover
-                    ? "ახალი ფილმები, ანიმეები და სერიალები — ერთ სივრცეში."
-                    : "ყველა ისტორია, რომელიც შენთან რჩება.",
-                )}
-              </p>
+          {!(!settings && discover && search.trim().length < 2) && (
+            <div className="page-heading">
+              <div>
+                <h1>
+                  {settings
+                    ? w("Settings", "პარამეტრები")
+                    : discover
+                      ? t("discoverTitle")
+                      : q
+                        ? w("Search results", "ძიების შედეგები")
+                        : view === "library"
+                          ? t("cabinet")
+                          : view === "want"
+                            ? t("watchlist")
+                            : view === "done"
+                              ? t("history")
+                              : kinds.find((k) => k.id === view)?.label}
+                </h1>
+                <p>
+                  {w(
+                    discover
+                      ? "New movies, anime and series — in one place."
+                      : "Every story that stays with you.",
+                    discover
+                      ? "ახალი ფილმები, ანიმეები და სერიალები — ერთ სივრცეში."
+                      : "ყველა ისტორია, რომელიც შენთან რჩება.",
+                  )}
+                </p>
+              </div>
+              <span className="m">
+                {discover
+                  ? w("Movie catalog", "ფილმების კატალოგი")
+                  : w("Personal library", "პირადი ბიბლიოთეკა")}
+              </span>
             </div>
-            <span className="m">
-              {discover
-                ? w("Movie catalog", "ფილმების კატალოგი")
-                : w("Personal library", "პირადი ბიბლიოთეკა")}
-            </span>
-          </div>
+          )}
           {!discover && accountPanel}
           <div id="view" aria-busy={!ready}>
             {settings ? null : discover ? (

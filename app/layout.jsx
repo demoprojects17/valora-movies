@@ -3,6 +3,7 @@ import "./profile.css";
 import "./releases.css";
 import "./mobile.css";
 import "./themes.css";
+import "./redesign.css";
 
 export const metadata = {
   title: "RateIO — Movies & Series Tracker",
