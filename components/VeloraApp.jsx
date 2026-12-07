@@ -9,7 +9,11 @@ import ReleaseHome from "./ReleaseHome";
 import ProfileAvatar from "./ProfileAvatar";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
-import { searchTitlesPage, fetchTrailer } from "../lib/media.js";
+import {
+  searchTitlesPage,
+  fetchTrailer,
+  upgradeTmdbImage,
+} from "../lib/media.js";
 import { translate, translateAuthMessage } from "../lib/i18n.js";
 
 const keyOf = (i) => `${i.title}|${i.year || ""}`.toLowerCase();
@@ -88,7 +92,8 @@ function Card({
   const kindLabel = kinds.find((k) => k.id === i.kind)?.label || i.kind;
   const kindIcon =
     i.kind === "Series" ? "tv" : i.kind === "Anime" ? "clapper" : "film";
-  const hasPoster = Boolean(i.poster && failed !== i.poster);
+  const posterSrc = upgradeTmdbImage(i.poster, "original");
+  const hasPoster = Boolean(posterSrc && failed !== posterSrc);
   const badgeScore = i.tmdbRating
     ? Number(i.tmdbRating).toFixed(1)
     : i.rating
@@ -141,10 +146,10 @@ function Card({
         {hasPoster ? (
           <img
             className="cab-poster"
-            src={i.poster}
+            src={posterSrc}
             alt={i.title}
             loading="lazy"
-            onError={() => setFailed(i.poster)}
+            onError={() => setFailed(posterSrc)}
           />
         ) : (
           <div className="cab-poster-fallback" aria-hidden="true">
@@ -328,7 +333,11 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
   return (
     <div className="res">
       {item.poster ? (
-        <img className="thumb" src={item.poster} alt="" />
+        <img
+          className="thumb"
+          src={upgradeTmdbImage(item.poster, "w780")}
+          alt=""
+        />
       ) : (
         <div className="thumb" />
       )}

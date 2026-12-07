@@ -11,6 +11,7 @@ const {
   fetchTrailer,
   fetchTitleDetails,
   testConnection,
+  upgradeTmdbImage,
 } = await import(root ? pathToFileURL(`${root}/media.js`) : "../lib/media.js");
 const originalFetch = globalThis.fetch;
 afterEach(() => {
@@ -79,7 +80,7 @@ test("mapping preserves film, series and Japanese animation media identities", (
       title: "Dune",
       year: "2021",
       kind: "Film",
-      poster: "https://image.tmdb.org/t/p/w342/d.jpg",
+      poster: "https://image.tmdb.org/t/p/original/d.jpg",
       tmdbId: 1,
       media: "movie",
       overview: "Desert",
@@ -105,6 +106,24 @@ test("mapping preserves film, series and Japanese animation media identities", (
     mapResult({ media_type: "movie", genre_ids: [16], original_language: "en" })
       .kind,
     "Film",
+  );
+});
+test("upgradeTmdbImage upgrades legacy TMDB sizes while preserving user photos", () => {
+  assert.equal(
+    upgradeTmdbImage("https://image.tmdb.org/t/p/w342/abc.jpg"),
+    "https://image.tmdb.org/t/p/original/abc.jpg",
+  );
+  assert.equal(
+    upgradeTmdbImage("https://image.tmdb.org/t/p/w500/xyz.png", "w780"),
+    "https://image.tmdb.org/t/p/w780/xyz.png",
+  );
+  assert.equal(
+    upgradeTmdbImage("data:image/webp;base64,AAA"),
+    "data:image/webp;base64,AAA",
+  );
+  assert.equal(
+    upgradeTmdbImage("https://example.supabase.co/storage/v1/avatar.jpg"),
+    "https://example.supabase.co/storage/v1/avatar.jpg",
   );
 });
 test("search filters people and tolerates missing results", async () => {

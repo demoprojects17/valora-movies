@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { fetchTitleDetails } from "../lib/media";
+import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
 
 export default function TitleDetails({
   item,
@@ -45,8 +45,9 @@ export default function TitleDetails({
     };
   }, [item, retry]);
   const info = data || item;
-  const coverSource = item.backdrop || data?.backdrop || data?.poster || item.poster;
-  const coverImage = coverSource?.replace(/^(https:\/\/image\.tmdb\.org\/t\/p\/)[^/]+\//, "$1original/");
+  const coverSource =
+    item.backdrop || data?.backdrop || data?.poster || item.poster;
+  const coverImage = upgradeTmdbImage(coverSource, "original");
   const rating = info.tmdbRating;
   return (
     <dialog

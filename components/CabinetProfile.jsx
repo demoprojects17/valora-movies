@@ -5,6 +5,7 @@ import SettingsOverview from "./SettingsOverview";
 import ProfileAvatar from "./ProfileAvatar";
 import AvatarCropper from "./AvatarCropper";
 import { normalizeAvatar } from "../lib/avatar";
+import { upgradeTmdbImage } from "../lib/media";
 
 export default function CabinetProfile({
   showSettings = false,
@@ -161,7 +162,7 @@ export default function CabinetProfile({
         </div>
       </div>
       {showSettings && <><p className="c-hero-intro">{w("Good stories stay with you. Keep them all in one place.", "კარგი ისტორიები გრჩება. შეინახე ყველა მათგანი ერთ სივრცეში.")}</p><button className="c-edit" onClick={() => { if (!user) return onSignIn(); setDraft(name); setError(""); setEdit(true); }}><Icon name="settings" size={15}/>{w("Edit profile", "პროფილის რედაქტირება")}</button><span className="c-member-since">RATEIO · {user?.created_at ? new Date(user.created_at).getFullYear() : w("LOCAL COLLECTION", "ადგილობრივი კოლექცია")}</span></>}
-      </div>{showSettings && <div className="c-hero-art" aria-hidden="true">{["resident-evil.jpg", "animals.jpg", "sasaki.jpg"].map((poster, index) => <div key={poster} className={`c-poster c-poster-${["one","two","three"][index]}`}><img src={`/assets/releases/${poster}`} alt=""/></div>)}</div>}</div>
+      </div>{showSettings && <div className="c-hero-art" aria-hidden="true">{["/assets/releases/resident-evil.jpg", "https://image.tmdb.org/t/p/original/iISM36voS1E8gX9BM0DVK0kgi3E.jpg", "https://image.tmdb.org/t/p/original/kVp4PsyB8V839mGQjkn6kevBwKV.jpg"].map((poster, index) => <div key={poster} className={`c-poster c-poster-${["one","two","three"][index]}`}><img src={poster} alt=""/></div>)}</div>}</div>
       <input ref={coverInput} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.heic,.heif" aria-label={w("Cover photo", "ბანერის ფოტო")} onChange={async (event) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; setPhotoError(""); setCoverBusy(true); try { const banner = document.querySelector("#profileDlg .p-cover"); setCoverCrop({ file: await normalizeAvatar(file), aspect: banner ? banner.clientWidth / banner.clientHeight : 6 }); } catch (error) { setPhotoError(error.message); } finally { setCoverBusy(false); } }}/>
       {photoError && (
         <p className="avatar-error" role="alert">
@@ -347,7 +348,11 @@ export default function CabinetProfile({
                     <div className="p-activity" key={i.id}>
                       <div className="p-thumb">
                         {i.poster ? (
-                          <img src={i.poster} alt="" loading="lazy" />
+                          <img
+                            src={upgradeTmdbImage(i.poster, "w780")}
+                            alt=""
+                            loading="lazy"
+                          />
                         ) : (
                           <Icon name="film" />
                         )}

@@ -4,7 +4,7 @@ import Icon from "./Icon";
 import TitleDetails from "./TitleDetails";
 import ReleaseRow from "./ReleaseRow";
 import { useDragScroll } from "../lib/useDragScroll";
-import { discoverMoodPage } from "../lib/media";
+import { discoverMoodPage, upgradeTmdbImage } from "../lib/media";
 import {
   featuredReleases,
   localizeRelease,
@@ -758,7 +758,7 @@ export default function ReleaseHome({
                   <article className="r-card" key={item.id}>
                     <div className="r-card-image">
                       <img
-                        src={item.poster}
+                        src={upgradeTmdbImage(item.poster, "original")}
                         alt={item.title}
                         loading="lazy"
                       />
@@ -887,7 +887,10 @@ export default function ReleaseHome({
                   <article className="j-continue-card" key={item.id}>
                     <div className="j-continue-art">
                       {item.poster ? (
-                        <img src={item.poster} alt="" />
+                        <img
+                          src={upgradeTmdbImage(item.poster, "original")}
+                          alt=""
+                        />
                       ) : (
                         <Icon name="tv" />
                       )}
