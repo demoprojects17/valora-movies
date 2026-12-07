@@ -19,6 +19,15 @@ export default function NeonSelect({
   const [coords, setCoords] = useState(null);
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
+  const instanceRef = useRef(Symbol("neon-select"));
+
+  useEffect(() => {
+    const onOtherOpen = (e) => {
+      if (e.detail !== instanceRef.current) setOpen(false);
+    };
+    window.addEventListener("neon-select-open", onOtherOpen);
+    return () => window.removeEventListener("neon-select-open", onOtherOpen);
+  }, []);
 
   const selected =
     options.find((opt) => String(opt.value) === String(value ?? "")) || null;
@@ -115,7 +124,17 @@ export default function NeonSelect({
         aria-expanded={open}
         onClick={(e) => {
           e.stopPropagation();
-          setOpen((v) => !v);
+          setOpen((v) => {
+            const next = !v;
+            if (next) {
+              window.dispatchEvent(
+                new CustomEvent("neon-select-open", {
+                  detail: instanceRef.current,
+                }),
+              );
+            }
+            return next;
+          });
         }}
       >
         {leadingIcon && (
