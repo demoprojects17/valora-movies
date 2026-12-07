@@ -98,10 +98,12 @@ html[data-theme="bright"] .app aside::before {
 }
 
 .app .logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: 10px;
-  padding: 2px 8px 18px;
+  padding: 2px 0 18px;
   font-size: 20px;
   font-weight: 750;
   letter-spacing: -0.5px;
@@ -1431,5 +1433,13 @@ html[data-theme="bright"] .r-scroll-button {
   .r-card-meta-bar {
     font-size: 10px;
     gap: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app .logo {
+    width: auto;
+    justify-content: flex-start;
+    padding: 0;
   }
 }
