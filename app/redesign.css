@@ -1741,7 +1741,7 @@ html[data-theme="bright"] .r-scroll-button {
 
 .cab-select-wrap.rating {
   flex: 0 0 auto;
-  width: 82px;
+  width: 88px;
   color: #f3f7f5;
 }
 
@@ -1844,20 +1844,20 @@ html[data-theme="bright"] .cab-scrim {
     );
 }
 
-html[data-theme="bright"] .cab-kind,
-html[data-theme="bright"] .cab-score,
-html[data-theme="bright"] .cab-remove {
-  background: rgba(255, 255, 255, 0.88);
+html[data-theme="bright"] .app .cab-kind,
+html[data-theme="bright"] .app .cab-score,
+html[data-theme="bright"] .app .cab-remove {
+  background: rgba(255, 255, 255, 0.9);
   border-color: rgba(255, 255, 255, 0.96);
   color: #111815;
   box-shadow: 0 4px 12px rgba(15, 42, 28, 0.1);
 }
 
-html[data-theme="bright"] .cab-score svg {
+html[data-theme="bright"] .app .cab-score svg {
   color: #169d52;
 }
 
-html[data-theme="bright"] .cab-remove:hover {
+html[data-theme="bright"] .app .cab-remove:hover {
   background: #c93341;
   border-color: #c93341;
   color: #ffffff;
