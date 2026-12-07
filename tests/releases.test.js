@@ -3,8 +3,10 @@ import test from "node:test";
 import {
   HERO_LAST_START_KEY,
   featuredReleases,
+  localizeRelease,
   pickInitialFeatureIndex,
   pickNextStartIndex,
+  releaseCatalog,
   rotateReleases,
   wrapSlideIndex,
 } from "../lib/releases.js";
@@ -65,4 +67,21 @@ test("wrapSlideIndex loops cleanly past both ends", () => {
   assert.equal(wrapSlideIndex(-1, 36), 35);
   assert.equal(wrapSlideIndex(-37, 36), 35);
   assert.equal(wrapSlideIndex(5, 0), 0);
+});
+
+test("localizeRelease translates every catalog item cleanly between ka and en", () => {
+  const georgianChars = /[\u10A0-\u10FF]/;
+  for (const item of releaseCatalog) {
+    const en = localizeRelease(item, "en");
+    assert.ok(!georgianChars.test(en.label), `${item.id} label not translated`);
+    assert.ok(!georgianChars.test(en.genre), `${item.id} genre not translated`);
+    assert.ok(!georgianChars.test(en.date), `${item.id} date not translated`);
+    assert.ok(
+      !georgianChars.test(en.description),
+      `${item.id} description not translated`,
+    );
+    const ka = localizeRelease(item, "ka");
+    assert.equal(ka.label, item.label);
+    assert.equal(ka.genre, item.genre);
+  }
 });

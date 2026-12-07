@@ -7,6 +7,7 @@ import { useDragScroll } from "../lib/useDragScroll";
 import { discoverMoodPage } from "../lib/media";
 import {
   featuredReleases,
+  localizeRelease,
   pickInitialFeatureIndex,
   releaseCatalog,
   rotateReleases,
@@ -33,8 +34,19 @@ export default function ReleaseHome({
     [detail, setDetail] = useState(null);
   const pickedStart = useRef(false);
   const features = useMemo(
-    () => rotateReleases(featuredReleases, startIndex),
-    [startIndex],
+    () =>
+      rotateReleases(featuredReleases, startIndex).map((item) =>
+        localizeRelease(item, lang),
+      ),
+    [startIndex, lang],
+  );
+  const localizedCatalog = useMemo(
+    () => releaseCatalog.map((item) => localizeRelease(item, lang)),
+    [lang],
+  );
+  const localizedTrending = useMemo(
+    () => trendingReleases.map((item) => localizeRelease(item, lang)),
+    [lang],
   );
   const [mood, setMood] = useState("all");
   useEffect(() => {
@@ -109,7 +121,13 @@ export default function ReleaseHome({
     };
   }, [mood, lang]);
 
-  const visibleCatalog = mood === "all" ? releaseCatalog : moodResults;
+  const visibleCatalog = useMemo(
+    () =>
+      mood === "all"
+        ? localizedCatalog
+        : moodResults.map((item) => localizeRelease(item, lang)),
+    [mood, localizedCatalog, moodResults, lang],
+  );
   const watching = items
     .filter(
       (i) => i.status === "watching" && ["Series", "Anime"].includes(i.kind),
@@ -496,7 +514,7 @@ export default function ReleaseHome({
             scroll
             className="r-trending-carousel"
           >
-            {trendingReleases.map((item) => (
+            {localizedTrending.map((item) => (
               <article className="r-trend-card" key={item.id}>
                 <img
                   src={item.backdrop || item.poster}
@@ -620,7 +638,7 @@ export default function ReleaseHome({
             ),
             list: [
               ...new Map(
-                [...trendingReleases, ...releaseCatalog].map((item) => [
+                [...localizedTrending, ...localizedCatalog].map((item) => [
                   item.id,
                   item,
                 ]),
@@ -634,7 +652,7 @@ export default function ReleaseHome({
               "Highest-rated picks across movies, anime and series",
               "ყველაზე მაღალშეფასებული ფილმები, ანიმეები და სერიალები",
             ),
-            list: [...releaseCatalog].sort(
+            list: [...localizedCatalog].sort(
               (a, b) => (b.rating || 0) - (a.rating || 0),
             ),
           },
@@ -645,7 +663,7 @@ export default function ReleaseHome({
               "Fresh premieres and upcoming 2026 seasons",
               "ახალი პრემიერები და 2026 წლის სეზონები",
             ),
-            list: releaseCatalog.filter(
+            list: localizedCatalog.filter(
               (item) => !String(item.id).startsWith("catalog-"),
             ),
           },
@@ -663,8 +681,8 @@ export default function ReleaseHome({
                 else if (entry.kind === "Series") counts.series++;
                 else counts.movies++;
               }
-              const unseen = releaseCatalog.filter((item) => !isSaved(item));
-              const pool = unseen.length ? unseen : releaseCatalog;
+              const unseen = localizedCatalog.filter((item) => !isSaved(item));
+              const pool = unseen.length ? unseen : localizedCatalog;
               return [...pool].sort(
                 (a, b) =>
                   (counts[b.category] || 0) - (counts[a.category] || 0) ||
@@ -935,7 +953,7 @@ export default function ReleaseHome({
 
       {detail && (
         <TitleDetails
-          item={detail}
+          item={localizeRelease(detail, lang)}
           personalItem={items.find(
             (entry) => entry.title.toLowerCase() === detail.title.toLowerCase(),
           )}
