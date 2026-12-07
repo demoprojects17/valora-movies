@@ -81,7 +81,7 @@ export default function TitleDetails({
       ? `https://www.themoviedb.org/${data.media}/${data.tmdbId}`
       : item.tmdbId && item.media
         ? `https://www.themoviedb.org/${item.media}/${item.tmdbId}`
-        : null;
+        : `https://www.themoviedb.org/search?query=${encodeURIComponent(item.title)}`;
   return (
     <dialog
       ref={dialog}
@@ -154,37 +154,27 @@ export default function TitleDetails({
               )}
             </div>
           </div>
-          <div
+          <a
             className="td-rating"
-            aria-label={w("TMDB rating", "TMDB რეიტინგი")}
+            href={tmdbHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.title} — ${w("Open on TMDB", "გახსნა TMDB-ზე")}`}
+            title={w("Open on TMDB", "გახსნა TMDB-ზე")}
           >
             <div className="td-rating-score">
               <Icon name="starFill" size={20} />
               <strong>{rating ? Number(rating).toFixed(1) : "—"}</strong>
               <small>/ 10</small>
             </div>
-            {tmdbHref ? (
-              <a
-                className="td-rating-src"
-                href={tmdbHref}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>
-                  TMDB
-                  {data?.votes
-                    ? ` · ${data.votes.toLocaleString()}`
-                    : ""}
-                </span>
-                <Icon name="external" size={12} />
-              </a>
-            ) : (
-              <span className="td-rating-src">
-                <span>TMDB</span>
-                <Icon name="external" size={12} />
+            <span className="td-rating-src">
+              <span>
+                TMDB
+                {data?.votes ? ` · ${data.votes.toLocaleString()}` : ""}
               </span>
-            )}
-          </div>
+              <Icon name="external" size={12} />
+            </span>
+          </a>
         </div>
         {actions && <div className="td-actions">{actions}</div>}
         <div className="td-columns">

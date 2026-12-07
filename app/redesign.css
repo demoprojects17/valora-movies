@@ -2713,10 +2713,25 @@ dialog.title-details .td-rating {
   border: 1px solid rgba(92, 224, 139, 0.38);
   backdrop-filter: blur(12px);
   text-align: center;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   flex-shrink: 0;
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.34),
     0 0 22px rgba(52, 211, 120, 0.14);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+dialog.title-details .td-rating:hover {
+  border-color: rgba(114, 245, 166, 0.85);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(52, 211, 120, 0.3);
+  transform: translateY(-2px);
 }
 
 dialog.title-details .td-rating-score {
