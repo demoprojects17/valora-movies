@@ -228,3 +228,17 @@ test("profile edit rejects guest accounts and blank names", async () => {
   await tick();
   await assert.rejects(api.updateProfile("   "));
 });
+
+test("null cloud read for previously synced user never overwrites cloud data", async () => {
+  const api = mount({ local: [], remote: [film], known: true });
+  selectResult = () => Promise.resolve({ data: null, error: null });
+  storage.set("velora.tmdbKey", "cached-key");
+  await api.sync();
+  await tick();
+  assert.equal(writes.length, 0);
+  api.addItems([{ id: 9, title: "New Title" }]);
+  await api.sync();
+  await tick();
+  assert.equal(writes.length, 0);
+  assert.equal(states[4].value, "err");
+});
