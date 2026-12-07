@@ -15,6 +15,8 @@ export default function Icon({ name, size = 20 }) {
     clock: "M12 8v5l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
     search: "M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
     plus: "M12 5v14M5 12h14",
+    minus: "M5 12h14",
+    tag: "M12 3H5a2 2 0 0 0-2 2v7l8.6 8.6a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8L12 3ZM7.5 7.5h.01",
     arrow: "M5 12h14m-5-5 5 5-5 5",
     chevronLeft: "m15 18-6-6 6-6",
     chevronRight: "m9 18 6-6-6-6",

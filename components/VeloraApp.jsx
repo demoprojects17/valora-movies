@@ -53,13 +53,13 @@ function Options({ values }) {
     </option>
   ));
 }
-function Rating({ first, ...props }) {
+function Rating({ first, plain = false, ...props }) {
   return (
     <select aria-label="Rating" {...props}>
       <option value="">{first}</option>
       {Array.from({ length: 10 }, (_, i) => 10 - i).map((n) => (
         <option key={n} value={n}>
-          ★ {n}
+          {plain ? n : `★ ${n}`}
         </option>
       ))}
     </select>
@@ -84,6 +84,26 @@ function Card({
   const season = i.season || 1,
     episode = i.episode ?? 1,
     status = statuses.find((s) => s.id === i.status) || statuses[0];
+  const isEpisodic = i.kind === "Series" || i.kind === "Anime";
+  const kindLabel = kinds.find((k) => k.id === i.kind)?.label || i.kind;
+  const kindIcon =
+    i.kind === "Series" ? "tv" : i.kind === "Anime" ? "clapper" : "film";
+  const hasPoster = Boolean(i.poster && failed !== i.poster);
+  const badgeScore = i.tmdbRating
+    ? Number(i.tmdbRating).toFixed(1)
+    : i.rating
+      ? Number(i.rating).toFixed(1)
+      : null;
+  const progressPct =
+    i.status === "seen"
+      ? 100
+      : i.status === "dropped"
+        ? 18
+        : i.status === "watching"
+          ? isEpisodic
+            ? Math.min(92, Math.max(24, (episode % 12 || 12) * 8))
+            : 48
+          : 26;
   const step = (delta) => {
     const ep = Math.max(0, episode + delta);
     update(i.id, {
@@ -96,29 +116,74 @@ function Card({
     );
   };
   return (
-    <div className="card">
+    <article
+      className={`card cab-card${hasPoster ? " has-poster" : ""}`}
+      data-status={status.id}
+      style={{
+        "--cab-fallback": `linear-gradient(165deg,hsl(${h} 48% 28%),hsl(${(h + 45) % 360} 52% 10%))`,
+      }}
+    >
       <div
-        className={`poster${i.poster && failed !== i.poster ? " has" : ""}`}
-        style={{
-          background: `linear-gradient(165deg,hsl(${h} 50% 30%),hsl(${(h + 50) % 360} 55% 9%))`,
-          cursor: "pointer",
-        }}
+        className="cab-surface"
+        role="button"
+        tabIndex={0}
         onClick={() => onDetails(i)}
+        onKeyDown={(e) => {
+          if (
+            e.target === e.currentTarget &&
+            (e.key === "Enter" || e.key === " ")
+          ) {
+            e.preventDefault();
+            onDetails(i);
+          }
+        }}
       >
-        {i.poster && failed !== i.poster && (
+        {hasPoster ? (
           <img
+            className="cab-poster"
             src={i.poster}
-            alt=""
+            alt={i.title}
             loading="lazy"
             onError={() => setFailed(i.poster)}
           />
+        ) : (
+          <div className="cab-poster-fallback" aria-hidden="true">
+            <span>{i.title}</span>
+          </div>
         )}
-        <span className="chip">
-          {kinds.find((k) => k.id === i.kind)?.label || i.kind}
-        </span>
-        <span className="pt">{i.title}</span>
+        <div className="cab-scrim" aria-hidden="true" />
+
+        <div className="cab-top">
+          <span className="cab-kind">
+            <Icon name={kindIcon} size={13} />
+            <span>{kindLabel}</span>
+          </span>
+          <div className="cab-top-right">
+            {badgeScore && (
+              <span className="cab-score" title={words("Rating", "შეფასება")}>
+                <Icon name="starFill" size={12} />
+                <span>{badgeScore}</span>
+              </span>
+            )}
+            <button
+              type="button"
+              className="cab-remove"
+              title={words("Remove", "წაშლა")}
+              aria-label={`${words("Remove", "წაშლა")} ${i.title}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (confirm(`${words("Remove", "წაიშალოს")} "${i.title}"?`))
+                  remove(i.id);
+              }}
+            >
+              <Icon name="close" size={13} />
+            </button>
+          </div>
+        </div>
+
         <button
-          className="tr-btn"
+          type="button"
+          className="cab-trailer"
           title={t("trailer")}
           aria-label={t("trailer")}
           onClick={(e) => {
@@ -126,93 +191,136 @@ function Card({
             onTrailer(i);
           }}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5v14l11-7z" fill="currentColor" />
-          </svg>
+          <Icon name="playFill" size={17} />
         </button>
-        <button
-          className="x"
-          title={words("Remove", "წაშლა")}
-          aria-label={`${words("Remove", "წაშლა")} ${i.title}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (confirm(`${words("Remove", "წაიშალოს")} "${i.title}"?`))
-              remove(i.id);
-          }}
-        >
-          ×
-        </button>
-      </div>
-      <div className="ct" title={i.title}>
-        {i.title}
-      </div>
-      <div className="cm">
-        {i.rating ? (
-          <>
-            <b>★ {i.rating}</b>
-            {i.year ? ` · ${i.year}` : ""}
-          </>
-        ) : (
-          i.year || t("notRated")
-        )}
-      </div>
-      {(i.kind === "Series" || i.kind === "Anime") && (
-        <div className="ep-tracker">
-          <button
-            className="ep-btn"
-            title={words("Previous episode (-1)", "წინა სერია (-1)")}
-            onClick={() => step(-1)}
-          >
-            –
-          </button>
-          <span
-            className="ep-info"
-            role="button"
-            tabIndex={0}
-            title={words(
-              "Click to edit season/episode",
-              "სეზონის/სერიის შეცვლა",
+
+        <div className="cab-body" onClick={(e) => e.stopPropagation()}>
+          <div className="cab-head">
+            <div className="cab-title-wrap" onClick={() => onDetails(i)}>
+              <h3 className="cab-title" title={i.title}>
+                {i.title}
+              </h3>
+              <div className="cab-year">{i.year || t("notRated")}</div>
+            </div>
+            {isEpisodic ? (
+              <button
+                type="button"
+                className="cab-plus"
+                title={words("Next episode (+1)", "შემდეგი სერია (+1)")}
+                aria-label={words("Next episode (+1)", "შემდეგი სერია (+1)")}
+                onClick={() => step(1)}
+              >
+                <Icon name="plus" size={18} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="cab-plus"
+                title={t("trailer")}
+                aria-label={t("trailer")}
+                onClick={() => onTrailer(i)}
+              >
+                <Icon name="playFill" size={15} />
+              </button>
             )}
-            onClick={() => onEpisode(i)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onEpisode(i);
-              }
-            }}
-          >
-            {t("seasonAbbr")} {season} · {t("episodeAbbr")} {episode}
-          </span>
-          <button
-            className="ep-btn"
-            title={words("Next episode (+1)", "შემდეგი სერია (+1)")}
-            onClick={() => step(1)}
-          >
-            +
-          </button>
+          </div>
+
+          <div className="cab-progress" aria-hidden="true">
+            <span
+              className="cab-progress-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          <div className="cab-meta">
+            {isEpisodic ? (
+              <>
+                <button
+                  type="button"
+                  className="cab-ep-edit"
+                  title={words(
+                    "Click to edit season/episode",
+                    "სეზონის/სერიის შეცვლა",
+                  )}
+                  onClick={() => onEpisode(i)}
+                >
+                  <Icon name="calendar" size={13} />
+                  <span>
+                    {t("seasonAbbr")} {season} · {t("episodeAbbr")} {episode}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="cab-ep-minus"
+                  title={words("Previous episode (-1)", "წინა სერია (-1)")}
+                  aria-label={words(
+                    "Previous episode (-1)",
+                    "წინა სერია (-1)",
+                  )}
+                  onClick={() => step(-1)}
+                >
+                  <Icon name="minus" size={11} />
+                </button>
+                <span className="cab-meta-sep" aria-hidden="true" />
+                <span className="cab-meta-tag">
+                  <Icon name="tag" size={12} />
+                  <span>{kindLabel}</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="cab-meta-tag">
+                  <Icon name="calendar" size={13} />
+                  <span>{i.year || "—"}</span>
+                </span>
+                <span className="cab-meta-sep" aria-hidden="true" />
+                <span className="cab-meta-tag">
+                  <Icon name="tag" size={12} />
+                  <span>{kindLabel}</span>
+                </span>
+              </>
+            )}
+          </div>
+
+          <div className="cab-controls">
+            <div className="cab-select-wrap status">
+              <span className="cab-select-lead" aria-hidden="true">
+                <Icon name="calendar" size={13} />
+              </span>
+              <select
+                aria-label="Status"
+                value={status.id}
+                onChange={(e) => update(i.id, { status: e.target.value })}
+              >
+                <Options values={statuses} />
+              </select>
+              <span className="cab-select-chev" aria-hidden="true">
+                <Icon name="chevronDown" size={14} />
+              </span>
+            </div>
+
+            <div className="cab-select-wrap rating">
+              <span className="cab-select-lead star" aria-hidden="true">
+                <Icon name="starFill" size={12} />
+              </span>
+              <Rating
+                plain
+                first="1–10"
+                value={i.rating || ""}
+                onChange={(e) =>
+                  update(i.id, {
+                    rating: e.target.value ? Number(e.target.value) : null,
+                  })
+                }
+              />
+              <span className="cab-select-chev" aria-hidden="true">
+                <Icon name="chevronDown" size={14} />
+              </span>
+            </div>
+          </div>
         </div>
-      )}
-      <div className="ctl">
-        <select
-          aria-label="Status"
-          value={status.id}
-          style={{ color: status.color }}
-          onChange={(e) => update(i.id, { status: e.target.value })}
-        >
-          <Options values={statuses} />
-        </select>
-        <Rating
-          className="r"
-          first={t("rate")}
-          value={i.rating || ""}
-          onChange={(e) =>
-            update(i.id, {
-              rating: e.target.value ? Number(e.target.value) : null,
-            })
-          }
-        />
       </div>
-    </div>
+    </article>
   );
 }
 function Result({ item, kinds, have, onAdd, words, onDetails }) {
