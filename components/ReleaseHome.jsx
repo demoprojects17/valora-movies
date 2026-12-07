@@ -647,6 +647,23 @@ export default function ReleaseHome({
                 .filter((item) => item.category === section.id)
                 .map((item) => {
                   const score = item.rating || item.tmdbRating;
+                  const cardYear =
+                    item.year ||
+                    String(item.date || "").match(/\b\d{4}\b/)?.[0] ||
+                    item.date ||
+                    "2026";
+                  const kindIcon =
+                    item.category === "anime"
+                      ? "spark"
+                      : item.category === "series"
+                        ? "tv"
+                        : "clapper";
+                  const kindLabel =
+                    item.category === "anime"
+                      ? w("Anime", "ანიმე")
+                      : item.category === "series"
+                        ? w("Series", "სერიალი")
+                        : w("Movie", "ფილმი");
                   return (
                     <article className="r-card" key={item.id}>
                       <div className="r-card-image">
@@ -655,39 +672,59 @@ export default function ReleaseHome({
                           alt={item.title}
                           loading="lazy"
                         />
+                        <div className="r-card-scrim" aria-hidden="true" />
                         <button
                           type="button"
                           className="r-card-open"
                           aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
                           onClick={() => setDetail(item)}
                         />
-                        <span className="r-card-badge">{item.label}</span>
+                        <span className="r-card-badge">
+                          <Icon name={kindIcon} size={13} />
+                          <span>{item.label}</span>
+                        </span>
                         {score && (
                           <span className="r-card-rating">
-                            <Icon name="starFill" size={11} />
+                            <Icon name="starFill" size={12} />
                             <span>{Number(score).toFixed(1)}</span>
                           </span>
                         )}
-                        <button
-                          type="button"
-                          className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
-                          disabled={isSaved(item)}
-                          aria-label={`${item.title} — ${
-                            isSaved(item)
-                              ? w("In your collection", "უკვე კოლექციაშია")
-                              : w("Save to watchlist", "სიაში შენახვა")
-                          }`}
-                          onClick={() => save(item)}
-                        >
-                          <Icon
-                            name={isSaved(item) ? "check" : "plus"}
-                            size={16}
-                          />
-                        </button>
+                        <div className="r-card-body">
+                          <div className="r-card-main">
+                            <div className="r-card-copy">
+                              <h3>{item.title}</h3>
+                              <p>{item.genre}</p>
+                            </div>
+                            <button
+                              type="button"
+                              className={`r-card-save ${isSaved(item) ? "saved" : ""}`}
+                              disabled={isSaved(item)}
+                              aria-label={`${item.title} — ${
+                                isSaved(item)
+                                  ? w("In your collection", "უკვე კოლექციაშია")
+                                  : w("Save to watchlist", "სიაში შენახვა")
+                              }`}
+                              onClick={() => save(item)}
+                            >
+                              <Icon
+                                name={isSaved(item) ? "check" : "plus"}
+                                size={18}
+                              />
+                            </button>
+                          </div>
+                          <div className="r-card-meta-bar">
+                            <span className="r-card-meta-item">
+                              <Icon name="calendar" size={12} />
+                              <span>{cardYear}</span>
+                            </span>
+                            <span className="r-card-meta-sep" aria-hidden="true" />
+                            <span className="r-card-meta-item">
+                              <Icon name={kindIcon} size={12} />
+                              <span>{kindLabel}</span>
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                      <h3>{item.title}</h3>
-                      <p>{item.genre}</p>
-                      <div className="r-card-date">{item.date}</div>
                     </article>
                   );
                 })}
