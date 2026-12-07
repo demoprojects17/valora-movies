@@ -355,7 +355,14 @@ export default function ReleaseHome({
                 <img
                   className="r-hero-image"
                   src={featured.backdrop || featured.poster}
-                  loading={startReady && index === 0 ? "eager" : "lazy"}
+                  loading={
+                    startReady &&
+                    (index === slide ||
+                      index === wrapSlideIndex(slide + 1, features.length) ||
+                      index === wrapSlideIndex(slide - 1, features.length))
+                      ? "eager"
+                      : "lazy"
+                  }
                   decoding="async"
                   alt=""
                   style={{ objectPosition: featured.position || "center 24%" }}
