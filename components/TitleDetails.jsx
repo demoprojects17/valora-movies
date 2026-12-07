@@ -17,6 +17,7 @@ export default function TitleDetails({
   const [data, setData] = useState(null);
   const [state, setState] = useState("loading");
   const [retry, setRetry] = useState(0);
+  const [hoverScore, setHoverScore] = useState(null);
   const w = (en, ka) => (lang === "ka" ? ka : en);
   useEffect(() => {
     const el = dialog.current;
@@ -241,31 +242,77 @@ export default function TitleDetails({
                 <span className="td-card-bar" aria-hidden="true" />
                 <h3>{rateHeading}</h3>
               </div>
-              <p className="td-personal-sub">
-                {personalItem?.rating
-                  ? `${w("Your rating", "შენი შეფასება")}: ${personalItem.rating} / 10`
-                  : w("Your rating", "შენი შეფასება")}
-              </p>
-              <div
-                className="td-stars"
-                role="group"
-                aria-label={w("Your rating", "შენი შეფასება")}
-              >
-                {[2, 4, 6, 8, 10].map((score) => (
-                  <button
-                    type="button"
-                    key={score}
-                    aria-label={`${score} / 10`}
-                    aria-pressed={personalItem?.rating === score}
-                    onClick={() =>
-                      onPersonalChange({ ...data, ...item }, { rating: score })
-                    }
-                    className={personalItem?.rating >= score ? "selected" : ""}
-                  >
-                    <Icon name="starFill" size={24} />
-                  </button>
-                ))}
-              </div>
+              {(() => {
+                const currentRating = Number(personalItem?.rating) || 0;
+                const displayScore = hoverScore ?? currentRating;
+                const nextRatingFor = (starIdx) => {
+                  const half = starIdx * 2 - 1;
+                  const full = starIdx * 2;
+                  return currentRating === half ? full : half;
+                };
+                return (
+                  <>
+                    <p className="td-personal-sub">
+                      {displayScore
+                        ? `${w("Your rating", "შენი შეფასება")}: ${displayScore} / 10`
+                        : w("Your rating", "შენი შეფასება")}
+                    </p>
+                    <div
+                      className={`td-stars${hoverScore !== null ? " hovering" : ""}`}
+                      role="group"
+                      aria-label={w("Your rating", "შენი შეფასება")}
+                      onMouseLeave={() => setHoverScore(null)}
+                    >
+                      {[1, 2, 3, 4, 5].map((starIdx) => {
+                        const half = starIdx * 2 - 1;
+                        const full = starIdx * 2;
+                        const fillState =
+                          displayScore >= full
+                            ? "full"
+                            : displayScore === half
+                              ? "half"
+                              : "empty";
+                        const targetScore = nextRatingFor(starIdx);
+                        return (
+                          <button
+                            type="button"
+                            key={starIdx}
+                            data-fill={fillState}
+                            aria-label={`${targetScore} / 10`}
+                            title={w(
+                              `Click for ${targetScore}/10 (click twice for ${full}/10)`,
+                              `დააჭირე ${targetScore}/10-სთვის (ორჯერ დაჭერა: ${full}/10)`,
+                            )}
+                            aria-pressed={
+                              currentRating === half || currentRating === full
+                            }
+                            onMouseEnter={() => setHoverScore(targetScore)}
+                            onFocus={() => setHoverScore(targetScore)}
+                            onBlur={() => setHoverScore(null)}
+                            onClick={() => {
+                              setHoverScore(null);
+                              onPersonalChange(
+                                { ...data, ...item },
+                                { rating: targetScore },
+                              );
+                            }}
+                            className={fillState !== "empty" ? "selected" : ""}
+                          >
+                            <span className="td-star-wrap" aria-hidden="true">
+                              <span className="td-star-base">
+                                <Icon name="starFill" size={26} />
+                              </span>
+                              <span className="td-star-fill">
+                                <Icon name="starFill" size={26} />
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
               <NeonSelect
                 variant="status"
                 className="td-status-select"

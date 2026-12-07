@@ -2972,22 +2972,61 @@ dialog.title-details .td-stars {
 
 dialog.title-details .td-stars button {
   flex: 1;
-  height: 38px;
+  height: 40px;
   padding: 0;
   border: 0;
   background: transparent;
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.28);
   cursor: pointer;
-  transition: color 0.14s ease, transform 0.14s ease;
+  transition: transform 0.14s ease;
 }
 
-dialog.title-details .td-stars button:hover,
-dialog.title-details .td-stars button.selected {
+dialog.title-details .td-stars button:hover {
+  transform: scale(1.12);
+}
+
+dialog.title-details .td-star-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+
+dialog.title-details .td-star-base,
+dialog.title-details .td-star-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+dialog.title-details .td-star-base {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+dialog.title-details .td-star-fill {
   color: #5ce08b;
-  filter: drop-shadow(0 0 8px rgba(92, 224, 139, 0.52));
-  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(92, 224, 139, 0.58));
+  transition:
+    clip-path 0.14s ease,
+    opacity 0.14s ease;
+}
+
+dialog.title-details .td-stars button[data-fill="empty"] .td-star-fill {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+
+dialog.title-details .td-stars button[data-fill="half"] .td-star-fill {
+  clip-path: inset(0 50% 0 0);
+  opacity: 1;
+}
+
+dialog.title-details .td-stars button[data-fill="full"] .td-star-fill {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
 }
 
 dialog.title-details .td-status-select {
@@ -3159,12 +3198,11 @@ html[data-theme="bright"] dialog.title-details .td-retry {
   color: #102018;
 }
 
-html[data-theme="bright"] dialog.title-details .td-stars button {
+html[data-theme="bright"] dialog.title-details .td-star-base {
   color: #c8d8cf;
 }
 
-html[data-theme="bright"] dialog.title-details .td-stars button:hover,
-html[data-theme="bright"] dialog.title-details .td-stars button.selected {
+html[data-theme="bright"] dialog.title-details .td-star-fill {
   color: #16a34a;
   filter: none;
 }
