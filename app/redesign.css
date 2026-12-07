@@ -3466,6 +3466,11 @@ dialog.rm-dialog .rm-badge {
     inset 0 0 18px rgba(58, 232, 128, 0.24);
 }
 
+dialog.rm-dialog .rm-badge svg,
+dialog.rm-dialog .rm-btn-ok svg {
+  stroke-width: 2.1;
+}
+
 dialog.rm-dialog .rm-title {
   position: relative;
   z-index: 1;

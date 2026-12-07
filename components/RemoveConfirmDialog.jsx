@@ -6,11 +6,26 @@ import Icon from "./Icon";
 export default function RemoveConfirmDialog({
   title,
   lang,
+  icon = "trash",
+  heading,
+  message,
+  cancelLabel,
+  confirmLabel,
   onConfirm,
   onCancel,
 }) {
   const dialogRef = useRef(null);
   const w = (en, ka) => (lang === "ka" ? ka : en);
+  const resolvedHeading =
+    heading || w("Remove from your collection?", "წავშალოთ კოლექციიდან?");
+  const resolvedMessage =
+    message ||
+    w(
+      `Are you sure you want to remove "${title}" from your collection?`,
+      `დარწმუნებული ხარ, რომ გინდა „${title}“ წაშალო შენი კოლექციიდან?`,
+    );
+  const resolvedCancel = cancelLabel || w("Cancel", "გაუქმება");
+  const resolvedConfirm = confirmLabel || w("OK", "წაშლა");
 
   useEffect(() => {
     const el = dialogRef.current;
@@ -61,20 +76,17 @@ export default function RemoveConfirmDialog({
           <Icon name="close" size={16} />
         </button>
         <div className="rm-badge" aria-hidden="true">
-          <Icon name="trash" size={30} />
+          <Icon name={icon} size={30} />
         </div>
         <h2 id="rm-dialog-title" className="rm-title">
-          {w("Remove from your collection?", "წავშალოთ კოლექციიდან?")}
+          {resolvedHeading}
         </h2>
         <p id="rm-dialog-desc" className="rm-desc">
-          {w(
-            `Are you sure you want to remove "${title}" from your collection?`,
-            `დარწმუნებული ხარ, რომ გინდა „${title}“ წაშალო შენი კოლექციიდან?`,
-          )}
+          {resolvedMessage}
         </p>
         <div className="rm-actions">
           <button type="button" className="rm-btn-cancel" onClick={onCancel}>
-            {w("Cancel", "გაუქმება")}
+            {resolvedCancel}
           </button>
           <button
             type="button"
@@ -82,8 +94,8 @@ export default function RemoveConfirmDialog({
             onClick={onConfirm}
             autoFocus
           >
-            <Icon name="trash" size={16} />
-            <span>{w("OK", "წაშლა")}</span>
+            <Icon name={icon} size={17} />
+            <span>{resolvedConfirm}</span>
           </button>
         </div>
       </div>

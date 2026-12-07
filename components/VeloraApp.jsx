@@ -453,7 +453,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [filter, setFilter] = useState("all"),
     [sort, setSort] = useState("new"),
     [modal, setModal] = useState(null),
-    [pendingRemove, setPendingRemove] = useState(null);
+    [pendingRemove, setPendingRemove] = useState(null),
+    [confirmLogout, setConfirmLogout] = useState(false);
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
     [searchMessage, setSearchMessage] = useState("");
@@ -669,14 +670,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
       setToast(e.message);
     }
   };
-  const signOut = async () => {
-    if (
-      confirm(
-        w("Log out of your account?", "ნამდვილად გსურთ ანგარიშიდან გამოსვლა?"),
-      )
-    ) {
-      if (await logout()) close();
-    }
+  const signOut = () => setConfirmLogout(true);
+  const performLogout = async () => {
+    setConfirmLogout(false);
+    if (await logout()) close();
   };
   const playTrailer = async (item) => {
     const seq = ++trailerSeq.current;
@@ -1640,6 +1637,20 @@ export default function VeloraApp({ initialPage = "discover" }) {
             removeItem(pendingRemove.id);
             setPendingRemove(null);
           }}
+        />
+      )}
+      {confirmLogout && (
+        <RemoveConfirmDialog
+          icon="logout"
+          lang={lang}
+          heading={w("Log out of your account?", "გახვიდე ანგარიშიდან?")}
+          message={w(
+            "Are you sure you want to log out?",
+            "ნამდვილად გსურს ანგარიშიდან გამოსვლა?",
+          )}
+          confirmLabel={w("OK", "გასვლა")}
+          onCancel={() => setConfirmLogout(false)}
+          onConfirm={performLogout}
         />
       )}
       <Dialog id="authDlg" open={modal === "auth"} onClose={close}>

@@ -63,6 +63,8 @@ export default function Icon({ name, size = 20 }) {
     external:
       "M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5",
     refresh: "M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5",
+    logout:
+      "M11 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H11M16 8l4 4-4 4M20 12H10",
   };
   if (filled[name]) {
     return (
