@@ -838,7 +838,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           {!user && (
             <div className="side-promo">
               <span className="side-promo-star" aria-hidden="true">
-                <Icon name="star" size={22} />
+                <Icon name="starFill" size={24} />
               </span>
               <strong>
                 {w("Create your watchlist", "შექმენი სანახავი სია")}
