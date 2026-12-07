@@ -3357,183 +3357,221 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
   }
 }
 
-/* Redesigned Login / Sign Up Modal (#authDlg) */
+/* Full-Screen Neon Green Login / Sign Up Experience (#authDlg) */
 dialog#authDlg {
-  margin: auto;
+  position: fixed;
+  inset: 0;
+  margin: 0;
   padding: 0;
-  width: min(448px, calc(100vw - 32px));
-  max-width: min(448px, calc(100vw - 32px));
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
   border: 0;
   background: transparent;
   box-shadow: none;
-  overflow: visible;
+  overflow: hidden;
   color: #f3f8f5;
 }
 
 dialog#authDlg::backdrop {
-  background: rgba(3, 10, 7, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #020705;
 }
 
-dialog#authDlg .auth-card {
+dialog#authDlg .auth-stage {
   position: relative;
-  overflow: hidden;
-  border-radius: 26px;
-  padding: 36px 34px 30px;
+  width: 100%;
+  height: 100%;
+  padding: 28px 20px;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
   background:
     radial-gradient(
-      115% 85% at 14% 0%,
-      rgba(54, 214, 120, 0.2) 0%,
-      rgba(14, 48, 30, 0.08) 44%,
-      transparent 72%
+      68% 60% at 15% 18%,
+      rgba(26, 178, 88, 0.22) 0%,
+      transparent 62%
     ),
     radial-gradient(
-      95% 80% at 96% 96%,
-      rgba(42, 206, 112, 0.16) 0%,
-      transparent 70%
+      62% 58% at 88% 82%,
+      rgba(32, 198, 102, 0.24) 0%,
+      transparent 60%
     ),
-    linear-gradient(
-      155deg,
-      rgba(10, 26, 19, 0.97) 0%,
-      rgba(6, 14, 11, 0.99) 54%,
-      rgba(9, 24, 17, 0.97) 100%
-    );
-  border: 1px solid rgba(74, 232, 136, 0.36);
-  box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.7),
-    0 0 34px rgba(46, 213, 115, 0.16),
-    inset 0 1px 0 rgba(178, 255, 210, 0.22);
+    linear-gradient(135deg, #020805 0%, #04110b 48%, #020705 100%);
 }
 
-dialog#authDlg .auth-wave {
-  position: absolute;
+dialog#authDlg .auth-beams {
+  position: fixed;
+  inset: 0;
   pointer-events: none;
-  border-radius: 50%;
+  overflow: hidden;
 }
 
-dialog#authDlg .auth-wave-tl {
-  top: -140px;
-  left: -100px;
-  width: 320px;
-  height: 230px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(62, 232, 132, 0.12) 0%,
-    transparent 72%
+dialog#authDlg .auth-beam {
+  position: absolute;
+  width: 150vmax;
+  height: 110px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 188, 92, 0.14) 24%,
+    rgba(64, 242, 138, 0.62) 50%,
+    rgba(24, 188, 92, 0.14) 76%,
+    transparent 100%
   );
-  border: 1px solid rgba(92, 242, 152, 0.1);
+  filter: blur(22px);
+  transform: rotate(-36deg);
 }
 
-dialog#authDlg .auth-wave-br {
-  right: -85px;
-  bottom: -95px;
-  width: 210px;
-  height: 210px;
-  background: radial-gradient(
-    circle at center,
-    rgba(52, 224, 124, 0.14) 0%,
-    transparent 74%
-  );
-  border: 1px solid rgba(92, 242, 152, 0.12);
+dialog#authDlg .auth-beam-1 {
+  top: -8%;
+  left: -38%;
+  height: 96px;
+}
+
+dialog#authDlg .auth-beam-2 {
+  top: 24%;
+  left: -45%;
+  height: 120px;
+  opacity: 0.72;
+}
+
+dialog#authDlg .auth-beam-3 {
+  top: 52%;
+  right: -46%;
+  height: 112px;
+  opacity: 0.85;
+}
+
+dialog#authDlg .auth-beam-4 {
+  bottom: -6%;
+  right: -32%;
+  height: 104px;
+  opacity: 0.78;
 }
 
 dialog#authDlg .auth-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  width: 34px;
-  height: 34px;
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(240, 248, 243, 0.85);
+  border: 1px solid rgba(112, 245, 166, 0.28);
+  background: rgba(8, 22, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(240, 248, 243, 0.9);
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
 dialog#authDlg .auth-close:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(92, 242, 152, 0.45);
+  background: rgba(58, 232, 128, 0.18);
+  border-color: rgba(92, 242, 152, 0.6);
   color: #ffffff;
 }
 
-dialog#authDlg .auth-switch-wrap {
+dialog#authDlg .auth-card {
   position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 24px;
+  z-index: 2;
+  width: min(464px, 100%);
+  border-radius: 26px;
+  padding: 28px 34px 28px;
+  background:
+    radial-gradient(
+      95% 65% at 50% 0%,
+      rgba(42, 206, 112, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 60% at 88% 100%,
+      rgba(36, 188, 98, 0.18) 0%,
+      transparent 60%
+    ),
+    rgba(6, 16, 11, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(92, 242, 152, 0.24);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.68),
+    0 0 42px rgba(34, 197, 94, 0.14),
+    inset 0 1px 0 rgba(178, 255, 210, 0.18);
 }
 
 dialog#authDlg .auth-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 4px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 auto 24px;
+  max-width: 316px;
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 dialog#authDlg .auth-tabs .tab {
-  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(232, 244, 237, 0.88);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: rgba(210, 226, 217, 0.72);
-  font-size: 13.5px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
+dialog#authDlg .auth-tabs .tab:hover:not(.on) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(120, 245, 170, 0.34);
+}
+
 dialog#authDlg .auth-tabs .tab.on {
-  background: rgba(58, 232, 128, 0.16);
-  border-color: rgba(74, 232, 136, 0.4);
-  color: #f6fbf8;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  border-color: rgba(180, 255, 210, 0.52);
+  background: linear-gradient(90deg, #2fe174 0%, #72f7a5 55%, #46e885 100%);
+  color: #04180d;
+  font-weight: 700;
+  box-shadow:
+    0 0 26px rgba(64, 238, 134, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 dialog#authDlg .auth-head {
-  position: relative;
-  z-index: 1;
   text-align: center;
   margin-bottom: 24px;
 }
 
 dialog#authDlg .auth-head h3 {
   margin: 0 0 8px;
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: #f7fbf8;
+  color: #ffffff;
 }
 
 dialog#authDlg .auth-head p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
-  color: rgba(210, 226, 217, 0.72);
+  color: rgba(214, 230, 220, 0.78);
 }
 
 dialog#authDlg .auth-form {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 dialog#authDlg .auth-field {
+  display: flex;
   flex-direction: column;
   gap: 7px;
 }
@@ -3548,15 +3586,15 @@ dialog#authDlg .auth-label-row {
 dialog#authDlg .auth-label {
   font-size: 13.5px;
   font-weight: 500;
-  color: rgba(232, 242, 236, 0.9);
+  color: rgba(235, 245, 239, 0.92);
 }
 
 dialog#authDlg .auth-forgot {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #5ce08b;
-  font-size: 13px;
+  color: #4ee88b;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -3565,36 +3603,49 @@ dialog#authDlg .auth-forgot:hover {
   text-decoration: underline;
 }
 
-dialog#authDlg .auth-input {
-  width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.045);
-  color: #f6fbf8;
-  font-size: 14.5px;
-  outline: none;
-}
-
-dialog#authDlg .auth-input::placeholder {
-  color: rgba(196, 214, 204, 0.45);
-}
-
-dialog#authDlg .auth-input:focus {
-  border-color: rgba(74, 232, 136, 0.65);
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 0 0 3px rgba(58, 232, 128, 0.16);
-}
-
-dialog#authDlg .auth-pass-box {
+dialog#authDlg .auth-input-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
+dialog#authDlg .auth-lead-icon {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: rgba(214, 232, 221, 0.72);
+  display: grid;
+  place-items: center;
+}
+
+dialog#authDlg .auth-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(112, 240, 164, 0.22);
+  background: rgba(12, 28, 19, 0.62);
+  color: #f6fbf8;
+  font-size: 14.5px;
+  outline: none;
+}
+
+dialog#authDlg .auth-input-icon {
+  padding-left: 44px;
+}
+
 dialog#authDlg .auth-input-pass {
   padding-right: 44px;
+}
+
+dialog#authDlg .auth-input::placeholder {
+  color: rgba(190, 210, 198, 0.48);
+}
+
+dialog#authDlg .auth-input:focus {
+  border-color: rgba(74, 238, 140, 0.68);
+  background: rgba(16, 36, 25, 0.8);
+  box-shadow: 0 0 0 3px rgba(58, 232, 128, 0.16);
 }
 
 dialog#authDlg .auth-eye {
@@ -3606,35 +3657,42 @@ dialog#authDlg .auth-eye {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(210, 226, 217, 0.65);
+  color: rgba(214, 232, 221, 0.7);
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
 dialog#authDlg .auth-eye:hover {
-  color: #f6fbf8;
-  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 dialog#authDlg .auth-submit {
   width: 100%;
-  height: 48px;
+  height: 50px;
   margin-top: 6px;
-  border-radius: 12px;
-  border: 1px solid rgba(176, 255, 208, 0.48);
-  background: linear-gradient(180deg, #43ea87 0%, #22c55e 100%);
-  color: #051c10;
+  border-radius: 14px;
+  border: 1px solid rgba(182, 255, 212, 0.52);
+  background: linear-gradient(90deg, #2ee072 0%, #6ef6a2 52%, #3be67f 100%);
+  color: #04180d;
   font-size: 15.5px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   cursor: pointer;
   box-shadow:
-    0 10px 26px rgba(34, 197, 94, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 0 28px rgba(58, 232, 128, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 dialog#authDlg .auth-submit:hover:not(:disabled) {
   filter: brightness(1.06);
+  box-shadow:
+    0 0 34px rgba(72, 242, 142, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 dialog#authDlg .auth-submit:disabled {
@@ -3642,10 +3700,60 @@ dialog#authDlg .auth-submit:disabled {
   cursor: wait;
 }
 
+dialog#authDlg .auth-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(202, 220, 210, 0.58);
+}
+
+dialog#authDlg .auth-or::before,
+dialog#authDlg .auth-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(130, 220, 168, 0.16);
+}
+
+dialog#authDlg .auth-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+dialog#authDlg .auth-social-btn {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(118, 232, 166, 0.2);
+  background: rgba(12, 26, 18, 0.64);
+  color: #f3f8f5;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+dialog#authDlg .auth-social-btn:hover:not(:disabled) {
+  background: rgba(24, 48, 34, 0.8);
+  border-color: rgba(92, 242, 152, 0.45);
+}
+
+dialog#authDlg .auth-social-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 dialog#authDlg .auth-footer {
-  position: relative;
-  z-index: 1;
-  margin-top: 24px;
+  margin-top: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3658,7 +3766,7 @@ dialog#authDlg .auth-toggle-link {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #f7fbf8;
+  color: #46ea88;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: underline;
@@ -3667,77 +3775,102 @@ dialog#authDlg .auth-toggle-link {
 }
 
 dialog#authDlg .auth-toggle-link:hover {
-  color: #5ce08b;
+  color: #7bf8ad;
 }
 
-/* Light Mode Login Modal (matches clean white reference) */
+/* Light Mode Full-Screen Login Experience */
 html[data-theme="bright"] dialog#authDlg::backdrop {
-  background: rgba(15, 30, 22, 0.38);
+  background: #edf5f0;
 }
 
-html[data-theme="bright"] dialog#authDlg .auth-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 24, 0.1);
-  box-shadow:
-    0 24px 64px rgba(15, 35, 24, 0.16),
-    0 2px 10px rgba(15, 35, 24, 0.05);
+html[data-theme="bright"] dialog#authDlg .auth-stage {
+  background:
+    radial-gradient(
+      62% 55% at 15% 16%,
+      rgba(34, 197, 94, 0.16) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      58% 55% at 86% 84%,
+      rgba(22, 163, 74, 0.14) 0%,
+      transparent 62%
+    ),
+    linear-gradient(135deg, #f3faf5 0%, #e7f3ec 50%, #f4faf6 100%);
 }
 
-html[data-theme="bright"] dialog#authDlg .auth-wave {
-  display: none;
+html[data-theme="bright"] dialog#authDlg .auth-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 197, 94, 0.08) 25%,
+    rgba(22, 163, 74, 0.2) 50%,
+    rgba(34, 197, 94, 0.08) 75%,
+    transparent 100%
+  );
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-close {
-  border-color: rgba(16, 36, 24, 0.12);
-  background: #f5f7f6;
-  color: #42554a;
+  border-color: rgba(16, 36, 24, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: #263f31;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-close:hover {
-  background: #e9efec;
-  color: #102018;
+  background: #ffffff;
+  border-color: rgba(22, 163, 74, 0.45);
+  color: #0f2017;
 }
 
-html[data-theme="bright"] dialog#authDlg .auth-tabs {
-  background: #f3f5f4;
-  border-color: rgba(16, 36, 24, 0.07);
+html[data-theme="bright"] dialog#authDlg .auth-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(22, 163, 74, 0.22);
+  box-shadow:
+    0 24px 68px rgba(15, 35, 24, 0.14),
+    0 0 28px rgba(22, 163, 74, 0.08);
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-tabs .tab {
-  color: #5a6a61;
+  background: #f3f7f4;
+  border-color: rgba(16, 36, 24, 0.12);
+  color: #355041;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-tabs .tab.on {
-  background: #ffffff;
-  border-color: rgba(16, 36, 24, 0.08);
-  color: #111827;
-  box-shadow: 0 2px 8px rgba(16, 36, 24, 0.08);
+  background: linear-gradient(90deg, #1fb85a 0%, #3ee27e 55%, #22c55e 100%);
+  border-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.26);
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-head h3 {
-  color: #111827;
+  color: #0f2017;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-head p {
-  color: #6b7280;
+  color: #4f665a;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-label {
-  color: #374151;
+  color: #1d3528;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-forgot {
-  color: #111827;
+  color: #15803d;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-lead-icon,
+html[data-theme="bright"] dialog#authDlg .auth-eye {
+  color: #5c7567;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-input {
   background: #ffffff;
-  border-color: #d9e0dc;
-  color: #111827;
+  border-color: #cfe0d6;
+  color: #0f2017;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-input::placeholder {
-  color: #9ca3af;
+  color: #8aa094;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-input:focus {
@@ -3745,41 +3878,52 @@ html[data-theme="bright"] dialog#authDlg .auth-input:focus {
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
 }
 
-html[data-theme="bright"] dialog#authDlg .auth-eye {
-  color: #6b7280;
-}
-
-html[data-theme="bright"] dialog#authDlg .auth-eye:hover {
-  color: #111827;
-  background: #f3f4f6;
-}
-
 html[data-theme="bright"] dialog#authDlg .auth-submit {
-  background: linear-gradient(180deg, #272c32 0%, #111418 100%);
-  border-color: #111418;
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 52%, #16a34a 100%);
+  border-color: #16a34a;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(17, 20, 24, 0.22);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-or {
+  color: #6b7f74;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-or::before,
+html[data-theme="bright"] dialog#authDlg .auth-or::after {
+  background: rgba(16, 36, 24, 0.12);
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-social-btn {
+  background: #ffffff;
+  border-color: #d2e0d8;
+  color: #102418;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-social-btn:hover:not(:disabled) {
+  background: #f4faf6;
+  border-color: rgba(22, 163, 74, 0.45);
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-footer {
-  color: #6b7280;
+  color: #556b5f;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-toggle-link {
-  color: #111827;
-}
-
-html[data-theme="bright"] dialog#authDlg .auth-toggle-link:hover {
-  color: #16a34a;
+  color: #15803d;
 }
 
 @media (max-width: 480px) {
+  dialog#authDlg .auth-stage {
+    padding: 18px 14px;
+  }
+
   dialog#authDlg .auth-card {
-    padding: 30px 22px 24px;
+    padding: 24px 20px 22px;
     border-radius: 22px;
   }
 
   dialog#authDlg .auth-head h3 {
-    font-size: 24px;
+    font-size: 26px;
   }
 }
