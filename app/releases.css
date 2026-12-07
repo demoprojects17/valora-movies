@@ -14,12 +14,6 @@
 .r-hero[data-ready="false"] .r-hero-controls {
   opacity: 0;
 }
-.r-hero[data-ready="true"] .r-hero-track,
-.r-hero[data-ready="true"] .r-tabs,
-.r-hero[data-ready="true"] .r-hero-controls {
-  opacity: 1;
-  transition: opacity 0.16s ease;
-}
 .r-hero-image {
   position: absolute;
   inset: 0;
