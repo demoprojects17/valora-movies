@@ -357,6 +357,10 @@ html[data-theme="bright"] .app .side-promo-cta {
   border: 0;
 }
 
+.app .top-mobile-logo {
+  display: none;
+}
+
 .top-search {
   position: relative;
   flex: 1;
@@ -3410,52 +3414,62 @@ body {
   }
 
   .app aside {
-    padding: 12px 16px 10px;
-    background: transparent;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .app .logo {
-    width: auto;
-    height: auto;
-    margin: 0;
-    justify-content: flex-start;
-    padding: 0;
-    font-size: 21px;
-    gap: 8px;
-  }
-
-  .app .logo i {
-    width: 24px;
-    height: 24px;
-  }
-
-  .mobile-tools {
-    gap: 8px;
-  }
-
-  .mobile-tools button {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #dce7e1;
-  }
-
-  html[data-theme="bright"] .mobile-tools button {
-    background: #e9efec;
-    border-color: #dbe4df;
-    color: #17261e;
+    display: none !important;
   }
 
   .app main {
-    padding: 12px 16px 24px;
+    padding: 14px 16px 24px;
   }
 
   .app .top {
     margin-bottom: 14px;
-    gap: 9px;
+    gap: 10px 6px;
+  }
+
+  .app .top .top-mobile-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    order: 1;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .app .top .top-mobile-logo i,
+  .app .top .top-mobile-logo i svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app .top #langBtn.lang-btn {
+    order: 2;
+    margin-left: auto;
+    height: 34px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .app .auth-area {
+    order: 3;
+    margin-left: 0;
+    gap: 6px;
+  }
+
+  .app .auth-area .theme-toggle,
+  .app .auth-area .auth-btn,
+  .app .auth-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .top-search {
+    order: 4;
   }
 
   .app .auth-btn:before {
