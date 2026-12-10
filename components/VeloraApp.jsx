@@ -871,7 +871,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
             style={{ color: "inherit", textDecoration: "none" }}
           >
             <i aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none">
+              <svg width="25" height="25" viewBox="0 0 28 28" fill="none">
                 <path
                   d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
                   fill="url(#rateioLogoGrad)"
@@ -1096,7 +1096,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               style={{ color: "inherit", textDecoration: "none" }}
             >
               <i aria-hidden="true">
-                <svg viewBox="0 0 28 28" fill="none">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
                   <path
                     d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
                     fill="url(#rateioMobileLogoGrad)"
@@ -1666,7 +1666,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           </button>
           <div className="auth-brand" aria-hidden="true">
             <i className="auth-brand-mark">
-              <svg viewBox="0 0 28 28" fill="none">
+              <svg width="38" height="38" viewBox="0 0 28 28" fill="none">
                 <path
                   d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
                   fill="url(#rateioAuthLogoGrad)"
