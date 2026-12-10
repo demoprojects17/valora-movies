@@ -1479,9 +1479,17 @@ html[data-theme="bright"] .app .r-home .j-next:hover:not(:disabled) {
 }
 
 .app .settings-profile .c-next {
+  padding: 0;
+  line-height: 1;
+  display: grid;
+  place-items: center;
   border-color: #5ce08b;
   background: #5ce08b;
   color: #05160c !important;
+}
+
+.app .settings-profile .c-next svg {
+  display: block;
 }
 
 .app .settings-profile .c-watch-progress {
