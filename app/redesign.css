@@ -3442,7 +3442,7 @@ dialog *::-webkit-scrollbar,
 
 @media (max-width: 600px) {
   .app {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   .app aside {
@@ -3450,7 +3450,7 @@ dialog *::-webkit-scrollbar,
   }
 
   .app main {
-    padding: 14px 16px 24px;
+    padding: 14px 16px 14px;
   }
 
   .app .top {
@@ -3971,9 +3971,13 @@ dialog *::-webkit-scrollbar,
     gap: 10px;
   }
 
-  .app .settings-profile .p-account-footer {
+  .app .settings-profile .p-account-footer,
+  .app .p-account-footer {
     align-items: center;
     gap: 12px;
+    margin-bottom: 0;
+    padding-top: 16px;
+    padding-bottom: 2px;
   }
 
   .app .settings-profile .p-account-footer p {
