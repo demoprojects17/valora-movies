@@ -123,7 +123,14 @@ export default function CabinetProfile({
       <div className={showSettings ? "c-hero" : undefined}><div className={showSettings ? "c-hero-copy" : undefined}>
       {showSettings && <span className="c-eyebrow">{w("Your personal movie journal", "შენი პირადი კინოჟურნალი")}</span>}
       <div className="p-identity">
-        <div className="profile-photo-control">
+        <div
+          className={`profile-photo-control${isPremium ? " is-premium" : ""}`}
+        >
+          {isPremium && (
+            <span className="p-avatar-crown" aria-hidden="true">
+              <Icon name="crownFill" size={22} />
+            </span>
+          )}
           <button
             type="button"
             className="p-avatar"

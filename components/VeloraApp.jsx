@@ -1210,11 +1210,16 @@ export default function VeloraApp({ initialPage = "discover" }) {
               {user ? (
                 <button
                   type="button"
-                  className="auth-user"
+                  className={`auth-user${isPremium ? " is-premium" : ""}`}
                   aria-label={w("Open my cabinet", "ჩემი კაბინეტის გახსნა")}
                   title={t("cabinet")}
                   onClick={() => router.push("/cabinet")}
                 >
+                  {isPremium && (
+                    <span className="avatar-premium-crown" aria-hidden="true">
+                      <Icon name="crownFill" size={16} />
+                    </span>
+                  )}
                   <span className="auth-avatar">
                     <ProfileAvatar
                       user={user}
