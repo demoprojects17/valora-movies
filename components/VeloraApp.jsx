@@ -1721,16 +1721,19 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 e.preventDefault();
                 setLocalAuthError("");
                 const mode = authMode;
-                if (mode === "update" && password !== confirmPassword) {
+                if (
+                  (mode === "signup" || mode === "update") &&
+                  password !== confirmPassword
+                ) {
                   setLocalAuthError(
                     w("Passwords do not match.", "პაროლები არ ემთხვევა."),
                   );
                   return;
                 }
                 const result = await authenticate(mode, email.trim(), password);
-                if (result && (mode === "signin" || mode === "update")) {
+                if (result && (mode === "signin" || mode === "signup" || mode === "update")) {
                   setConfirmPassword("");
-                  close();
+                  if (mode !== "signup") close();
                   if (mode === "update") setAuthMode("signin");
                 }
               }}
@@ -1822,7 +1825,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   </span>
                 )}
               </div>
-              {authMode === "update" && (
+              {(authMode === "signup" || authMode === "update") && (
                 <div id="authConfirmWrap" className="auth-field">
                   <label htmlFor="authConfirmPassword" className="auth-label">
                     {w("Confirm password", "გაიმეორე პაროლი")}
@@ -1833,7 +1836,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       id="authConfirmPassword"
                       className="auth-input auth-input-pass"
                       required
-                      minLength={6}
+                      minLength={authMode === "signup" ? 8 : 6}
                       placeholder="••••••••"
                       autoComplete="new-password"
                       value={confirmPassword}
