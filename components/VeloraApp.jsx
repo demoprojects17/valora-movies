@@ -760,20 +760,20 @@ export default function VeloraApp({ initialPage = "discover" }) {
           : w("Stored on this device", "შენახულია ამ მოწყობილობაზე");
   const authTitle =
     authMode === "signup"
-      ? w("Create Account", "შექმენი ანგარიში")
+      ? w("Create your account", "შექმენი შენი ანგარიში")
       : authMode === "reset"
-        ? w("Reset password", "პაროლის აღდგენა")
+        ? w("Reset your password", "პაროლის აღდგენა")
         : authMode === "update"
           ? w("Set a new password", "ახალი პაროლის დაყენება")
-          : w("Welcome Back!", "მოგესალმები!");
+          : w("Log in to your account", "შედი შენს ანგარიშში");
   const authSubmit =
     authMode === "reset"
       ? w("Send reset link", "აღდგენის ბმულის გაგზავნა")
       : authMode === "update"
         ? w("Save new password", "ახალი პაროლის შენახვა")
         : authMode === "signup"
-          ? w("Sign Up", "რეგისტრაცია")
-          : w("Log In", "შესვლა");
+          ? w("Create account", "ანგარიშის შექმნა")
+          : w("Log in", "შესვლა");
   const navButton = (id, label) => (
     <button
       key={id}
@@ -1637,12 +1637,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
             if (e.target === e.currentTarget) close();
           }}
         >
-          <div className="auth-beams" aria-hidden="true">
-            <span className="auth-beam auth-beam-1" />
-            <span className="auth-beam auth-beam-2" />
-            <span className="auth-beam auth-beam-3" />
-            <span className="auth-beam auth-beam-4" />
-          </div>
           <button
             id="closeAuth"
             type="button"
@@ -1653,34 +1647,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
             <Icon name="close" size={18} />
           </button>
           <div className="auth-card">
-            {["signin", "signup"].includes(authMode) && (
-              <div className="auth-tabs" id="authTabs">
-                <button
-                  type="button"
-                  id="tabSignIn"
-                  className={`tab${authMode === "signin" ? " on" : ""}`}
-                  onClick={() => {
-                    setLocalAuthError("");
-                    setAuthMode("signin");
-                  }}
-                >
-                  <Icon name="login" size={16} />
-                  <span>{w("Login", "შესვლა")}</span>
-                </button>
-                <button
-                  type="button"
-                  id="tabSignUp"
-                  className={`tab${authMode === "signup" ? " on" : ""}`}
-                  onClick={() => {
-                    setLocalAuthError("");
-                    setAuthMode("signup");
-                  }}
-                >
-                  <Icon name="userPlus" size={16} />
-                  <span>{w("Sign Up", "რეგისტრაცია")}</span>
-                </button>
-              </div>
-            )}
             <div className="auth-head">
               <h3 id="authTitle">{authTitle}</h3>
               <p id="authSub">
@@ -1696,15 +1662,58 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       )
                     : authMode === "signup"
                       ? w(
-                          "Join RateIO and start exploring.",
-                          "შემოუერთდი RateIO-ს და აღმოაჩინე ახალი ისტორიები.",
+                          "Track every movie, series and anime in one place.",
+                          "შეინახე ყველა ფილმი, სერიალი და ანიმე ერთ სივრცეში.",
                         )
                       : w(
-                          "Log in to continue watching.",
-                          "შედი, რომ გააგრძელო ყურება.",
+                          "Welcome back. Pick up right where you left off.",
+                          "კეთილი იყოს შენი დაბრუნება. გააგრძელე ყურება.",
                         )}
               </p>
             </div>
+            {["signin", "signup"].includes(authMode) && (
+              <>
+                <button
+                  type="button"
+                  className="auth-social-btn"
+                  disabled={authBusy}
+                  onClick={() => {
+                    setLocalAuthError("");
+                    void authenticateOAuth("google");
+                  }}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#EA4335"
+                      d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M3.5 7.3 6.7 9.7c.9-2.1 2.9-3.6 5.3-3.6 1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 8.3 2.4 5.1 4.5 3.5 7.3Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M12 21.6c2.6 0 4.8-.9 6.4-2.3l-3-2.4c-.8.6-1.9 1-3.4 1-2.5 0-4.6-1.7-5.4-4l-3.2 2.5c1.6 3.1 4.8 5.2 8.6 5.2Z"
+                    />
+                    <path
+                      fill="#4285F4"
+                      d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.2-1 2.2-2.1 2.9l3 2.4c1.8-1.6 2.8-4.1 2.8-7.6Z"
+                    />
+                  </svg>
+                  <span>
+                    {w("Continue with Google", "გაგრძელება Google-ით")}
+                  </span>
+                </button>
+                <div className="auth-or">
+                  <span>{w("or", "ან")}</span>
+                </div>
+              </>
+            )}
             <form
               id="authForm"
               className="auth-form"
@@ -1712,10 +1721,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 e.preventDefault();
                 setLocalAuthError("");
                 const mode = authMode;
-                if (
-                  (mode === "signup" || mode === "update") &&
-                  password !== confirmPassword
-                ) {
+                if (mode === "update" && password !== confirmPassword) {
                   setLocalAuthError(
                     w("Passwords do not match.", "პაროლები არ ემთხვევა."),
                   );
@@ -1735,26 +1741,18 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 style={{ display: authMode === "update" ? "none" : "flex" }}
               >
                 <label htmlFor="authEmail" className="auth-label">
-                  {w("Email address", "ელფოსტა")}
+                  {w("Email", "ელფოსტა")}
                 </label>
-                <div className="auth-input-wrap">
-                  <span className="auth-lead-icon" aria-hidden="true">
-                    <Icon name="mail" size={17} />
-                  </span>
-                  <input
-                    type="email"
-                    id="authEmail"
-                    className="auth-input auth-input-icon"
-                    required={authMode !== "update"}
-                    placeholder={w(
-                      "Enter your email address",
-                      "შეიყვანე შენი ელფოსტა",
-                    )}
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
+                <input
+                  type="email"
+                  id="authEmail"
+                  className="auth-input"
+                  required={authMode !== "update"}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
               </div>
               <div
                 id="authPasswordWrap"
@@ -1786,16 +1784,13 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   )}
                 </div>
                 <div className="auth-input-wrap">
-                  <span className="auth-lead-icon" aria-hidden="true">
-                    <Icon name="lock" size={17} />
-                  </span>
                   <input
                     type={showPassword ? "text" : "password"}
                     id="authPassword"
-                    className="auth-input auth-input-icon auth-input-pass"
+                    className="auth-input auth-input-pass"
                     required={authMode !== "reset"}
-                    minLength={6}
-                    placeholder={w("Enter your password", "შეიყვანე პაროლი")}
+                    minLength={authMode === "signup" ? 8 : 6}
+                    placeholder="••••••••"
                     autoComplete={
                       authMode === "signin"
                         ? "current-password"
@@ -1818,29 +1813,28 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                   >
-                    <Icon name={showPassword ? "eye" : "eyeOff"} size={17} />
+                    <Icon name={showPassword ? "eyeOff" : "eye"} size={18} />
                   </button>
                 </div>
+                {authMode === "signup" && (
+                  <span className="auth-hint">
+                    {w("At least 8 characters.", "მინიმუმ 8 სიმბოლო.")}
+                  </span>
+                )}
               </div>
-              {(authMode === "signup" || authMode === "update") && (
+              {authMode === "update" && (
                 <div id="authConfirmWrap" className="auth-field">
                   <label htmlFor="authConfirmPassword" className="auth-label">
-                    {w("Confirm Password", "გაიმეორე პაროლი")}
+                    {w("Confirm password", "გაიმეორე პაროლი")}
                   </label>
                   <div className="auth-input-wrap">
-                    <span className="auth-lead-icon" aria-hidden="true">
-                      <Icon name="lock" size={17} />
-                    </span>
                     <input
                       type={showConfirmPassword ? "text" : "password"}
                       id="authConfirmPassword"
-                      className="auth-input auth-input-icon auth-input-pass"
+                      className="auth-input auth-input-pass"
                       required
                       minLength={6}
-                      placeholder={w(
-                        "Repeat your password",
-                        "გაიმეორე პაროლი",
-                      )}
+                      placeholder="••••••••"
                       autoComplete="new-password"
                       value={confirmPassword}
                       onChange={(e) => {
@@ -1860,8 +1854,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       onClick={() => setShowConfirmPassword((v) => !v)}
                     >
                       <Icon
-                        name={showConfirmPassword ? "eye" : "eyeOff"}
-                        size={17}
+                        name={showConfirmPassword ? "eyeOff" : "eye"}
+                        size={18}
                       />
                     </button>
                   </div>
@@ -1883,84 +1877,21 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 id="authSubmit"
                 disabled={authBusy}
               >
-                {authMode === "signin" && <Icon name="login" size={17} />}
-                {authMode === "signup" && <Icon name="userPlus" size={17} />}
-                <span>
-                  {authBusy ? w("Processing…", "მუშავდება…") : authSubmit}
-                </span>
+                {authBusy ? w("Processing…", "მუშავდება…") : authSubmit}
               </button>
+              {authMode === "signup" && (
+                <p className="auth-legal">
+                  {w(
+                    "By signing up, you agree to our Terms and Privacy Policy.",
+                    "რეგისტრაციით ეთანხმები ჩვენს წესებსა და კონფიდენციალურობის პოლიტიკას.",
+                  )}
+                </p>
+              )}
             </form>
-            {["signin", "signup"].includes(authMode) && (
-              <>
-                <div className="auth-or">
-                  <span>{w("OR", "ან")}</span>
-                </div>
-                <div className="auth-socials">
-                  <button
-                    type="button"
-                    className="auth-social-btn"
-                    disabled={authBusy}
-                    onClick={() => {
-                      setLocalAuthError("");
-                      void authenticateOAuth("google");
-                    }}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill="#EA4335"
-                        d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12Z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M3.5 7.3 6.7 9.7c.9-2.1 2.9-3.6 5.3-3.6 1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 8.3 2.4 5.1 4.5 3.5 7.3Z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M12 21.6c2.6 0 4.8-.9 6.4-2.3l-3-2.4c-.8.6-1.9 1-3.4 1-2.5 0-4.6-1.7-5.4-4l-3.2 2.5c1.6 3.1 4.8 5.2 8.6 5.2Z"
-                      />
-                      <path
-                        fill="#4285F4"
-                        d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.2-1 2.2-2.1 2.9l3 2.4c1.8-1.6 2.8-4.1 2.8-7.6Z"
-                      />
-                    </svg>
-                    <span>
-                      {w("Continue with Google", "გაგრძელება Google-ით")}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="auth-social-btn"
-                    disabled={authBusy}
-                    onClick={() => {
-                      setLocalAuthError("");
-                      void authenticateOAuth("apple");
-                    }}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M16.37 12.64c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.7 0-1.76-.78-2.9-.76-1.48.02-2.86.87-3.62 2.2-1.56 2.7-.4 6.68 1.1 8.86.74 1.07 1.62 2.27 2.78 2.22 1.12-.04 1.54-.72 2.9-.72 1.35 0 1.74.72 2.92.7 1.2-.02 1.96-1.08 2.69-2.16.86-1.24 1.21-2.45 1.23-2.51-.03-.01-2.45-.94-2.47-3.6ZM14.2 6.23c.62-.76 1.04-1.8.92-2.85-.89.04-1.98.6-2.62 1.34-.57.66-1.08 1.73-.94 2.75 1 .08 2.02-.5 2.64-1.24Z" />
-                    </svg>
-                    <span>
-                      {w("Continue with Apple", "გაგრძელება Apple-ით")}
-                    </span>
-                  </button>
-                </div>
-              </>
-            )}
             <div className="auth-footer">
               <span id="authToggleHint">
                 {authMode === "signin"
-                  ? w("Don't have an account yet?", "ჯერ არ გაქვს ანგარიში?")
+                  ? w("Don't have an account?", "არ გაქვს ანგარიში?")
                   : authMode === "signup"
                     ? w("Already have an account?", "უკვე გაქვს ანგარიში?")
                     : ""}
@@ -1975,8 +1906,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 }}
               >
                 {authMode === "signin"
-                  ? w("Sign Up", "რეგისტრაცია")
-                  : w("Sign In", "შესვლა")}
+                  ? w("Create account", "ანგარიშის შექმნა")
+                  : w("Log in", "შესვლა")}
               </button>
             </div>
           </div>
