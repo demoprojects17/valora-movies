@@ -8,8 +8,11 @@ import CabinetProfile from "./CabinetProfile";
 import ReleaseHome from "./ReleaseHome";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
+import PremiumModal from "./PremiumModal";
+import AdSlot from "./AdSlot";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
+import { isPremiumUser } from "../lib/premium.js";
 import {
   searchTitlesPage,
   fetchTrailer,
@@ -826,11 +829,36 @@ export default function VeloraApp({ initialPage = "discover" }) {
         },
       ]);
   }
+  const isPremium = isPremiumUser(user);
+  useEffect(() => {
+    if (!discover || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "ai") {
+      setReleaseCategory("recommendations");
+      params.delete("view");
+      const nextUrl = params.toString()
+        ? `${window.location.pathname}?${params.toString()}`
+        : window.location.pathname;
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }, [discover]);
+  function openAiFinder() {
+    setSearch("");
+    if (discover) {
+      setReleaseCategory("recommendations");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/?view=ai");
+    }
+  }
   const accountPanel = (
     <CabinetProfile
       showSettings={settings}
       onUpdate={updateItem}
       user={user}
+      isPremium={isPremium}
+      onOpenPremium={() => setModal("premium")}
+      onOpenAiFinder={openAiFinder}
       items={items}
       lang={lang}
       syncState={syncState}
@@ -996,37 +1024,39 @@ export default function VeloraApp({ initialPage = "discover" }) {
             {!discover && navButton("done", t("history"))}
           </div>
           <div className="sp" />
-          <div className="side-promo">
+          <div className={`side-promo${isPremium ? " is-premium" : ""}`}>
             <span className="side-promo-crown" aria-hidden="true">
               <Icon name="crownFill" size={26} />
             </span>
-            <strong>{w("Go Premium", "გახდი პრემიუმი")}</strong>
+            <strong>
+              {isPremium
+                ? w("RateIO Premium", "RateIO პრემიუმი")
+                : w("Go Premium", "გახდი პრემიუმი")}
+            </strong>
             <p>
-              {w(
-                "Unlock more features and enjoy an ad-free experience.",
-                "გახსენი მეტი ფუნქცია და ისიამოვნე რეკლამების გარეშე.",
-              )}
+              {isPremium
+                ? w(
+                    "AI Finder & ad-free experience are active on your account.",
+                    "AI მრჩეველი და რეკლამების გარეშე რეჟიმი აქტიურია.",
+                  )
+                : w(
+                    "Unlock AI movie finder and enjoy an ad-free experience.",
+                    "გახსენი AI ფილმების მრჩეველი და ისიამოვნე რეკლამების გარეშე.",
+                  )}
             </p>
             <button
               type="button"
               className="side-promo-cta"
               onClick={() => {
-                if (!user) {
-                  setAuthMode("signin");
-                  setEmail("");
-                  setPassword("");
-                  setModal("auth");
-                } else {
-                  setToast(
-                    w(
-                      "✨ RateIO Premium is coming soon!",
-                      "✨ RateIO Premium მალე დაემატება!",
-                    ),
-                  );
-                }
+                if (isPremium) openAiFinder();
+                else setModal("premium");
               }}
             >
-              <span>{w("Upgrade", "გააქტიურება")}</span>
+              <span>
+                {isPremium
+                  ? w("AI Finder", "AI მრჩეველი")
+                  : w("Upgrade", "გააქტიურება")}
+              </span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -1264,6 +1294,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     setCategory={setReleaseCategory}
                     items={items}
                     lang={lang}
+                    isPremium={isPremium}
+                    onOpenPremium={() => setModal("premium")}
                     onSave={(item) => {
                       addItems([item]);
                       setToast(
@@ -1397,8 +1429,23 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </>
             )}
           </div>
+          <AdSlot user={user} slot="main-bottom" lang={lang} />
         </main>
       </div>
+      <PremiumModal
+        open={modal === "premium"}
+        onClose={close}
+        lang={lang}
+        user={user}
+        isPremium={isPremium}
+        onSignIn={() => {
+          setAuthMode("signin");
+          setEmail("");
+          setPassword("");
+          setModal("auth");
+        }}
+        onOpenAiFinder={openAiFinder}
+      />
       <Dialog id="dlg" open={modal === "add"} onClose={close}>
         <h3>{w("Add a title", "სათაურის დამატება")}</h3>
         <div className="f2" style={{ margin: "0 0 8px" }}>

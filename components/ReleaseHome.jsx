@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import TitleDetails from "./TitleDetails";
 import ReleaseRow from "./ReleaseRow";
+import AiRecommender from "./AiRecommender";
 import { useDragScroll } from "../lib/useDragScroll";
 import { discoverMoodPage, upgradeTmdbImage } from "../lib/media";
 import {
@@ -26,6 +27,8 @@ export default function ReleaseHome({
   lang,
   category,
   setCategory,
+  isPremium = false,
+  onOpenPremium,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
   const [slide, setSlide] = useState(0),
@@ -622,6 +625,48 @@ export default function ReleaseHome({
         </section>
       )}
 
+      {!category && mood === "all" && (
+        <section className="ai-home-strip" aria-label={w("AI Taste Recommender", "AI მრჩეველი")}>
+          <div className="ai-home-strip-copy">
+            <span className="ai-home-strip-icon" aria-hidden="true">
+              <Icon name="wand" size={20} />
+            </span>
+            <div>
+              <div className="ai-home-strip-top">
+                <strong>
+                  {w("AI Movie & Anime Finder", "AI ფილმებისა და ანიმეების მრჩეველი")}
+                </strong>
+                <span className="ai-premium-pill">
+                  <Icon name="crownFill" size={11} />
+                  <span>Premium</span>
+                </span>
+              </div>
+              <p>
+                {w(
+                  "Let AI analyze your movies, anime & series and recommend exact new titles you'll love.",
+                  "AI გააანალიზებს შენს ფილმებს, ანიმეებს და სერიალებს და გირჩევს შენს გემოვნებაზე მორგებულს.",
+                )}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="ai-primary-btn ai-strip-cta"
+            onClick={() => {
+              if (isPremium) setCategory("recommendations");
+              else onOpenPremium?.();
+            }}
+          >
+            <Icon name={isPremium ? "wand" : "crownFill"} size={15} />
+            <span>
+              {isPremium
+                ? w("Analyze my taste", "გააანალიზე ჩემი გემოვნება")
+                : w("Go Premium · $2.99", "გახდი Premium · $2.99")}
+            </span>
+          </button>
+        </section>
+      )}
+
       {category && (
         <div className="r-category-back">
           <button
@@ -633,6 +678,18 @@ export default function ReleaseHome({
             {w("Show all categories", "ყველა კატეგორიის ჩვენება")}
           </button>
         </div>
+      )}
+
+      {category === "recommendations" && (
+        <AiRecommender
+          items={items}
+          lang={lang}
+          isPremium={isPremium}
+          isSaved={isSaved}
+          onSave={save}
+          onOpenDetail={(rec) => setDetail(rec)}
+          onOpenPremium={onOpenPremium}
+        />
       )}
 
       {(() => {

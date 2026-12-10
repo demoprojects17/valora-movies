@@ -12,6 +12,9 @@ export default function CabinetProfile({
   showSettings = false,
   onUpdate,
   user,
+  isPremium = false,
+  onOpenPremium,
+  onOpenAiFinder,
   items,
   lang,
   syncState,
@@ -168,7 +171,15 @@ export default function CabinetProfile({
           )}
         </div>
         <div className="p-name">
-          <h2>{name}</h2>
+          <div className="p-name-row">
+            <h2>{name}</h2>
+            {isPremium && (
+              <span className="p-premium-badge">
+                <Icon name="crownFill" size={12} />
+                <span>Premium</span>
+              </span>
+            )}
+          </div>
           <p id="profEmail">
             {user?.email ||
               w("Stored on this device", "შენახულია ამ მოწყობილობაზე")}
@@ -236,6 +247,29 @@ export default function CabinetProfile({
                     {w("Reset password", "პაროლის აღდგენა")}{" "}
                     <Icon name="arrow" size={13} />
                   </button>
+                </div>
+                <div className="p-row">
+                  <span>{w("Membership", "გამოწერა")}</span>
+                  {isPremium ? (
+                    <button
+                      type="button"
+                      className="link"
+                      onClick={onOpenAiFinder}
+                    >
+                      <Icon name="crownFill" size={13} />
+                      {w("Premium · AI Finder", "Premium · AI მრჩეველი")}{" "}
+                      <Icon name="arrow" size={13} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="link"
+                      onClick={onOpenPremium}
+                    >
+                      {w("Upgrade to Premium", "გახდი Premium")}{" "}
+                      <Icon name="arrow" size={13} />
+                    </button>
+                  )}
                 </div>
                 {!user && (
                   <button className="primary" onClick={onSignIn}>
