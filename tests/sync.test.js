@@ -242,3 +242,43 @@ test("null cloud read for previously synced user never overwrites cloud data", a
   assert.equal(writes.length, 0);
   assert.equal(states[4].value, "err");
 });
+
+test("profile edit updates name, email and password with validation", async () => {
+  const api = mount({ local: [film], remote: [film] });
+  await tick();
+  let sent;
+  client.auth.updateUser = async (attributes) => {
+    sent = attributes;
+    return {
+      data: {
+        user: {
+          id: "u1",
+          email: attributes.email || "old@example.com",
+          user_metadata: attributes.data,
+        },
+      },
+      error: null,
+    };
+  };
+  await assert.rejects(
+    api.updateProfile({ name: "Demo", email: "bad-email", password: "" }),
+  );
+  await assert.rejects(
+    api.updateProfile({ name: "Demo", email: "", password: "short" }),
+  );
+  const res = await api.updateProfile({
+    name: "  Demo New ",
+    email: "new@example.com",
+    password: "newpassword123",
+  });
+  assert.deepEqual(sent, {
+    data: { display_name: "Demo New" },
+    email: "new@example.com",
+    password: "newpassword123",
+  });
+  assert.deepEqual(res, {
+    ok: true,
+    emailChanged: true,
+    passwordChanged: true,
+  });
+});

@@ -36,8 +36,26 @@ export default function CabinetProfile({
     w("Local collection", "ადგილობრივი კოლექცია");
   const [edit, setEdit] = useState(false),
     [draft, setDraft] = useState(""),
+    [draftEmail, setDraftEmail] = useState(""),
+    [draftPassword, setDraftPassword] = useState(""),
+    [draftConfirm, setDraftConfirm] = useState(""),
+    [showPass, setShowPass] = useState(false),
+    [showConfirm, setShowConfirm] = useState(false),
     [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [notice, setNotice] = useState("");
+  const openEditProfile = () => {
+    if (!user) return onSignIn();
+    setDraft(name);
+    setDraftEmail(user?.email || "");
+    setDraftPassword("");
+    setDraftConfirm("");
+    setShowPass(false);
+    setShowConfirm(false);
+    setError("");
+    setNotice("");
+    setEdit(true);
+  };
   const editDialog = useRef(null);
   const photoInput = useRef(null);
   const coverInput = useRef(null);
@@ -161,7 +179,7 @@ export default function CabinetProfile({
           {w("Personal collection", "პირადი კოლექცია")}
         </div>
       </div>
-      {showSettings && <><p className="c-hero-intro">{w("Good stories stay with you. Keep them all in one place.", "კარგი ისტორიები გრჩება. შეინახე ყველა მათგანი ერთ სივრცეში.")}</p><button className="c-edit" onClick={() => { if (!user) return onSignIn(); setDraft(name); setError(""); setEdit(true); }}><Icon name="settings" size={15}/>{w("Edit profile", "პროფილის რედაქტირება")}</button><span className="c-member-since">RATEIO · {user?.created_at ? new Date(user.created_at).getFullYear() : w("LOCAL COLLECTION", "ადგილობრივი კოლექცია")}</span></>}
+      {showSettings && <><p className="c-hero-intro">{w("Good stories stay with you. Keep them all in one place.", "კარგი ისტორიები გრჩება. შეინახე ყველა მათგანი ერთ სივრცეში.")}</p><button className="c-edit" onClick={openEditProfile}><Icon name="settings" size={15}/>{w("Edit profile", "პროფილის რედაქტირება")}</button><span className="c-member-since">RATEIO · {user?.created_at ? new Date(user.created_at).getFullYear() : w("LOCAL COLLECTION", "ადგილობრივი კოლექცია")}</span></>}
       </div>{showSettings && <div className="c-hero-art" aria-hidden="true">{["/assets/releases/resident-evil.jpg", "https://image.tmdb.org/t/p/original/iISM36voS1E8gX9BM0DVK0kgi3E.jpg", "https://image.tmdb.org/t/p/original/kVp4PsyB8V839mGQjkn6kevBwKV.jpg"].map((poster, index) => <div key={poster} className={`c-poster c-poster-${["one","two","three"][index]}`}><img src={poster} alt=""/></div>)}</div>}</div>
       <input ref={coverInput} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.heic,.heif" aria-label={w("Cover photo", "ბანერის ფოტო")} onChange={async (event) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; setPhotoError(""); setCoverBusy(true); try { const banner = document.querySelector("#profileDlg .p-cover"); setCoverCrop({ file: await normalizeAvatar(file), aspect: banner ? banner.clientWidth / banner.clientHeight : 6 }); } catch (error) { setPhotoError(error.message); } finally { setCoverBusy(false); } }}/>
       {photoError && (
@@ -197,11 +215,7 @@ export default function CabinetProfile({
                   <button
                     className="link"
                     disabled={!user}
-                    onClick={() => {
-                      setDraft(name);
-                      setError("");
-                      setEdit(true);
-                    }}
+                    onClick={openEditProfile}
                   >
                     {w("Edit", "რედაქტირება")} <Icon name="arrow" size={13} />
                   </button>
@@ -424,47 +438,227 @@ export default function CabinetProfile({
             if (busy) e.preventDefault();
             else setEdit(false);
           }}
+          onClick={(e) => {
+            if (busy || e.target !== e.currentTarget) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            )
+              setEdit(false);
+          }}
           className="profile-edit"
           aria-label={w("Edit profile", "პროფილის რედაქტირება")}
         >
-          <button
-            className="link"
-            disabled={busy}
-            onClick={() => setEdit(false)}
-          >
-            {w("Close", "დახურვა")}
-          </button>
-          <h2>{w("Edit profile", "პროფილის რედაქტირება")}</h2>
+          <div className="pe-head">
+            <div>
+              <h2>{w("Edit profile", "პროფილის რედაქტირება")}</h2>
+              <p className="pe-sub">
+                {w(
+                  "Update your name, email address, or password.",
+                  "განაახლე შენი სახელი, ელფოსტა ან პაროლი.",
+                )}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="pe-close"
+              disabled={busy}
+              aria-label={w("Close", "დახურვა")}
+              onClick={() => setEdit(false)}
+            >
+              <Icon name="close" size={16} />
+            </button>
+          </div>
           <form
+            className="pe-form"
             onSubmit={async (e) => {
               e.preventDefault();
-              setBusy(true);
               setError("");
+              setNotice("");
+              if (draftPassword && draftPassword.length < 8) {
+                setError(
+                  w(
+                    "New password must be at least 8 characters.",
+                    "ახალი პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.",
+                  ),
+                );
+                return;
+              }
+              if (draftPassword && draftPassword !== draftConfirm) {
+                setError(
+                  w("Passwords do not match.", "პაროლები არ ემთხვევა."),
+                );
+                return;
+              }
+              setBusy(true);
               try {
-                if (await updateProfile(draft)) setEdit(false);
-              } catch (e) {
-                setError(e.message);
+                const result = await updateProfile({
+                  name: draft,
+                  email: draftEmail,
+                  password: draftPassword,
+                });
+                if (result) {
+                  if (result.emailChanged) {
+                    setDraftPassword("");
+                    setDraftConfirm("");
+                    setNotice(
+                      w(
+                        "Saved! Check your email to confirm the new address.",
+                        "შენახულია! ახალი ელფოსტის დასადასტურებლად შეამოწმე ფოსტა.",
+                      ),
+                    );
+                  } else {
+                    setEdit(false);
+                  }
+                }
+              } catch (err) {
+                setError(err.message);
               } finally {
                 setBusy(false);
               }
             }}
           >
-            <label>
-              {w("Full name", "სახელი და გვარი")}
+            <label className="pe-field">
+              <span>{w("Full name", "სახელი და გვარი")}</span>
               <input
                 autoFocus
                 required
                 maxLength={60}
                 value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => {
+                  setError("");
+                  setDraft(e.target.value);
+                }}
               />
             </label>
-            <p role="alert">{error}</p>
-            <button className="primary" disabled={busy}>
-              {busy
-                ? w("Saving…", "ინახება…")
-                : w("Save changes", "ცვლილებების შენახვა")}
-            </button>
+            <label className="pe-field">
+              <span>{w("Email", "ელფოსტა")}</span>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={draftEmail}
+                onChange={(e) => {
+                  setError("");
+                  setDraftEmail(e.target.value);
+                }}
+              />
+            </label>
+            <div className="pe-divider" />
+            <div className="pe-field">
+              <div className="pe-label-row">
+                <label htmlFor="peNewPassword">
+                  {w("New password", "ახალი პაროლი")}
+                </label>
+                {onReset && (
+                  <button
+                    type="button"
+                    className="pe-reset-link"
+                    disabled={busy}
+                    onClick={() => {
+                      setEdit(false);
+                      onReset();
+                    }}
+                  >
+                    {w("Reset password", "პაროლის აღდგენა")}{" "}
+                    <Icon name="arrow" size={12} />
+                  </button>
+                )}
+              </div>
+              <div className="pe-pass-wrap">
+                <input
+                  id="peNewPassword"
+                  type={showPass ? "text" : "password"}
+                  minLength={draftPassword ? 8 : undefined}
+                  autoComplete="new-password"
+                  placeholder={w(
+                    "Leave blank to keep current",
+                    "დატოვე ცარიელი, თუ არ ცვლი",
+                  )}
+                  value={draftPassword}
+                  onChange={(e) => {
+                    setError("");
+                    setDraftPassword(e.target.value);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="pe-eye"
+                  aria-label={
+                    showPass
+                      ? w("Hide password", "პაროლის დამალვა")
+                      : w("Show password", "პაროლის ჩვენება")
+                  }
+                  onClick={() => setShowPass((v) => !v)}
+                >
+                  <Icon name={showPass ? "eyeOff" : "eye"} size={17} />
+                </button>
+              </div>
+            </div>
+            <div className="pe-field">
+              <label htmlFor="peConfirmPassword">
+                {w("Confirm new password", "გაიმეორე ახალი პაროლი")}
+              </label>
+              <div className="pe-pass-wrap">
+                <input
+                  id="peConfirmPassword"
+                  type={showConfirm ? "text" : "password"}
+                  required={Boolean(draftPassword)}
+                  minLength={draftPassword ? 8 : undefined}
+                  autoComplete="new-password"
+                  placeholder={w(
+                    "Repeat new password",
+                    "გაიმეორე ახალი პაროლი",
+                  )}
+                  value={draftConfirm}
+                  onChange={(e) => {
+                    setError("");
+                    setDraftConfirm(e.target.value);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="pe-eye"
+                  aria-label={
+                    showConfirm
+                      ? w("Hide password", "პაროლის დამალვა")
+                      : w("Show password", "პაროლის ჩვენება")
+                  }
+                  onClick={() => setShowConfirm((v) => !v)}
+                >
+                  <Icon name={showConfirm ? "eyeOff" : "eye"} size={17} />
+                </button>
+              </div>
+            </div>
+            {error && (
+              <p className="pe-alert error" role="alert">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p className="pe-alert success" role="status">
+                {notice}
+              </p>
+            )}
+            <div className="pe-actions">
+              <button
+                type="button"
+                className="pe-cancel"
+                disabled={busy}
+                onClick={() => setEdit(false)}
+              >
+                {w("Cancel", "გაუქმება")}
+              </button>
+              <button type="submit" className="pe-save" disabled={busy}>
+                {busy
+                  ? w("Saving…", "ინახება…")
+                  : w("Save changes", "ცვლილებების შენახვა")}
+              </button>
+            </div>
           </form>
         </dialog>
       )}
