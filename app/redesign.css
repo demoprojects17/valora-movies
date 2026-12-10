@@ -5905,7 +5905,7 @@ html[data-theme="bright"] .ai-lock-icon {
 }
 
 /* Premium Modal Dialog — Full-Screen 3-Card Plans Stage */
-dialog.premium-modal {
+dialog#premiumDlg.premium-modal {
   position: fixed;
   inset: 0;
   margin: 0;
@@ -5916,25 +5916,28 @@ dialog.premium-modal {
   padding: 0;
   border: 0;
   border-radius: 0;
-  background:
+  background-color: #06110b;
+  background-image:
     radial-gradient(
-      68% 46% at 50% 0%,
-      rgba(72, 224, 128, 0.24) 0%,
-      rgba(20, 74, 42, 0.16) 42%,
-      transparent 74%
+      70% 48% at 50% 0%,
+      rgba(72, 224, 128, 0.28) 0%,
+      rgba(22, 82, 46, 0.2) 44%,
+      transparent 76%
     ),
     radial-gradient(
-      48% 42% at 14% 88%,
-      rgba(44, 178, 100, 0.16) 0%,
+      52% 44% at 12% 90%,
+      rgba(44, 184, 102, 0.2) 0%,
       transparent 72%
     ),
     radial-gradient(
-      46% 38% at 86% 18%,
-      rgba(36, 152, 86, 0.15) 0%,
-      transparent 70%
+      48% 40% at 88% 16%,
+      rgba(36, 158, 88, 0.18) 0%,
+      transparent 72%
     ),
-    url("/assets/wave-canvas-dark.png") center / cover no-repeat,
-    #06110b;
+    url("/assets/wave-canvas-dark.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #f3f6f4;
   overflow-y: auto;
   box-shadow: none;
@@ -6305,20 +6308,23 @@ dialog.premium-modal .pm-notice {
 }
 
 /* Light Mode — Full-Screen 3-Card Plans Stage */
-html[data-theme="bright"] dialog.premium-modal {
-  background:
+html[data-theme="bright"] dialog#premiumDlg.premium-modal {
+  background-color: #eaf5ee;
+  background-image:
     radial-gradient(
-      68% 46% at 50% 0%,
-      rgba(56, 198, 114, 0.22) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      46% 40% at 14% 88%,
-      rgba(46, 182, 102, 0.14) 0%,
+      70% 48% at 50% 0%,
+      rgba(56, 198, 114, 0.24) 0%,
       transparent 72%
     ),
-    url("/assets/wave-canvas-light.png") center / cover no-repeat,
-    #ebf5ef;
+    radial-gradient(
+      48% 42% at 14% 88%,
+      rgba(46, 182, 102, 0.16) 0%,
+      transparent 72%
+    ),
+    url("/assets/wave-canvas-light.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #102419;
 }
 
