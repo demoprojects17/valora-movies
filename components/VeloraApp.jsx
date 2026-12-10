@@ -367,7 +367,7 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
       ) : (
         <div className="thumb" />
       )}
-      <div>
+      <div className="res-meta">
         <button
           type="button"
           className="rt td-open"
@@ -384,25 +384,27 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
             .join(" · ")}
         </div>
       </div>
-      <NeonSelect
-        variant="status"
-        className="neon-compact"
-        ariaLabel="Type"
-        value={kind}
-        options={toKindOptions(kinds)}
-        onChange={(next) => setKind(next)}
-      />
-      <button
-        type="button"
-        className={have ? "" : "primary"}
-        disabled={have}
-        onClick={(e) => {
-          e.stopPropagation();
-          onAdd({ ...item, kind });
-        }}
-      >
-        {have ? words("In your list", "უკვე სიაშია") : words("Add", "დამატება")}
-      </button>
+      <div className="res-actions" onClick={(e) => e.stopPropagation()}>
+        <NeonSelect
+          variant="status"
+          className="neon-compact"
+          ariaLabel="Type"
+          value={kind}
+          options={toKindOptions(kinds)}
+          onChange={(next) => setKind(next)}
+        />
+        <button
+          type="button"
+          className={`res-add${have ? " is-saved" : " primary"}`}
+          disabled={have}
+          onClick={(e) => {
+            e.stopPropagation();
+            onAdd({ ...item, kind });
+          }}
+        >
+          {have ? words("In your list", "უკვე სიაშია") : words("Add", "დამატება")}
+        </button>
+      </div>
     </div>
   );
 }
