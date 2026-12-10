@@ -345,8 +345,19 @@ function Card({
 }
 function Result({ item, kinds, have, onAdd, words, onDetails }) {
   const [kind, setKind] = useState(item.kind);
+  function handleRowClick(e) {
+    if (
+      e.target instanceof Element &&
+      e.target.closest(
+        "button:not(.td-open), select, input, a, .neon-trigger, .neon-menu",
+      )
+    ) {
+      return;
+    }
+    onDetails(item);
+  }
   return (
-    <div className="res">
+    <div className="res res-clickable" onClick={handleRowClick}>
       {item.poster ? (
         <img
           className="thumb"
@@ -357,7 +368,14 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
         <div className="thumb" />
       )}
       <div>
-        <button className="rt td-open" onClick={() => onDetails(item)}>
+        <button
+          type="button"
+          className="rt td-open"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDetails(item);
+          }}
+        >
           {item.title}
         </button>
         <div className="m">
@@ -375,9 +393,13 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
         onChange={(next) => setKind(next)}
       />
       <button
+        type="button"
         className={have ? "" : "primary"}
         disabled={have}
-        onClick={() => onAdd({ ...item, kind })}
+        onClick={(e) => {
+          e.stopPropagation();
+          onAdd({ ...item, kind });
+        }}
       >
         {have ? words("In your list", "უკვე სიაშია") : words("Add", "დამატება")}
       </button>

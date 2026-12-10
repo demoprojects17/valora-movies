@@ -6574,3 +6574,53 @@ html[data-theme="bright"] .profile-photo-control.is-premium .p-avatar {
     top: -15px;
   }
 }
+
+/* Search Result Rows — Whole Card Clickable Feedback */
+.res.res-clickable {
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.14s ease,
+    box-shadow 0.16s ease;
+}
+
+.catalog-results .res.res-clickable:hover {
+  border-color: rgba(92, 224, 139, 0.42);
+  background: rgba(92, 224, 139, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.catalog-results .res.res-clickable:active {
+  transform: translateY(0);
+}
+
+#results .res.res-clickable {
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 10px;
+}
+
+#results .res.res-clickable:hover {
+  background: rgba(92, 224, 139, 0.08);
+}
+
+.res.res-clickable:hover .rt.td-open {
+  color: #7af0a6;
+  text-decoration: none;
+}
+
+html[data-theme="bright"] .catalog-results .res.res-clickable:hover {
+  border-color: #229954;
+  background: #f1fbf4;
+  box-shadow: 0 8px 20px rgba(15, 42, 28, 0.08);
+}
+
+html[data-theme="bright"] #results .res.res-clickable:hover {
+  background: #eef9f2;
+}
+
+html[data-theme="bright"] .res.res-clickable:hover .rt.td-open {
+  color: #156237;
+}
