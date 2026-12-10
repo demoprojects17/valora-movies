@@ -24,6 +24,7 @@ export default function AiRecommender({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+  const [shownTitles, setShownTitles] = useState([]);
 
   async function runAnalysis(e) {
     if (e) e.preventDefault();
@@ -50,6 +51,7 @@ export default function AiRecommender({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: compactItems,
+          excludeTitles: shownTitles.slice(-24),
           kind,
           mood: mood.trim(),
           lang,
@@ -58,6 +60,12 @@ export default function AiRecommender({
       if (!res.ok) throw new Error("request_failed");
       const data = await res.json();
       setResult(data);
+      const nextTitles = (data?.recommendations || [])
+        .map((r) => r.title)
+        .filter(Boolean);
+      if (nextTitles.length) {
+        setShownTitles((prev) => [...new Set([...prev, ...nextTitles])].slice(-32));
+      }
     } catch {
       setError(
         w(
@@ -88,7 +96,11 @@ export default function AiRecommender({
             </span>
             <span className="ai-engine-pill">
               <Icon name="wand" size={12} />
-              <span>{w("AI Taste Analysis", "AI გემოვნების ანალიზი")}</span>
+              <span>
+                {result?.engine === "gemini"
+                  ? "Gemini AI"
+                  : w("AI Taste Analysis", "AI გემოვნების ანალიზი")}
+              </span>
             </span>
           </div>
           <h2>

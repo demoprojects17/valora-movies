@@ -28,9 +28,17 @@ export async function POST(request) {
       mediaType: i.mediaType === "tv" || i.mediaType === "movie" ? i.mediaType : undefined,
     }));
 
+  const excludeTitles = Array.isArray(body?.excludeTitles)
+    ? body.excludeTitles
+        .filter((t) => typeof t === "string")
+        .slice(0, 40)
+        .map((t) => t.slice(0, 140))
+    : [];
+
   try {
     const result = await recommendForCollection({
       items,
+      excludeTitles,
       kind: typeof body?.kind === "string" ? body.kind : "all",
       mood: typeof body?.mood === "string" ? body.mood : "",
       lang: body?.lang === "ka" ? "ka" : "en",
