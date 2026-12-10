@@ -5917,8 +5917,24 @@ dialog.premium-modal {
   border: 0;
   border-radius: 0;
   background:
-    radial-gradient(60% 42% at 50% 0%, rgba(74, 145, 88, 0.09) 0%, transparent 70%),
-    #050606;
+    radial-gradient(
+      68% 46% at 50% 0%,
+      rgba(72, 224, 128, 0.24) 0%,
+      rgba(20, 74, 42, 0.16) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      48% 42% at 14% 88%,
+      rgba(44, 178, 100, 0.16) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 38% at 86% 18%,
+      rgba(36, 152, 86, 0.15) 0%,
+      transparent 70%
+    ),
+    url("/assets/wave-canvas-dark.png") center / cover no-repeat,
+    #06110b;
   color: #f3f6f4;
   overflow-y: auto;
   box-shadow: none;
@@ -6000,22 +6016,32 @@ dialog.premium-modal .pm-card {
   min-height: 500px;
   padding: 28px 24px 24px;
   border-radius: 22px;
-  background: linear-gradient(180deg, #0d100e 0%, #090b0a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(
+    180deg,
+    rgba(13, 21, 17, 0.84) 0%,
+    rgba(8, 13, 10, 0.92) 100%
+  );
+  border: 1px solid rgba(170, 232, 188, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   text-align: left;
   box-sizing: border-box;
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.5);
 }
 
 dialog.premium-modal .pm-card.featured {
-  background:
-    radial-gradient(120% 56% at 50% 0%, rgba(126, 204, 138, 0.24) 0%, rgba(25, 42, 29, 0.44) 46%, #090c0a 100%);
-  border: 1px solid rgba(148, 214, 157, 0.72);
+  background: radial-gradient(
+    120% 58% at 50% 0%,
+    rgba(126, 218, 146, 0.28) 0%,
+    rgba(22, 46, 30, 0.72) 48%,
+    rgba(9, 16, 12, 0.93) 100%
+  );
+  border: 1px solid rgba(148, 218, 160, 0.76);
   box-shadow:
-    0 0 0 1px rgba(148, 214, 157, 0.12),
-    0 24px 64px rgba(0, 0, 0, 0.65);
+    0 0 0 1px rgba(148, 218, 160, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.62);
 }
 
 dialog.premium-modal .pm-card-top {
@@ -6281,8 +6307,18 @@ dialog.premium-modal .pm-notice {
 /* Light Mode — Full-Screen 3-Card Plans Stage */
 html[data-theme="bright"] dialog.premium-modal {
   background:
-    radial-gradient(60% 42% at 50% 0%, rgba(22, 163, 74, 0.08) 0%, transparent 70%),
-    #f5f8f6;
+    radial-gradient(
+      68% 46% at 50% 0%,
+      rgba(56, 198, 114, 0.22) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      46% 40% at 14% 88%,
+      rgba(46, 182, 102, 0.14) 0%,
+      transparent 72%
+    ),
+    url("/assets/wave-canvas-light.png") center / cover no-repeat,
+    #ebf5ef;
   color: #102419;
 }
 
