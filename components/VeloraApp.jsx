@@ -1059,6 +1059,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </span>
               <span aria-hidden="true">→</span>
             </button>
+            {isPremium && (
+              <button
+                type="button"
+                className="side-promo-plans"
+                onClick={() => setModal("premium")}
+              >
+                {w("View plans", "გეგმების ნახვა")}
+              </button>
+            )}
           </div>
           <>
             <input

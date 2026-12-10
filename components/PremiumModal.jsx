@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import { PREMIUM_PLANS } from "../lib/premium";
 
 export default function PremiumModal({
   open,
@@ -14,7 +13,7 @@ export default function PremiumModal({
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
   const dialogRef = useRef(null);
-  const [selectedPlan, setSelectedPlan] = useState("yearly");
+  const [billing, setBilling] = useState("yearly");
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -24,62 +23,54 @@ export default function PremiumModal({
     if (!open && el.open) el.close();
   }, [open]);
 
-  const perks = [
-    {
-      icon: "wand",
-      title: w("AI Taste Recommender", "AI ფილმებისა და ანიმეების მრჩეველი"),
-      desc: w(
-        "Analyzes your saved movies, anime, series & ratings to recommend exact new matches.",
-        "აანალიზებს შენს შენახულ ფილმებს, ანიმეებს, სერიალებსა და შეფასებებს და გირჩევს ზუსტ ახალ სათაურებს.",
-      ),
-    },
-    {
-      icon: "sparkles",
-      title: w("100% Ad-Free Experience", "სრულიად რეკლამების გარეშე"),
-      desc: w(
-        "Browse, rate and track your collection with zero banners or interruptions.",
-        "დაათვალიერე და შეაფასე კოლექცია ყოველგვარი რეკლამებისა და შეფერხების გარეშე.",
-      ),
-    },
-    {
-      icon: "crownFill",
-      title: w("Premium Profile Badge", "პრემიუმ ბეჯი პროფილზე"),
-      desc: w(
-        "Stand out with an emerald Premium crown on your cabinet and settings profile.",
-        "გამორჩეული ზურმუხტისფერი Premium გვირგვინი შენს კაბინეტსა და პროფილზე.",
-      ),
-    },
-    {
-      icon: "flame",
-      title: w("Early Access to New Features", "ადრეული წვდომა ახალ ფუნქციებზე"),
-      desc: w(
-        "First access to upcoming smart lists, deeper taste stats, and custom themes.",
-        "პირველი წვდომა ჭკვიან სიებზე, დეტალურ სტატისტიკასა და ახალ თემებზე.",
-      ),
-    },
-  ];
+  function closeModal() {
+    setNotice("");
+    onClose();
+  }
 
-  const activePlan =
-    PREMIUM_PLANS.find((p) => p.id === selectedPlan) || PREMIUM_PLANS[1];
-
-  function handleUpgrade() {
-    if (isPremium) {
-      onClose();
+  function handleSelect(planId) {
+    if (planId === "free") {
+      if (!user) {
+        closeModal();
+        onSignIn?.();
+        return;
+      }
+      closeModal();
+      return;
+    }
+    if (planId === "premium" && isPremium) {
+      closeModal();
       onOpenAiFinder?.();
       return;
     }
     if (!user) {
-      onClose();
+      closeModal();
       onSignIn?.();
       return;
     }
+    if (planId === "lifetime") {
+      setNotice(
+        w(
+          "Lifetime VIP ($49 one-time) selected. Online checkout is launching soon!",
+          "არჩეულია სამუდამო VIP ($49 ერთჯერადად). ონლაინ გადახდა მალე ჩაირთვება!",
+        ),
+      );
+      return;
+    }
     setNotice(
-      w(
-        `You selected ${activePlan.titleEn} (${activePlan.price} ${activePlan.periodEn}). Online checkout is launching soon — stay tuned!`,
-        `არჩეულია ${activePlan.titleKa} გეგმა (${activePlan.price} ${activePlan.periodKa}). ონლაინ გადახდა მალე ჩაირთვება!`,
-      ),
+      billing === "yearly"
+        ? w(
+            "Premium Yearly ($24.99/year · $2.08/mo) selected. Online checkout is launching soon!",
+            "არჩეულია წლიური Premium ($24.99/წელი · $2.08/თვე). ონლაინ გადახდა მალე ჩაირთვება!",
+          )
+        : w(
+            "Premium Monthly ($2.99/month) selected. Online checkout is launching soon!",
+            "არჩეულია თვიური Premium ($2.99/თვე). ონლაინ გადახდა მალე ჩაირთვება!",
+          ),
     );
   }
+
+  const isYearly = billing === "yearly";
 
   return (
     <dialog
@@ -88,124 +79,290 @@ export default function PremiumModal({
       className="premium-modal"
       onCancel={(e) => {
         e.preventDefault();
-        setNotice("");
-        onClose();
+        closeModal();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          setNotice("");
-          onClose();
-        }
+        if (e.target === e.currentTarget) closeModal();
       }}
     >
-      <div className="pm-shell">
+      <div className="pm-stage">
         <button
           type="button"
           className="pm-close"
           aria-label={w("Close", "დახურვა")}
-          onClick={() => {
-            setNotice("");
-            onClose();
-          }}
+          onClick={closeModal}
         >
           <Icon name="close" size={18} />
         </button>
 
-        <div className="pm-hero">
-          <span className="pm-crown" aria-hidden="true">
-            <Icon name="crownFill" size={26} />
-          </span>
-          <span className="pm-eyebrow">
-            {isPremium
-              ? w("ACTIVE MEMBERSHIP", "აქტიური გამოწერა")
-              : w("RATEIO PREMIUM", "RATEIO პრემიუმი")}
-          </span>
-          <h2>
-            {isPremium
-              ? w("You have RateIO Premium", "შენ გაქვს RateIO Premium")
-              : w("Unlock AI Discovery & Ad-Free", "გახსენი AI მრჩეველი და რეკლამების გარეშე რეჟიმი")}
-          </h2>
-          <p>
-            {isPremium
-              ? w(
-                  "All Premium features — including AI Taste Recommender and ad-free browsing — are unlocked on your account.",
-                  "ყველა Premium ფუნქცია — მათ შორის AI მრჩეველი და რეკლამების გარეშე რეჟიმი — აქტიურია შენს ანგარიშზე.",
-                )
-              : w(
-                  "Let AI analyze your movie, anime & series taste and enjoy RateIO without ads.",
-                  "მიეცი AI-ს საშუალება გააანალიზოს შენი ფილმების, ანიმეების და სერიალების გემოვნება და გამოიყენე RateIO რეკლამების გარეშე.",
-                )}
-          </p>
-        </div>
+        <header className="pm-header">
+          <h2>{w("Choose a plan", "აირჩიე გეგმა")}</h2>
+          <p>{w("Plans", "გეგმები")}</p>
+        </header>
 
-        <div className="pm-plans" role="radiogroup" aria-label={w("Choose plan", "აირჩიე გეგმა")}>
-          {PREMIUM_PLANS.map((plan) => {
-            const active = selectedPlan === plan.id;
-            return (
+        <div className="pm-grid">
+          {/* Card 1: Free */}
+          <article className="pm-card">
+            <div className="pm-card-top">
+              <div>
+                <h3>{w("Free", "უფასო")}</h3>
+                <p className="pm-card-sub">
+                  {w("For everyday movie tracking", "ყოველდღიური კოლექციისთვის")}
+                </p>
+              </div>
+            </div>
+
+            <div className="pm-price-line">
+              <b>$0</b>
+              <span>{w("per month", "თვეში")}</span>
+            </div>
+
+            <div className="pm-quota-box">
+              <div className="pm-quota-row">
+                <span className="pm-quota-left">
+                  <Icon name="grid" size={15} />
+                  <strong>{w("Unlimited", "ულიმიტო")}</strong>
+                </span>
+                <span className="pm-quota-right">
+                  {w("saved titles", "შენახული სათაური")}
+                </span>
+              </div>
+            </div>
+
+            <ul className="pm-list">
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Track movies, anime & series",
+                    "ფილმების, ანიმეების და სერიალების აღრიცხვა",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Half-star ratings & episode progress",
+                    "ნახევარი ვარსკვლავის შეფასება და სერიების პროგრესი",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Cloud sync across all devices",
+                    "ღრუბლოვანი სინქრონიზაცია ყველა მოწყობილობაზე",
+                  )}
+                </span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="pm-btn pm-btn-muted"
+              onClick={() => handleSelect("free")}
+            >
+              {!user
+                ? w("Get Free", "დაიწყე უფასოდ")
+                : !isPremium
+                  ? w("Current plan", "მიმდინარე გეგმა")
+                  : w("Included", "ჩართულია")}
+            </button>
+          </article>
+
+          {/* Card 2: Featured Premium (Middle Highlighted Card) */}
+          <article className="pm-card featured">
+            <div className="pm-card-top">
+              <div>
+                <h3>{w("Premium", "პრემიუმი")}</h3>
+                <p className="pm-card-sub">
+                  {w(
+                    "For AI recommendations & ad-free browsing",
+                    "AI მრჩეველი და რეკლამების გარეშე რეჟიმი",
+                  )}
+                </p>
+              </div>
               <button
-                key={plan.id}
                 type="button"
-                role="radio"
-                aria-checked={active}
-                className={`pm-plan${active ? " active" : ""}${plan.featured ? " featured" : ""}`}
+                role="switch"
+                aria-checked={isYearly}
+                className={`pm-toggle${isYearly ? " on" : ""}`}
                 onClick={() => {
-                  setSelectedPlan(plan.id);
+                  setBilling(isYearly ? "monthly" : "yearly");
                   setNotice("");
                 }}
               >
-                <div className="pm-plan-top">
-                  <strong>{w(plan.titleEn, plan.titleKa)}</strong>
-                  {plan.badgeEn && (
-                    <span className="pm-plan-badge">
-                      {w(plan.badgeEn, plan.badgeKa)}
-                    </span>
-                  )}
-                </div>
-                <div className="pm-plan-price">
-                  <b>{plan.price}</b>
-                  <span>{w(plan.periodEn, plan.periodKa)}</span>
-                </div>
-                <small>{w(plan.noteEn, plan.noteKa)}</small>
+                <span>{w("Yearly", "წლიური")}</span>
+                <i className="pm-switch-track" aria-hidden="true">
+                  <em className="pm-switch-thumb" />
+                </i>
               </button>
-            );
-          })}
-        </div>
+            </div>
 
-        <ul className="pm-perks">
-          {perks.map((perk) => (
-            <li key={perk.title}>
-              <span className="pm-perk-icon" aria-hidden="true">
-                <Icon name={perk.icon} size={17} />
-              </span>
+            <div className="pm-price-line">
+              <b>{isYearly ? "$2.08" : "$2.99"}</b>
+              <span>{w("per month", "თვეში")}</span>
+            </div>
+
+            <div className="pm-quota-box dual">
+              <button
+                type="button"
+                className={`pm-quota-row selectable${!isYearly ? " active" : ""}`}
+                onClick={() => {
+                  setBilling("monthly");
+                  setNotice("");
+                }}
+              >
+                <span className="pm-quota-left">
+                  <Icon name="sparkles" size={15} />
+                  <strong>$2.99</strong>
+                </span>
+                <span className="pm-quota-right">
+                  {w("billed monthly", "თვიური გადახდა")}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`pm-quota-row selectable${isYearly ? " active" : ""}`}
+                onClick={() => {
+                  setBilling("yearly");
+                  setNotice("");
+                }}
+              >
+                <span className="pm-quota-left">
+                  <Icon name="crownFill" size={15} />
+                  <strong>$24.99</strong>
+                  <span className="pm-best-pill">
+                    {w("Best value", "საუკეთესო")}
+                  </span>
+                </span>
+                <span className="pm-quota-right">
+                  {w("billed yearly", "წლიური · -30%")}
+                </span>
+              </button>
+            </div>
+
+            <p className="pm-plus-label">
+              {w("Everything in Free, plus:", "ყველაფერი უფასოდან, პლუს:")}
+            </p>
+            <ul className="pm-list">
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "AI Taste Finder (analyzes your entire library)",
+                    "AI ფილმებისა და ანიმეების მრჩეველი (სრული ანალიზი)",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "100% ad-free experience everywhere",
+                    "სრულიად რეკლამების გარეშე გამოცდილება",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Glowing emerald crown above your avatar",
+                    "მწვანე მანათობელი გვირგვინი პროფილის თავზე",
+                  )}
+                </span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="pm-btn pm-btn-green"
+              onClick={() => handleSelect("premium")}
+            >
+              {isPremium
+                ? w("Open AI Finder", "გახსენი AI მრჩეველი")
+                : w("Get Premium", "გახდი Premium")}
+            </button>
+          </article>
+
+          {/* Card 3: Lifetime VIP */}
+          <article className="pm-card">
+            <div className="pm-card-top">
               <div>
-                <strong>{perk.title}</strong>
-                <span>{perk.desc}</span>
+                <h3>{w("Lifetime", "სამუდამო")}</h3>
+                <p className="pm-card-sub">
+                  {w(
+                    "Master your cinema library forever with a single one-time payment",
+                    "ერთჯერადი გადახდა — ყველა Premium და AI ფუნქცია სამუდამოდ",
+                  )}
+                </p>
               </div>
-            </li>
-          ))}
-        </ul>
+            </div>
+
+            <div className="pm-price-line">
+              <b>$49</b>
+              <span>{w("one-time", "ერთჯერადად")}</span>
+            </div>
+
+            <div className="pm-spacer" />
+
+            <ul className="pm-list">
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "All Premium & Gemini AI features forever",
+                    "ყველა Premium და Gemini AI ფუნქცია სამუდამოდ",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Zero recurring monthly subscriptions",
+                    "ყოველთვიური გადასახადის გარეშე",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Early access to upcoming custom themes",
+                    "ადრეული წვდომა ახალ თემებსა და ფუნქციებზე",
+                  )}
+                </span>
+              </li>
+              <li>
+                <Icon name="check" size={15} />
+                <span>
+                  {w(
+                    "Priority founder support & crown badge",
+                    "პრიორიტეტული მხარდაჭერა და გვირგვინის ბეჯი",
+                  )}
+                </span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="pm-btn pm-btn-muted"
+              onClick={() => handleSelect("lifetime")}
+            >
+              {w("Get Lifetime", "სამუდამო წვდომა")}
+            </button>
+          </article>
+        </div>
 
         {notice && (
           <p className="pm-notice" role="status">
             {notice}
           </p>
         )}
-
-        <div className="pm-actions">
-          <button type="button" className="pm-cta" onClick={handleUpgrade}>
-            <Icon name={isPremium ? "wand" : "crownFill"} size={17} />
-            <span>
-              {isPremium
-                ? w("Open AI Recommender", "გახსენი AI მრჩეველი")
-                : !user
-                  ? w("Sign in to Upgrade", "შედი გასააქტიურებლად")
-                  : w(
-                      `Continue with ${activePlan.titleEn} · ${activePlan.price}`,
-                      `გაგრძელება · ${activePlan.price} ${activePlan.periodKa}`,
-                    )}
-            </span>
-          </button>
-        </div>
       </div>
     </dialog>
   );
