@@ -1,7 +1,8 @@
-/* RateIO Streaming Dashboard Redesign — Night & Light Modes */
+/* RateIO Streaming Dashboard Redesign — Night & Light Modes (v2) */
 
 :root,
 html[data-theme="night"] {
+  --velora-css-rev: 2;
   --bg: #090b0c;
   --panel: #121516;
   --line: rgba(255, 255, 255, 0.085);
