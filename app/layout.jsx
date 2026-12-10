@@ -30,6 +30,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ka" data-theme="night" suppressHydrationWarning>
       <head>
+        <meta
+          name="google-site-verification"
+          content="FLrOYg2SFc95ah-k_TIipKV1AxxjRaGtJ2WzXtymR9I"
+        />
         <script
           dangerouslySetInnerHTML={{
             // Netlify injects a hosting comment surrounded by text nodes into
