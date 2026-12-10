@@ -3435,37 +3435,47 @@ body {
     height: auto;
     margin: 0;
     padding: 0;
-    font-size: 19px;
-    gap: 7px;
+    font-size: 22px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
   .app .top .top-mobile-logo i,
   .app .top .top-mobile-logo i svg {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
 
   .app .top #langBtn.lang-btn {
     order: 2;
     margin-left: auto;
-    height: 34px;
-    padding: 0 9px;
-    font-size: 11.5px;
-    gap: 4px;
+    height: 40px;
+    padding: 0 11px;
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .app .top #langBtn .lang-flag {
+    font-size: 15px;
   }
 
   .app .auth-area {
     order: 3;
     margin-left: 0;
-    gap: 6px;
+    gap: 7px;
   }
 
   .app .auth-area .theme-toggle,
   .app .auth-area .auth-btn,
   .app .auth-avatar {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .app .auth-area .theme-toggle svg,
+  .app .auth-area .auth-btn svg {
+    width: 20px;
+    height: 20px;
   }
 
   .top-search {
@@ -3948,6 +3958,36 @@ body {
   dialog.profile-edit .pe-save {
     flex: 1;
     min-width: 110px;
+  }
+}
+
+@media (max-width: 370px) {
+  .app .top .top-mobile-logo {
+    font-size: 19px;
+    gap: 6px;
+  }
+
+  .app .top .top-mobile-logo i,
+  .app .top .top-mobile-logo i svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app .top #langBtn.lang-btn {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .app .auth-area {
+    gap: 5px;
+  }
+
+  .app .auth-area .theme-toggle,
+  .app .auth-area .auth-btn,
+  .app .auth-avatar {
+    width: 36px;
+    height: 36px;
   }
 }
 
