@@ -1450,6 +1450,17 @@ html[data-theme="bright"] .app .r-home .j-next:hover:not(:disabled) {
     linear-gradient(120deg, #111b16, #0a100d);
 }
 
+.app .settings-profile .c-hero .p-identity {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.app .settings-profile .c-hero .profile-photo-control {
+  margin-top: 0;
+}
+
 .app .settings-profile .c-avatar,
 .app .settings-profile .p-avatar {
   border-color: rgba(92, 224, 139, 0.36);
@@ -3255,6 +3266,11 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
 }
 
 /* Mobile Responsive Adjustments */
+html,
+body {
+  overflow-x: clip;
+}
+
 @media (max-width: 820px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
@@ -3277,24 +3293,59 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
   }
 
   .app .top {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .app .top #langBtn.lang-btn {
+    order: 1;
+    display: inline-flex;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .app .auth-area {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .app .auth-area .theme-toggle,
+  .app .auth-area .auth-btn,
+  .app .auth-avatar {
+    width: 38px;
+    height: 38px;
   }
 
   .top-search {
-    order: 2;
+    order: 3;
     flex: 1 1 100%;
     max-width: none;
+    min-width: 0;
   }
 
-  .app .lang-btn {
-    height: 38px;
-    padding: 0 12px;
+  .app .top .top-search input,
+  .app .top #catalogSearch,
+  .app .top #q {
+    height: 42px;
+    padding: 0 14px 0 40px;
+    border-radius: 999px;
+    font-size: 13.5px;
   }
 
   .app .r-home .r-hero,
   .app .r-home .r-hero-content {
     min-height: 390px;
+  }
+
+  .app .r-home .r-hero-image {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
   }
 
   .app .r-home .r-hero-content {
@@ -3333,14 +3384,18 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
 
   .app .r-home .r-card-copy h3 {
     font-size: 15px;
+    margin: 0;
+    min-height: 0;
   }
 
   .app .r-home .r-card-save {
+    position: static;
     width: 34px;
     height: 34px;
     border-radius: 10px;
     bottom: auto;
     right: auto;
+    flex-shrink: 0;
   }
 
   .r-card-meta-bar {
@@ -3350,12 +3405,535 @@ html[data-theme="bright"] dialog.title-details .td-note svg {
 }
 
 @media (max-width: 600px) {
+  .app {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app aside {
+    padding: 12px 16px 10px;
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+  }
+
   .app .logo {
     width: auto;
     height: auto;
     margin: 0;
     justify-content: flex-start;
     padding: 0;
+    font-size: 21px;
+    gap: 8px;
+  }
+
+  .app .logo i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-tools {
+    gap: 8px;
+  }
+
+  .mobile-tools button {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #dce7e1;
+  }
+
+  html[data-theme="bright"] .mobile-tools button {
+    background: #e9efec;
+    border-color: #dbe4df;
+    color: #17261e;
+  }
+
+  .app main {
+    padding: 12px 16px 24px;
+  }
+
+  .app .top {
+    margin-bottom: 14px;
+    gap: 9px;
+  }
+
+  .app .auth-btn:before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .app .page-heading {
+    margin: 2px 0 14px;
+  }
+
+  .app .page-heading h1 {
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  .app .page-heading p {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+
+  /* Bottom Mobile Navigation (Dark + Light) */
+  .mobile-nav {
+    padding: 7px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(8, 13, 11, 0.94);
+    border-top: 1px solid rgba(92, 224, 139, 0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .mobile-nav button {
+    min-height: 46px;
+    gap: 4px;
+    padding: 5px 4px;
+    border-radius: 12px;
+    color: #8fa198;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    min-width: 0;
+  }
+
+  .mobile-nav button span {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-nav button.active {
+    color: #5ce08b;
+    background: rgba(92, 224, 139, 0.14);
+    font-weight: 600;
+  }
+
+  .mobile-nav svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  html[data-theme="bright"] .mobile-nav {
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid #d7e4dc;
+  }
+
+  html[data-theme="bright"] .mobile-nav button {
+    color: #4b5e54;
+  }
+
+  html[data-theme="bright"] .mobile-nav button.active {
+    color: #14532d;
+    background: #d5f1df;
+  }
+
+  /* Mobile Hero Spotlight */
+  .app .r-home .r-hero,
+  .app .r-home .r-hero-content {
+    min-height: 365px;
+    border-radius: 18px;
+  }
+
+  .app .r-home .r-hero-image {
+    height: 100% !important;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .app .r-home .r-hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 11, 9, 0.22) 0%,
+      rgba(6, 11, 9, 0.48) 42%,
+      rgba(6, 11, 9, 0.9) 76%,
+      rgba(6, 11, 9, 0.98) 100%
+    );
+  }
+
+  .app .r-home .r-hero-content {
+    padding: 96px 18px 62px;
+    max-width: 100%;
+    justify-content: flex-end;
+  }
+
+  .app .r-home .r-kicker {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .app .r-home .r-hero h2 {
+    font-size: 29px;
+    line-height: 1.08;
+    letter-spacing: -0.8px;
+    margin: 8px 0 8px;
+  }
+
+  .app .r-home .r-description {
+    font-size: 12.5px;
+    line-height: 1.5;
+    -webkit-line-clamp: 2;
+    max-width: 100%;
+    margin: 0 0 16px;
+  }
+
+  .app .r-home .r-hero-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .app .r-home .r-hero-actions .v-button {
+    height: 40px;
+    padding: 0 15px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .r-hero-indicators {
+    left: 18px;
+    bottom: 20px;
+  }
+
+  .app .r-home .r-hero-controls {
+    right: 14px;
+    bottom: 14px;
+    gap: 6px;
+  }
+
+  .app .r-home .r-hero-controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Mobile Trending, Genres & Catalog Carousels */
+  .r-trending {
+    margin-top: 20px;
+  }
+
+  .r-bar-heading h2 {
+    font-size: 17px;
+  }
+
+  .app .r-home .r-section {
+    margin-top: 22px;
+  }
+
+  .app .r-home .r-section-head {
+    margin-bottom: 12px;
+  }
+
+  .app .r-home .r-section-head .v-link {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 0;
+  }
+
+  .app .r-home .r-carousel .r-scroll-left,
+  .app .r-home .r-carousel .r-scroll-right {
+    display: none;
+  }
+
+  .r-trending-carousel .r-row {
+    grid-auto-columns: calc((100% - 10px) / 1.55);
+    gap: 10px;
+  }
+
+  .r-genres {
+    margin-top: 18px;
+  }
+
+  .r-genre-pill {
+    height: 36px;
+    padding: 0 13px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .app .r-home .r-genre-next {
+    width: 34px;
+    height: 34px;
+  }
+
+  .app .r-home .r-card-image {
+    aspect-ratio: 2 / 2.88;
+    border-radius: 14px;
+  }
+
+  .app .r-home .r-card-badge {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 76px);
+    padding: 4px 8px;
+    font-size: 10px;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app .r-home .r-card-badge svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+  }
+
+  .app .r-home .r-card-rating {
+    top: 8px;
+    right: 8px;
+    padding: 4px 7px;
+    font-size: 10.5px;
+    gap: 3px;
+  }
+
+  .app .r-home .r-card-body {
+    padding: 10px 10px 9px;
+    gap: 6px;
+  }
+
+  .app .r-home .r-card-main {
+    gap: 6px;
+  }
+
+  .app .r-home .r-card h3,
+  .app .r-home .r-card-copy h3 {
+    font-size: 14px;
+    line-height: 1.18;
+    margin: 0;
+    min-height: 0;
+  }
+
+  .app .r-home .r-card p,
+  .app .r-home .r-card-copy p {
+    font-size: 10.5px;
+    line-height: 1.3;
+    margin: 3px 0 0;
+  }
+
+  .app .r-home .r-card-save {
+    position: static;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    bottom: auto;
+    right: auto;
+    flex-shrink: 0;
+  }
+
+  .r-card-meta-bar {
+    font-size: 9.5px;
+    gap: 6px;
+    padding-top: 6px;
+    white-space: nowrap;
+  }
+
+  /* Mobile Cabinet Grid & Controls */
+  .app .grid,
+  .app .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .cab-surface {
+    min-height: 292px;
+    border-radius: 16px;
+  }
+
+  .cab-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .cab-body {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .cab-title {
+    font-size: 14.5px;
+    line-height: 1.18;
+  }
+
+  .cab-plus {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .cab-meta {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .cab-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .cab-controls .neon-trigger,
+  .cab-controls .cab-select-rating {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    border-radius: 10px;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Mobile Settings & Profile */
+  .app .settings-profile .c-hero {
+    min-height: 370px;
+    border-radius: 18px;
+  }
+
+  .app .settings-profile .c-hero-copy {
+    padding: 20px 18px 150px;
+  }
+
+  .app .settings-profile .c-hero .p-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 14px;
+  }
+
+  .app .settings-profile .c-hero .p-name {
+    padding-top: 0;
+  }
+
+  .app .settings-profile .c-hero .p-name h2 {
+    font-size: 20px;
+  }
+
+  .app .settings-profile .c-hero .p-name p {
+    font-size: 12px;
+  }
+
+  .app .settings-profile .c-hero-intro {
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: none;
+    margin-bottom: 16px;
+  }
+
+  .app .settings-profile .c-edit {
+    font-size: 12.5px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+
+  .app .settings-profile .c-hero + .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .app .settings-profile .c-hero + .profile-stats .stat {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .app .settings-profile .c-hero + .profile-stats .stat b {
+    font-size: 22px;
+  }
+
+  .app .settings-profile .c-hero + .profile-stats .stat span {
+    font-size: 11.5px;
+  }
+
+  .app .settings-profile .p-panel {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .app .settings-profile .p-row {
+    font-size: 13px;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .app .settings-profile .p-account-footer {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app .settings-profile .p-account-footer p {
+    max-width: none;
+    font-size: 12.5px;
+  }
+
+  /* Mobile Title Details & Edit Profile Modals */
+  dialog.title-details {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: 92dvh;
+    border-radius: 20px;
+  }
+
+  dialog.title-details .td-cover {
+    height: 195px;
+  }
+
+  dialog.title-details .td-content {
+    padding: 0 16px 18px;
+    margin-top: -28px;
+  }
+
+  dialog.title-details .td-title h2 {
+    font-size: 24px;
+  }
+
+  dialog.title-details .td-actions {
+    gap: 8px;
+    margin: 16px 0 18px;
+  }
+
+  dialog.title-details .td-actions button.td-btn-primary,
+  dialog.title-details .td-actions button.td-btn-ghost {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  dialog.profile-edit {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  dialog.profile-edit .pe-head h2 {
+    font-size: 20px;
+  }
+
+  dialog.profile-edit .pe-actions {
+    flex-wrap: wrap;
+  }
+
+  dialog.profile-edit .pe-cancel,
+  dialog.profile-edit .pe-save {
+    flex: 1;
+    min-width: 110px;
   }
 }
 
