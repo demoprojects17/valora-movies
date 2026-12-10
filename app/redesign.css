@@ -1635,6 +1635,8 @@ html[data-theme="bright"] .app .stats.profile-stats .stat span {
 .app .grid,
 .app .row {
   display: grid;
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   overflow: visible;
@@ -1643,6 +1645,7 @@ html[data-theme="bright"] .app .stats.profile-stats .stat span {
 .app .cab-card {
   position: relative;
   min-width: 0;
+  width: 100%;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -1651,6 +1654,8 @@ html[data-theme="bright"] .app .stats.profile-stats .stat span {
 
 .cab-surface {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 2 / 3.04;
   min-height: 365px;
   border-radius: 22px;
@@ -3758,12 +3763,17 @@ body {
   /* Mobile Cabinet Grid & Controls */
   .app .grid,
   .app .row {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    gap: 14px;
   }
 
   .cab-surface {
-    min-height: 292px;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto;
+    height: 304px;
+    min-height: 0;
     border-radius: 16px;
   }
 
@@ -3771,6 +3781,46 @@ body {
     top: 8px;
     left: 8px;
     right: 8px;
+    gap: 4px;
+  }
+
+  .cab-kind,
+  .cab-score {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 10px;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .cab-kind {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cab-kind svg,
+  .cab-score svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+  }
+
+  .cab-top-right {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .cab-remove {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .cab-remove svg {
+    width: 12px;
+    height: 12px;
   }
 
   .cab-body {
