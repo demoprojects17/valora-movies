@@ -2553,6 +2553,7 @@ html[data-theme="bright"] .cab-select-wrap select option {
 
 /* Title Details Modal (Emerald Glass Redesign — Dark + Light) */
 dialog.title-details {
+  margin: auto;
   width: min(880px, 94vw);
   max-height: 92dvh;
   padding: 0;
@@ -3956,10 +3957,23 @@ body {
 
   /* Mobile Title Details & Edit Profile Modals */
   dialog.title-details {
-    width: calc(100vw - 16px);
-    max-width: calc(100vw - 16px);
-    max-height: 92dvh;
-    border-radius: 20px;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100vw - 24px), 520px);
+    max-width: min(calc(100vw - 24px), 520px);
+    height: auto;
+    max-height: calc(100dvh - 28px);
+    padding: 0;
+    border-radius: 22px;
+  }
+
+  dialog.title-details .td-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
   }
 
   dialog.title-details .td-cover {
@@ -3967,7 +3981,7 @@ body {
   }
 
   dialog.title-details .td-content {
-    padding: 0 16px 18px;
+    padding: 0 16px 20px;
     margin-top: -28px;
   }
 
@@ -3988,9 +4002,13 @@ body {
   }
 
   dialog.profile-edit {
+    position: fixed;
+    inset: 0;
+    margin: auto;
     width: calc(100vw - 24px);
     max-width: calc(100vw - 24px);
-    max-height: calc(100dvh - 24px);
+    height: fit-content;
+    max-height: calc(100dvh - 28px);
     overflow-y: auto;
     padding: 20px 18px;
     border-radius: 18px;
