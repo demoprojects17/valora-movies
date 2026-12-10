@@ -6,6 +6,7 @@ import ProfileAvatar from "./ProfileAvatar";
 import AvatarCropper from "./AvatarCropper";
 import { normalizeAvatar } from "../lib/avatar";
 import { upgradeTmdbImage } from "../lib/media";
+import { isAdminUser } from "../lib/admin";
 
 export default function CabinetProfile({
   showSettings = false,
@@ -28,6 +29,7 @@ export default function CabinetProfile({
   onReset,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
+  const isAdmin = isAdminUser(user);
   const name =
     user?.user_metadata?.display_name ||
     user?.user_metadata?.full_name ||
@@ -244,110 +246,122 @@ export default function CabinetProfile({
                   </button>
                 )}
               </section>
-              <section className="p-panel">
-                <div className="p-panel-head">
-                  <h2>
-                    <Icon name="grid" size={17} />
-                    {w("Settings", "პარამეტრები")}
-                  </h2>
-                </div>
-                <div className="p-row">
-                  <div>
-                    {w("Interface language", "ინტერფეისის ენა")}
-                    <p>
-                      {w(
-                        "Choose your preferred language",
-                        "აირჩიე შენთვის მოსახერხებელი ენა",
-                      )}
-                    </p>
+              {isAdmin && (
+                <section className="p-panel">
+                  <div className="p-panel-head">
+                    <h2>
+                      <Icon name="grid" size={17} />
+                      {w("Settings", "პარამეტრები")}
+                    </h2>
+                    <span className="p-admin-badge">
+                      {w("Admin", "ადმინი")}
+                    </span>
                   </div>
-                  <div
-                    className="p-language"
-                    role="group"
-                    aria-label={w("Interface language", "ინტერფეისის ენა")}
-                  >
-                    {["ka", "en"].map((l) => (
-                      <button
-                        key={l}
-                        aria-pressed={lang === l}
-                        className={lang === l ? "active" : ""}
-                        onClick={() => onLanguage(l)}
-                      >
-                        {l === "ka" ? "ქარ" : "EN"}
-                      </button>
-                    ))}
+                  <div className="p-row">
+                    <div>
+                      {w("Interface language", "ინტერფეისის ენა")}
+                      <p>
+                        {w(
+                          "Choose your preferred language",
+                          "აირჩიე შენთვის მოსახერხებელი ენა",
+                        )}
+                      </p>
+                    </div>
+                    <div
+                      className="p-language"
+                      role="group"
+                      aria-label={w("Interface language", "ინტერფეისის ენა")}
+                    >
+                      {["ka", "en"].map((l) => (
+                        <button
+                          key={l}
+                          aria-pressed={lang === l}
+                          className={lang === l ? "active" : ""}
+                          onClick={() => onLanguage(l)}
+                        >
+                          {l === "ka" ? "ქარ" : "EN"}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="p-row">
-                  <div>
-                    {w("Backup", "სარეზერვო ასლი")}
-                    <p>
-                      {w(
-                        "Download your collection as JSON",
-                        "ჩამოტვირთე შენი კოლექცია JSON ფორმატში",
-                      )}
-                    </p>
+                  <div className="p-row">
+                    <div>
+                      {w("Backup", "სარეზერვო ასლი")}
+                      <p>
+                        {w(
+                          "Download your collection as JSON",
+                          "ჩამოტვირთე შენი კოლექცია JSON ფორმატში",
+                        )}
+                      </p>
+                    </div>
+                    <button className="profile-button" onClick={exportBackup}>
+                      {w("Export", "ექსპორტი")}
+                      <Icon name="arrow" size={13} />
+                    </button>
                   </div>
-                  <button className="profile-button" onClick={exportBackup}>
-                    {w("Export", "ექსპორტი")}
-                    <Icon name="arrow" size={13} />
-                  </button>
-                </div>
-                <div className="p-row">
-                  <span>{w("Import collections", "კოლექციის იმპორტი")}</span>
-                  <div className="profile-imports">{actions}</div>
-                </div>
-              </section>
+                  <div className="p-row">
+                    <span>{w("Import collections", "კოლექციის იმპორტი")}</span>
+                    <div className="profile-imports">{actions}</div>
+                  </div>
+                </section>
+              )}
             </div>
             <div>
-              <section className="p-panel">
-                <div className="p-panel-head">
-                  <h2>
-                    <Icon name="check" size={17} />
-                    {w("Synchronization", "სინქრონიზაცია")}
-                  </h2>
-                  <span
-                    id="profStatus"
-                    className={`p-sync-status ${syncState === "err" ? "error" : ""}`}
-                  >
-                    {syncLabel}
-                  </span>
-                </div>
-                <p className="p-sync-text">
-                  {w(
-                    "Your movies, ratings and episode progress stay with you across devices.",
-                    "შენი ბიბლიოთეკა შენთანაა — ფილმები, შეფასებები და სერიების პროგრესი ყველა მოწყობილობაზე.",
-                  )}
-                </p>
-                <div className="p-row">
-                  <span>{w("Saved titles", "შენახული სათაურები")}</span>
-                  <strong id="profCount">{items.length}</strong>
-                </div>
-                <div className="p-device">
-                  <strong>
+              {isAdmin && (
+                <section className="p-panel">
+                  <div className="p-panel-head">
+                    <h2>
+                      <Icon name="check" size={17} />
+                      {w("Synchronization", "სინქრონიზაცია")}
+                    </h2>
+                    <div className="p-sync-meta">
+                      <span className="p-admin-badge">
+                        {w("Admin", "ადმინი")}
+                      </span>
+                      <span
+                        id="profStatus"
+                        className={`p-sync-status ${syncState === "err" ? "error" : ""}`}
+                      >
+                        {syncLabel}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="p-sync-text">
                     {w(
-                      "Continue on another device",
-                      "გააგრძელე სხვა მოწყობილობაზე",
-                    )}
-                  </strong>
-                  <p>
-                    {w(
-                      "Open RateIO on your phone or another browser and sign in with the same email.",
-                      "გახსენი RateIO ტელეფონზე ან სხვა ბრაუზერში და შედი იმავე ელფოსტით. შენი კოლექცია ავტომატურად გამოჩნდება.",
+                      "Your movies, ratings and episode progress stay with you across devices.",
+                      "შენი ბიბლიოთეკა შენთანაა — ფილმები, შეფასებები და სერიების პროგრესი ყველა მოწყობილობაზე.",
                     )}
                   </p>
-                </div>
-                <button
-                  id="profSyncBtn"
-                  className="profile-button"
-                  style={{ width: "100%" }}
-                  disabled={!user || syncState === "saving"}
-                  onClick={sync}
-                >
-                  <Icon name="check" size={14} />
-                  {w("Sync again", "ხელახლა სინქრონიზაცია")}
-                </button>
-              </section>
+                  <div className="p-row">
+                    <span>{w("Saved titles", "შენახული სათაურები")}</span>
+                    <strong id="profCount">{items.length}</strong>
+                  </div>
+                  <div className="p-device">
+                    <strong>
+                      {w(
+                        "Continue on another device",
+                        "გააგრძელე სხვა მოწყობილობაზე",
+                      )}
+                    </strong>
+                    <p>
+                      {w(
+                        "Open RateIO on your phone or another browser and sign in with the same email.",
+                        "გახსენი RateIO ტელეფონზე ან სხვა ბრაუზერში და შედი იმავე ელფოსტით. შენი კოლექცია ავტომატურად გამოჩნდება.",
+                      )}
+                    </p>
+                  </div>
+                  <button
+                    id="profSyncBtn"
+                    className="profile-button"
+                    style={{ width: "100%" }}
+                    disabled={!user || syncState === "saving"}
+                    onClick={sync}
+                  >
+                    <Icon name="check" size={14} />
+                    {w("Sync again", "ხელახლა სინქრონიზაცია")}
+                  </button>
+                </section>
+              )}
               <section className="p-panel">
                 <div className="p-panel-head">
                   <h2>
