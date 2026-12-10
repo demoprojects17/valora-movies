@@ -4016,17 +4016,62 @@ dialog#authDlg .auth-stage {
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 36px 20px;
+  padding: 32px 20px;
   overflow-y: auto;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
   background:
     radial-gradient(
-      52% 42% at 50% 0%,
-      rgba(52, 200, 114, 0.1) 0%,
+      68% 42% at 50% 0%,
+      rgba(62, 226, 126, 0.16) 0%,
       transparent 72%
     ),
-    #080c0a;
+    radial-gradient(
+      48% 32% at 88% 12%,
+      rgba(42, 168, 96, 0.12) 0%,
+      transparent 70%
+    ),
+    #07100c;
+}
+
+dialog#authDlg .auth-brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  user-select: none;
+}
+
+dialog#authDlg .auth-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 18px rgba(92, 224, 139, 0.4));
+}
+
+dialog#authDlg .auth-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+dialog#authDlg .auth-brand-name {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  line-height: 1;
+  color: #f6fbf8;
+}
+
+dialog#authDlg .auth-brand-name span {
+  color: #5ce08b;
 }
 
 dialog#authDlg .auth-close {
@@ -4055,11 +4100,14 @@ dialog#authDlg .auth-close:hover {
 dialog#authDlg .auth-card {
   position: relative;
   z-index: 2;
-  width: min(392px, 100%);
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  width: min(432px, 100%);
+  padding: 32px 30px;
+  border-radius: 28px;
+  background: #0e1512;
+  border: 1px solid rgba(92, 224, 139, 0.2);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 dialog#authDlg .auth-head {
@@ -4283,11 +4331,39 @@ dialog#authDlg .auth-toggle-link:hover {
 
 /* Light Mode Minimalist Full-Screen Auth (exact clean white design) */
 html[data-theme="bright"] dialog#authDlg::backdrop {
-  background: #ffffff;
+  background: #edf5f0;
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-stage {
+  background:
+    radial-gradient(
+      70% 44% at 50% 0%,
+      rgba(62, 200, 118, 0.18) 0%,
+      transparent 72%
+    ),
+    #edf5f0;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-brand-mark {
+  filter: none;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-brand-mark svg {
+  filter: brightness(0.84) saturate(1.18);
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-brand-name {
+  color: #102419;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-brand-name span {
+  color: #15803d;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-card {
   background: #ffffff;
+  border: 1px solid #dce8e0;
+  box-shadow: 0 20px 56px rgba(15, 42, 28, 0.09);
 }
 
 html[data-theme="bright"] dialog#authDlg .auth-close {
@@ -4383,17 +4459,73 @@ html[data-theme="bright"] dialog#authDlg .auth-toggle-link {
   color: #15803d;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   dialog#authDlg .auth-stage {
-    padding: 28px 18px;
+    padding: 0;
+    gap: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  dialog#authDlg .auth-close {
+    top: 16px;
+    right: 16px;
+  }
+
+  dialog#authDlg .auth-brand {
+    flex: 0 0 auto;
+    min-height: 185px;
+    padding: 54px 24px 28px;
+    gap: 12px;
+  }
+
+  dialog#authDlg .auth-brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  dialog#authDlg .auth-brand-name {
+    font-size: 38px;
+  }
+
+  dialog#authDlg .auth-card {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+    border-radius: 30px 30px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.48);
+  }
+
+  html[data-theme="bright"] dialog#authDlg .auth-card {
+    box-shadow: 0 -10px 34px rgba(15, 42, 28, 0.08);
+  }
+
+  dialog#authDlg .auth-head {
+    margin-bottom: 22px;
   }
 
   dialog#authDlg .auth-head h3 {
-    font-size: 27px;
+    font-size: 25px;
+  }
+
+  dialog#authDlg .auth-head p {
+    font-size: 13.5px;
+  }
+
+  dialog#authDlg .auth-or {
+    margin: 18px 0;
+  }
+
+  dialog#authDlg .auth-form {
+    gap: 15px;
   }
 
   dialog#authDlg .auth-footer {
-    margin-top: 32px;
+    margin-top: 26px;
   }
 }
 

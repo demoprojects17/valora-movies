@@ -1664,6 +1664,37 @@ export default function VeloraApp({ initialPage = "discover" }) {
           >
             <Icon name="close" size={18} />
           </button>
+          <div className="auth-brand" aria-hidden="true">
+            <i className="auth-brand-mark">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
+                  fill="url(#rateioAuthLogoGrad)"
+                />
+                <path
+                  d="M14 12.1 17.15 4.38A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-2.35 1.45V12.1Z"
+                  fill="#29a95c"
+                  fillOpacity="0.38"
+                />
+                <defs>
+                  <linearGradient
+                    id="rateioAuthLogoGrad"
+                    x1="3"
+                    y1="3"
+                    x2="22"
+                    y2="25"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#7ef2a8" />
+                    <stop offset="1" stopColor="#46d47a" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </i>
+            <span className="auth-brand-name">
+              Rate<span>IO</span>
+            </span>
+          </div>
           <div className="auth-card">
             <div className="auth-head">
               <h3 id="authTitle">{authTitle}</h3>
