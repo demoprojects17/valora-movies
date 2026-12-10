@@ -537,7 +537,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [localAuthError, setLocalAuthError] = useState("");
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
-    [searchMessage, setSearchMessage] = useState("");
+    [searchMessage, setSearchMessage] = useState(""),
+    [searchKind, setSearchKind] = useState("all"),
+    [searchMinRating, setSearchMinRating] = useState(""),
+    [searchSort, setSearchSort] = useState("relevance");
   const [searchPage, setSearchPage] = useState(0),
     [searchPages, setSearchPages] = useState(0),
     [searchBusy, setSearchBusy] = useState(false);
@@ -1394,50 +1397,180 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     }}
                   />
                 )}
-                <div className="f2" hidden={search.trim().length < 2}>
-                  <NeonSelect
-                    variant="status"
-                    ariaLabel="Add with status"
-                    value={sStatus}
-                    options={toStatusOptions(statuses)}
-                    onChange={(next) => setSStatus(next)}
-                  />
-                  <Rating
-                    first={t("notRated")}
-                    value={sRating}
-                    onChange={(e) => setSRating(e.target.value)}
-                  />
-                </div>
-                <div
-                  className="catalog-results"
-                  aria-live="polite"
-                  hidden={search.trim().length < 2}
-                >
-                  {searchMessage && <p className="m">{searchMessage}</p>}
-                  {results.map((m) => (
-                    <Result
-                      key={`${m.media}:${m.tmdbId}`}
-                      item={m}
-                      onDetails={setDetailItem}
-                      kinds={kinds}
-                      words={w}
-                      have={items.some((i) => keyOf(i) === keyOf(m))}
-                      onAdd={(m) =>
-                        addItems([
-                          {
-                            ...m,
-                            status: sStatus,
-                            rating: sRating ? Number(sRating) : null,
-                          },
-                        ])
-                      }
-                    />
-                  ))}
-                  {moreSearchResults}
-                  {!search.trim() && (
-                    <p className="empty">{t("catalogEmpty")}</p>
-                  )}
-                </div>
+                {(() => {
+                  const hasSearchFilters =
+                    searchKind !== "all" ||
+                    Boolean(searchMinRating) ||
+                    searchSort !== "relevance";
+                  const filteredResults = results
+                    .filter((m) =>
+                      searchKind === "all" ? true : m.kind === searchKind,
+                    )
+                    .filter((m) =>
+                      searchMinRating
+                        ? Number(m.tmdbRating || 0) >= Number(searchMinRating)
+                        : true,
+                    );
+                  const orderedResults =
+                    searchSort === "rating"
+                      ? [...filteredResults].sort(
+                          (a, b) =>
+                            Number(b.tmdbRating || 0) -
+                            Number(a.tmdbRating || 0),
+                        )
+                      : searchSort === "newest"
+                        ? [...filteredResults].sort(
+                            (a, b) =>
+                              Number(b.year || 0) - Number(a.year || 0),
+                          )
+                        : filteredResults;
+                  const resetSearchFilters = () => {
+                    setSearchKind("all");
+                    setSearchMinRating("");
+                    setSearchSort("relevance");
+                  };
+                  const searchKindOptions = [
+                    {
+                      value: "all",
+                      label: w("All types", "ყველა ტიპი"),
+                      icon: "grid",
+                    },
+                    ...toKindOptions(kinds),
+                  ];
+                  const searchRatingOptions = [
+                    {
+                      value: "",
+                      label: w("Any rating", "ყველა რეიტინგი"),
+                      clear: Boolean(searchMinRating),
+                    },
+                    { value: "9", label: "9+", icon: "starFill" },
+                    { value: "8", label: "8+", icon: "starFill" },
+                    { value: "7", label: "7+", icon: "starFill" },
+                    { value: "6", label: "6+", icon: "starFill" },
+                    { value: "5", label: "5+", icon: "starFill" },
+                  ];
+                  const searchSortOptions = [
+                    {
+                      value: "relevance",
+                      label: w("Relevance", "რელევანტური"),
+                      icon: "search",
+                    },
+                    {
+                      value: "rating",
+                      label: w("Highest rated", "მაღალი რეიტინგი"),
+                      icon: "starFill",
+                    },
+                    {
+                      value: "newest",
+                      label: w("Newest first", "უახლესი"),
+                      icon: "spark",
+                    },
+                  ];
+                  return (
+                    <>
+                      <div
+                        className="f2 search-filters"
+                        hidden={search.trim().length < 2}
+                      >
+                        <NeonSelect
+                          variant="status"
+                          ariaLabel={w("Filter by type", "ტიპის ფილტრი")}
+                          value={searchKind}
+                          options={searchKindOptions}
+                          onChange={(next) => setSearchKind(next)}
+                        />
+                        <NeonSelect
+                          variant="rating"
+                          ariaLabel={w(
+                            "Minimum rating",
+                            "მინიმალური რეიტინგი",
+                          )}
+                          leadingIcon="starFill"
+                          placeholder={w("Any rating", "ყველა რეიტინგი")}
+                          value={searchMinRating}
+                          options={searchRatingOptions}
+                          onChange={(next) => setSearchMinRating(next)}
+                        />
+                        <NeonSelect
+                          variant="status"
+                          ariaLabel={w("Sort results", "სორტირება")}
+                          value={searchSort}
+                          options={searchSortOptions}
+                          onChange={(next) => setSearchSort(next)}
+                        />
+                        {hasSearchFilters && (
+                          <button
+                            type="button"
+                            className="search-filter-reset"
+                            onClick={resetSearchFilters}
+                          >
+                            <span>{w("Reset", "გასუფთავება")}</span>
+                            {results.length > 0 && (
+                              <em>
+                                {orderedResults.length}/{results.length}
+                              </em>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                      <div
+                        className="catalog-results"
+                        aria-live="polite"
+                        hidden={search.trim().length < 2}
+                      >
+                        {searchMessage && <p className="m">{searchMessage}</p>}
+                        {orderedResults.map((m) => (
+                          <Result
+                            key={`${m.media}:${m.tmdbId}`}
+                            item={m}
+                            onDetails={setDetailItem}
+                            kinds={kinds}
+                            words={w}
+                            have={items.some((i) => keyOf(i) === keyOf(m))}
+                            onAdd={(m) => {
+                              addItems([
+                                {
+                                  ...m,
+                                  status: "want",
+                                  rating: null,
+                                },
+                              ]);
+                              setToast(
+                                w(
+                                  "Added to your watchlist",
+                                  "დაემატა სანახავ სიას",
+                                ),
+                              );
+                            }}
+                          />
+                        ))}
+                        {!searchBusy &&
+                          results.length > 0 &&
+                          orderedResults.length === 0 && (
+                            <div className="search-filter-empty">
+                              <p>
+                                {w(
+                                  "No titles match your active filters on this page.",
+                                  "ამ ფილტრებით შედეგები ვერ მოიძებნა.",
+                                )}
+                              </p>
+                              <button
+                                type="button"
+                                className="search-filter-reset"
+                                onClick={resetSearchFilters}
+                              >
+                                {w("Clear filters", "ფილტრების გასუფთავება")}
+                              </button>
+                            </div>
+                          )}
+                        {moreSearchResults}
+                        {!search.trim() && (
+                          <p className="empty">{t("catalogEmpty")}</p>
+                        )}
+                      </div>
+                    </>
+                  );
+                })()}
               </section>
             ) : (
               <>
