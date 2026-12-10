@@ -476,8 +476,24 @@ html[data-theme="bright"] .app .top #q:focus {
 }
 
 .app .lang-flag {
-  font-size: 14px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.app .lang-flag-svg {
+  width: 20px;
+  height: 14px;
+  display: block;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="bright"] .app .lang-flag-svg {
+  box-shadow: 0 0 0 1px rgba(15, 32, 22, 0.14);
 }
 
 html[data-theme="bright"] .app .top #langBtn.lang-btn {
@@ -3559,8 +3575,9 @@ dialog *::-webkit-scrollbar,
     gap: 5px;
   }
 
-  .app .top #langBtn .lang-flag {
-    font-size: 15px;
+  .app .top #langBtn .lang-flag-svg {
+    width: 19px;
+    height: 13px;
   }
 
   .app .auth-area {

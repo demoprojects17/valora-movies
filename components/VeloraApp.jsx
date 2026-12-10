@@ -407,6 +407,60 @@ function Result({ item, kinds, have, onAdd, words, onDetails }) {
   );
 }
 
+function FlagIcon({ code }) {
+  if (code === "ka") {
+    return (
+      <svg
+        width="20"
+        height="14"
+        viewBox="0 0 30 20"
+        fill="none"
+        aria-hidden="true"
+        className="lang-flag-svg"
+      >
+        <rect width="30" height="20" rx="2.5" fill="#FFFFFF" />
+        <rect x="13" y="0" width="4" height="20" fill="#DA1F26" />
+        <rect x="0" y="8" width="30" height="4" fill="#DA1F26" />
+        <path
+          d="M5.7 2.2h1.6v1.2h1.2V5H7.3v1.2H5.7V5H4.5V3.4h1.2V2.2zm17 0h1.6v1.2h1.2V5h-1.2v1.2h-1.6V5h-1.2V3.4h1.2V2.2zm-17 11.6h1.6V15h1.2v1.6H7.3v1.2H5.7v-1.2H4.5V15h1.2v-1.2zm17 0h1.6V15h1.2v1.6h-1.2v1.2h-1.6v-1.2h-1.2V15h1.2v-1.2z"
+          fill="#DA1F26"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="20"
+      height="14"
+      viewBox="0 0 30 20"
+      fill="none"
+      aria-hidden="true"
+      className="lang-flag-svg"
+    >
+      <clipPath id="rateio-uk-flag">
+        <rect width="30" height="20" rx="2.5" />
+      </clipPath>
+      <g clipPath="url(#rateio-uk-flag)">
+        <rect width="30" height="20" fill="#012169" />
+        <path
+          d="M0 0L30 20M30 0L0 20"
+          stroke="#FFFFFF"
+          strokeWidth="4"
+        />
+        <path
+          d="M0 0L30 20M30 0L0 20"
+          stroke="#C8102E"
+          strokeWidth="1.8"
+        />
+        <rect x="12" y="0" width="6" height="20" fill="#FFFFFF" />
+        <rect x="0" y="7" width="30" height="6" fill="#FFFFFF" />
+        <rect x="13.2" y="0" width="3.6" height="20" fill="#C8102E" />
+        <rect x="0" y="8.2" width="30" height="3.6" fill="#C8102E" />
+      </g>
+    </svg>
+  );
+}
+
 export default function VeloraApp({ initialPage = "discover" }) {
   const router = useRouter();
   const discover = initialPage === "discover";
@@ -1222,7 +1276,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               }}
             >
               <span className="lang-flag" aria-hidden="true">
-                {lang === "ka" ? "🇬🇪" : "🇬🇧"}
+                <FlagIcon code={lang} />
               </span>
               <span>{lang === "ka" ? "GE" : "EN"}</span>
               <Icon name="chevronDown" size={13} />
