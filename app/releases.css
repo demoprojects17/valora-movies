@@ -626,8 +626,7 @@
   overflow-anchor: none;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: #275d41 #0b1911;
+  scrollbar-width: none;
   padding-bottom: 14px;
 }
 .r-carousel .r-card {
@@ -687,16 +686,13 @@
   -webkit-user-drag: none;
 }
 .r-carousel .r-row {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-width: none;
   scroll-padding-inline: 0;
 }
 .r-carousel .r-row::-webkit-scrollbar {
-  height: 6px;
-}
-.r-carousel .r-row::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 99px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 .r-scroll-button {
   width: 42px;
@@ -1607,7 +1603,7 @@ html[data-theme="bright"] .r-home .r-slide.active::before {
   color: var(--td-text);
   border-color: #45404c;
   border-radius: 20px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 .title-details::backdrop {
   background: #050507cc;
