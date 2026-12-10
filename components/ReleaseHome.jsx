@@ -374,15 +374,23 @@ export default function ReleaseHome({
                   className="r-hero-image"
                   src={featured.backdrop || featured.poster}
                   loading={
-                    startReady &&
-                    (index === slide ||
-                      index === wrapSlideIndex(slide + 1, features.length) ||
-                      index === wrapSlideIndex(slide - 1, features.length))
+                    index === slide ||
+                    index === wrapSlideIndex(slide + 1, features.length) ||
+                    index === wrapSlideIndex(slide - 1, features.length)
                       ? "eager"
                       : "lazy"
                   }
+                  fetchPriority={index === slide ? "high" : undefined}
                   decoding="async"
                   alt=""
+                  onError={(e) => {
+                    if (
+                      featured.poster &&
+                      e.currentTarget.src !== featured.poster
+                    ) {
+                      e.currentTarget.src = featured.poster;
+                    }
+                  }}
                   style={{ objectPosition: featured.position || "center 24%" }}
                 />
                 <div className="r-hero-shade" />

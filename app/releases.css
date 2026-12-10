@@ -9,11 +9,6 @@
   overflow: hidden;
   background: var(--panel);
 }
-.r-hero[data-ready="false"] .r-hero-track,
-.r-hero[data-ready="false"] .r-tabs,
-.r-hero[data-ready="false"] .r-hero-controls {
-  opacity: 0;
-}
 .r-hero-image {
   position: absolute;
   inset: 0;

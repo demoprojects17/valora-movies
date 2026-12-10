@@ -631,10 +631,6 @@ html[data-theme="bright"] .app .r-home .r-hero {
   gap: 7px;
 }
 
-.r-hero[data-ready="false"] .r-hero-indicators {
-  opacity: 0;
-}
-
 .r-hero-bar {
   width: 18px;
   height: 4px;
