@@ -559,6 +559,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [bStatus, setBStatus] = useState("want"),
     [bulkMessage, setBulkMessage] = useState("");
   const [email, setEmail] = useState(""),
+    [nickname, setNickname] = useState(""),
     [password, setPassword] = useState(""),
     [confirmPassword, setConfirmPassword] = useState(""),
     [edit, setEdit] = useState(null),
@@ -2042,6 +2043,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 e.preventDefault();
                 setLocalAuthError("");
                 const mode = authMode;
+                if (mode === "signup" && nickname.trim().length < 2) {
+                  setLocalAuthError(
+                    w(
+                      "Please enter a nickname (at least 2 characters).",
+                      "მიუთითე ნიქნეიმი (მინიმუმ 2 სიმბოლო).",
+                    ),
+                  );
+                  return;
+                }
                 if (
                   (mode === "signup" || mode === "update") &&
                   password !== confirmPassword
@@ -2051,14 +2061,42 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   );
                   return;
                 }
-                const result = await authenticate(mode, email.trim(), password);
+                const result = await authenticate(
+                  mode,
+                  email.trim(),
+                  password,
+                  nickname.trim(),
+                );
                 if (result && (mode === "signin" || mode === "signup" || mode === "update")) {
                   setConfirmPassword("");
+                  if (mode === "signup") setNickname("");
                   if (mode !== "signup") close();
                   if (mode === "update") setAuthMode("signin");
                 }
               }}
             >
+              {authMode === "signup" && (
+                <div id="authNicknameWrap" className="auth-field">
+                  <label htmlFor="authNickname" className="auth-label">
+                    {w("Nickname", "ნიქნეიმი")}
+                  </label>
+                  <input
+                    type="text"
+                    id="authNickname"
+                    className="auth-input"
+                    required
+                    minLength={2}
+                    maxLength={40}
+                    placeholder={w("Your nickname", "შენი ნიქნეიმი")}
+                    autoComplete="nickname"
+                    value={nickname}
+                    onChange={(e) => {
+                      setLocalAuthError("");
+                      setNickname(e.target.value);
+                    }}
+                  />
+                </div>
+              )}
               <div
                 id="authEmailWrap"
                 className="auth-field"
