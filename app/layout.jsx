@@ -18,7 +18,10 @@ export const metadata = {
     "RateIO — track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices. ფილმების, ანიმეების და სერიალების შეფასება და აღრიცხვა.",
   keywords: [
     "RateIO",
+    "RateIO movies tracker",
     "RateIO movies",
+    "RateIO anime tracker",
+    "RateIO series tracker",
     "movie tracker",
     "anime tracker",
     "series tracker",
@@ -79,12 +82,36 @@ export const viewport = {
 
 const SITE_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "RateIO",
-  alternateName: ["RateIO Movies", "RateIO Tracker"],
-  url: `${SITE_URL}/`,
-  description:
-    "Track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices.",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "RateIO",
+      alternateName: [
+        "RateIO Movies Tracker",
+        "RateIO Movies",
+        "RateIO Tracker",
+      ],
+      url: `${SITE_URL}/`,
+      description:
+        "RateIO movies tracker — track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices.",
+    },
+    {
+      "@type": "WebApplication",
+      name: "RateIO",
+      alternateName: "RateIO Movies Tracker",
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/rateio-logo.png`,
+      applicationCategory: "EntertainmentApplication",
+      operatingSystem: "Web",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description:
+        "Personal movies, anime, and TV series tracker with half-star ratings, watchlist, cloud sync, and AI taste recommendations.",
+    },
+  ],
 });
 
 export default function RootLayout({ children }) {
