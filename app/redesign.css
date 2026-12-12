@@ -1604,6 +1604,27 @@ html[data-theme="bright"] .app .settings-profile .c-watch-progress {
   transform: translateY(-1px);
 }
 
+/* Default Minimal Matte Cover Surface (when no custom cover photo is uploaded) */
+.app .p-cover .profile-art {
+  background: linear-gradient(180deg, #25272c 0%, #1a1c20 100%);
+}
+
+html[data-theme="night"] .app .p-cover:has(.profile-art):after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(18, 20, 23, 0.55) 100%);
+}
+
+html[data-theme="bright"] .app .p-cover .profile-art {
+  background: linear-gradient(180deg, #dde6e1 0%, #ebf1ee 100%);
+}
+
+html[data-theme="bright"] .app .p-cover:has(.profile-art):after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(214, 226, 219, 0.45) 100%);
+}
+
+html[data-theme="bright"] .app .p-cover:has(.profile-art) .p-cover-caption {
+  color: #42594d;
+}
+
 .app .stats.profile-stats,
 .app .settings-profile .c-hero + .profile-stats {
   display: grid;

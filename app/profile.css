@@ -339,7 +339,7 @@
 .profile-art {
   position: absolute;
   inset: 0;
-  background: url("/assets/cinema-atlas.png") 0 12%/200% auto no-repeat;
+  background: linear-gradient(180deg, #25272c 0%, #1b1d21 100%);
 }
 .profile-stats .stat {
   display: flex;
