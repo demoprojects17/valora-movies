@@ -140,7 +140,7 @@ export default function CabinetProfile({
           >
             <ProfileAvatar
               user={user}
-              fallback={name.charAt(0).toUpperCase()}
+              fallback={user ? name.charAt(0).toUpperCase() : "R"}
             />
           </button>
           <input

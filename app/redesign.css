@@ -1604,25 +1604,104 @@ html[data-theme="bright"] .app .settings-profile .c-watch-progress {
   transform: translateY(-1px);
 }
 
-/* Default Minimal Matte Cover Surface (when no custom cover photo is uploaded) */
-.app .p-cover .profile-art {
-  background: linear-gradient(180deg, #25272c 0%, #1a1c20 100%);
+/* Default Emerald Cover & Profile Card Surface (Dark + Light) */
+.app #profileDlg .p-cover {
+  border-color: rgba(92, 224, 139, 0.24);
+  background: #0a1b12;
 }
 
-html[data-theme="night"] .app .p-cover:has(.profile-art):after {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(18, 20, 23, 0.55) 100%);
+.app #profileDlg .p-cover .profile-art {
+  background:
+    radial-gradient(
+      68% 120% at 22% 0%,
+      rgba(92, 224, 139, 0.34) 0%,
+      rgba(22, 86, 50, 0.4) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      55% 110% at 88% 100%,
+      rgba(48, 176, 100, 0.22) 0%,
+      transparent 72%
+    ),
+    linear-gradient(135deg, #0d2c1c 0%, #091d13 55%, #07140d 100%);
 }
 
-html[data-theme="bright"] .app .p-cover .profile-art {
-  background: linear-gradient(180deg, #dde6e1 0%, #ebf1ee 100%);
+html[data-theme="night"] .app #profileDlg .p-cover:has(.profile-art):after {
+  background: linear-gradient(
+    180deg,
+    rgba(92, 224, 139, 0.04) 0%,
+    rgba(8, 22, 15, 0.56) 100%
+  );
 }
 
-html[data-theme="bright"] .app .p-cover:has(.profile-art):after {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(214, 226, 219, 0.45) 100%);
+.app #profileDlg:not(.settings-profile) .p-identity {
+  background: linear-gradient(180deg, #0c1d15 0%, #08130e 100%);
+  border-color: rgba(92, 224, 139, 0.24);
 }
 
-html[data-theme="bright"] .app .p-cover:has(.profile-art) .p-cover-caption {
-  color: #42594d;
+html[data-theme="night"] .app #profileDlg:not(.settings-profile) .p-avatar {
+  background: linear-gradient(145deg, #164b2e 0%, #0d2b1b 100%);
+  border: 1.5px solid rgba(92, 224, 139, 0.52);
+  color: #7ef2a8;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(92, 224, 139, 0.18);
+}
+
+html[data-theme="night"] .app #profileDlg:not(.settings-profile) .p-pill {
+  background: rgba(92, 224, 139, 0.1);
+  border-color: rgba(92, 224, 139, 0.3);
+  color: #b7f6ce;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover {
+  border-color: #b7dcc6;
+  background: #d8efe1;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover .profile-art {
+  background:
+    radial-gradient(
+      68% 120% at 22% 0%,
+      rgba(46, 188, 104, 0.28) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      52% 100% at 88% 100%,
+      rgba(34, 160, 88, 0.18) 0%,
+      transparent 70%
+    ),
+    linear-gradient(135deg, #ccecd9 0%, #dff4e7 55%, #c5e8d4 100%);
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover:has(.profile-art):after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(194, 228, 207, 0.42) 100%
+  );
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover:has(.profile-art) .p-cover-caption {
+  color: #1f5437;
+}
+
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-identity {
+  background: #f2faf5;
+  border-color: #b7dcc6;
+}
+
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-avatar {
+  background: linear-gradient(145deg, #1b7e48 0%, #125832 100%);
+  border: 1.5px solid #2ba461;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(21, 98, 55, 0.22);
+}
+
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-pill {
+  background: #e2f5e9;
+  border-color: #a8d9bc;
+  color: #14532d;
 }
 
 .app .stats.profile-stats,
