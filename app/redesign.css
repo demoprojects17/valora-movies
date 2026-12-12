@@ -1643,6 +1643,7 @@ html[data-theme="night"] .app #profileDlg:not(.settings-profile) .p-avatar {
   background: linear-gradient(145deg, #164b2e 0%, #0d2b1b 100%);
   border: 1.5px solid rgba(92, 224, 139, 0.52);
   color: #7ef2a8;
+  opacity: 1;
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 0 18px rgba(92, 224, 139, 0.18);
@@ -1695,6 +1696,7 @@ html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-avatar {
   background: linear-gradient(145deg, #1b7e48 0%, #125832 100%);
   border: 1.5px solid #2ba461;
   color: #ffffff;
+  opacity: 1;
   box-shadow: 0 8px 20px rgba(21, 98, 55, 0.22);
 }
 
