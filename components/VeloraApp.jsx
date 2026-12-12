@@ -536,6 +536,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [modal, setModal] = useState(null),
     [showPassword, setShowPassword] = useState(false),
     [showConfirmPassword, setShowConfirmPassword] = useState(false),
+    [acceptedTerms, setAcceptedTerms] = useState(false),
+    [legalOpen, setLegalOpen] = useState(false),
     [localAuthError, setLocalAuthError] = useState("");
   const [search, setSearch] = useState(""),
     [results, setResults] = useState([]),
@@ -2061,6 +2063,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   );
                   return;
                 }
+                if (mode === "signup" && !acceptedTerms) {
+                  setLocalAuthError(
+                    w(
+                      "Please agree to the Terms of Service and Privacy Policy.",
+                      "გთხოვ დაეთანხმო სამომხმარებლო შეთანხმებასა და კონფიდენციალურობის პოლიტიკას.",
+                    ),
+                  );
+                  return;
+                }
                 const result = await authenticate(
                   mode,
                   email.trim(),
@@ -2069,7 +2080,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 );
                 if (result && (mode === "signin" || mode === "signup" || mode === "update")) {
                   setConfirmPassword("");
-                  if (mode === "signup") setNickname("");
+                  if (mode === "signup") {
+                    setNickname("");
+                    setAcceptedTerms(false);
+                  }
                   if (mode !== "signup") close();
                   if (mode === "update") setAuthMode("signin");
                 }
@@ -2223,6 +2237,49 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   </div>
                 </div>
               )}
+              {authMode === "signup" && (
+                <label className="auth-consent" htmlFor="authTermsCheck">
+                  <input
+                    type="checkbox"
+                    id="authTermsCheck"
+                    className="auth-consent-input"
+                    checked={acceptedTerms}
+                    aria-required="true"
+                    onChange={(e) => {
+                      setLocalAuthError("");
+                      setAcceptedTerms(e.target.checked);
+                    }}
+                  />
+                  <span className="auth-consent-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                      <path
+                        d="M2.6 7.3 5.5 10.2 11.4 3.8"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="auth-consent-text">
+                    {w("I agree to the ", "ვეთანხმები ")}
+                    <a
+                      href="#terms"
+                      className="auth-consent-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setLegalOpen(true);
+                      }}
+                    >
+                      {w(
+                        "Terms of Service and Privacy Policy",
+                        "სამომხმარებლო შეთანხმებასა და კონფიდენციალურობის პოლიტიკას",
+                      )}
+                    </a>
+                  </span>
+                </label>
+              )}
               <div
                 id="authAlert"
                 role="status"
@@ -2241,14 +2298,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
               >
                 {authBusy ? w("Processing…", "მუშავდება…") : authSubmit}
               </button>
-              {authMode === "signup" && (
-                <p className="auth-legal">
-                  {w(
-                    "By signing up, you agree to our Terms and Privacy Policy.",
-                    "რეგისტრაციით ეთანხმები ჩვენს წესებსა და კონფიდენციალურობის პოლიტიკას.",
-                  )}
-                </p>
-              )}
             </form>
             <div className="auth-footer">
               <span id="authToggleHint">
@@ -2264,6 +2313,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 className="auth-toggle-link"
                 onClick={() => {
                   setLocalAuthError("");
+                  setAcceptedTerms(false);
+                  setLegalOpen(false);
                   setAuthMode(authMode === "signin" ? "signup" : "signin");
                 }}
               >
@@ -2273,6 +2324,70 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </button>
             </div>
           </div>
+          {legalOpen && (
+            <div
+              className="auth-legal-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="authLegalTitle"
+              onClick={() => setLegalOpen(false)}
+            >
+              <div
+                className="auth-legal-sheet"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="auth-legal-head">
+                  <h4 id="authLegalTitle">
+                    {w(
+                      "Terms of Service & Privacy Policy",
+                      "სამომხმარებლო შეთანხმება და კონფიდენციალურობის პოლიტიკა",
+                    )}
+                  </h4>
+                  <button
+                    type="button"
+                    className="auth-legal-close"
+                    aria-label={w("Close", "დახურვა")}
+                    onClick={() => setLegalOpen(false)}
+                  >
+                    <Icon name="close" size={16} />
+                  </button>
+                </div>
+                <div className="auth-legal-body">
+                  <h5>
+                    {w("1. Terms of Service", "1. სამომხმარებლო შეთანხმება")}
+                  </h5>
+                  <p>
+                    {w(
+                      "RateIO lets you track, rate and organize movies, series and anime in your personal library. You are responsible for keeping your account credentials secure and using the platform respectfully.",
+                      "RateIO გაძლევს საშუალებას შეინახო, შეაფასო და დაალაგო ფილმები, სერიალები და ანიმეები შენს პირად კაბინეტში. შენ პასუხისმგებელი ხარ შენი ანგარიშის უსაფრთხოებაზე და პლატფორმის კეთილსინდისიერ გამოყენებაზე.",
+                    )}
+                  </p>
+                  <h5>
+                    {w("2. Privacy Policy", "2. კონფიდენციალურობის პოლიტიკა")}
+                  </h5>
+                  <p>
+                    {w(
+                      "We store only the information needed to sync your account and watchlist (email, nickname, ratings and saved titles). We never sell your personal data to third parties, and you can update or delete your profile data at any time.",
+                      "ჩვენ ვინახავთ მხოლოდ იმ მონაცემებს, რაც საჭიროა შენი ანგარიშისა და კოლექციის სინქრონიზაციისთვის (ელფოსტა, ნიქნეიმი, შეფასებები და შენახული ფილმები). შენი პირადი მონაცემები არასოდეს იყიდება მესამე პირებზე და ნებისმიერ დროს შეგიძლია მათი შეცვლა ან წაშლა.",
+                    )}
+                  </p>
+                </div>
+                <div className="auth-legal-actions">
+                  <button
+                    type="button"
+                    className="auth-submit"
+                    onClick={() => {
+                      setLocalAuthError("");
+                      setAcceptedTerms(true);
+                      setLegalOpen(false);
+                    }}
+                  >
+                    {w("Agree & Close", "ვეთანხმები და დახურვა")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </Dialog>
       <Dialog
