@@ -5,10 +5,54 @@ import "./mobile.css";
 import "./themes.css";
 import "./redesign.css";
 
+const SITE_URL = "https://rateio.demurigegia0.workers.dev";
+
 export const metadata = {
-  title: "RateIO — Movies & Series Tracker",
+  metadataBase: new URL(SITE_URL),
+  applicationName: "RateIO",
+  title: {
+    default: "RateIO — Movies, Anime & Series Tracker",
+    template: "%s · RateIO",
+  },
   description:
-    "Movies, anime and series in one library, saved and synced across all your devices.",
+    "RateIO — track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices. ფილმების, ანიმეების და სერიალების შეფასება და აღრიცხვა.",
+  keywords: [
+    "RateIO",
+    "RateIO movies",
+    "movie tracker",
+    "anime tracker",
+    "series tracker",
+    "watchlist",
+    "ფილმების ტრეკერი",
+    "ანიმე",
+    "სერიალები",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "RateIO",
+    title: "RateIO — Movies, Anime & Series Tracker",
+    description:
+      "Track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices.",
+    images: [
+      {
+        url: "/rateio-logo.png",
+        width: 512,
+        height: 512,
+        alt: "RateIO",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "RateIO — Movies, Anime & Series Tracker",
+    description:
+      "Track, rate, and discover movies, anime, and TV series in one library.",
+    images: ["/rateio-logo.png"],
+  },
   manifest: "/manifest.json",
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   appleWebApp: {
@@ -16,7 +60,14 @@ export const metadata = {
     title: "RateIO",
     statusBarStyle: "black-translucent",
   },
-  robots: { index: false, follow: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 
 export const viewport = {
@@ -26,6 +77,16 @@ export const viewport = {
   themeColor: "#06100c",
 };
 
+const SITE_SCHEMA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "RateIO",
+  alternateName: ["RateIO Movies", "RateIO Tracker"],
+  url: `${SITE_URL}/`,
+  description:
+    "Track, rate, and discover movies, anime, and TV series in one personal library synced across all your devices.",
+});
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ka" data-theme="night" suppressHydrationWarning>
@@ -33,6 +94,10 @@ export default function RootLayout({ children }) {
         <meta
           name="google-site-verification"
           content="FLrOYg2SFc95ah-k_TIipKV1AxxjRaGtJ2WzXtymR9I"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: SITE_SCHEMA }}
         />
         <script
           dangerouslySetInnerHTML={{
