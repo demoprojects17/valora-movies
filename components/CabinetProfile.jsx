@@ -5,7 +5,7 @@ import SettingsOverview from "./SettingsOverview";
 import MonthlyWrappedBanner from "./MonthlyWrapped";
 import ProfileAvatar from "./ProfileAvatar";
 import AvatarCropper from "./AvatarCropper";
-import { normalizeAvatar } from "../lib/avatar";
+import { normalizeAvatar, upgradeAvatarUrl } from "../lib/avatar";
 import {
   AVATAR_FRAMES,
   PREMIUM_ART_FRAMES,
@@ -1302,23 +1302,26 @@ export default function CabinetProfile({
           }}
         >
           <div className="p-lightbox-card" tabIndex={-1}>
-            <div className="p-lightbox-head">
-              <strong>{name}</strong>
-              <button
-                type="button"
-                className="p-custom-icon-btn"
-                aria-label={w("Close", "დახურვა")}
-                onClick={() => setPhotoPreviewOpen(false)}
-              >
-                <Icon name="close" size={16} />
-              </button>
-            </div>
+            <button
+              type="button"
+              className="p-custom-icon-btn p-lightbox-close"
+              aria-label={w("Close", "დახურვა")}
+              onClick={() => setPhotoPreviewOpen(false)}
+            >
+              <Icon name="close" size={16} />
+            </button>
             <div className="p-lightbox-stage">
               {user?.user_metadata?.avatar_url ? (
                 <img
-                  src={user.user_metadata.avatar_url}
+                  src={upgradeAvatarUrl(user.user_metadata.avatar_url, 1024)}
                   alt={name}
                   className="p-lightbox-img"
+                  onError={(e) => {
+                    const fallbackUrl = user.user_metadata.avatar_url;
+                    if (e.currentTarget.src !== fallbackUrl) {
+                      e.currentTarget.src = fallbackUrl;
+                    }
+                  }}
                 />
               ) : (
                 <div className="p-lightbox-empty">

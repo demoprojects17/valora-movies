@@ -139,3 +139,16 @@ test("cover crop keeps selected banner area in bounds when dragging and zooming"
   assert.ok(Math.abs(crop.width / crop.height - 6) < 1e-10);
   assert.throws(() => getCoverCrop(4000, 2000, 1, 0, 0, 0, 100));
 });
+
+test("upgradeAvatarUrl upgrades low-res Google OAuth avatars to HD while preserving other URLs", async () => {
+  const { upgradeAvatarUrl } = await import("../lib/avatar.js");
+  assert.equal(
+    upgradeAvatarUrl("https://lh3.googleusercontent.com/a/ACg8ocTest=s96-c", 1024),
+    "https://lh3.googleusercontent.com/a/ACg8ocTest=s1024-c",
+  );
+  assert.equal(
+    upgradeAvatarUrl("https://kychahlyhrqvzquxpolz.supabase.co/storage/v1/object/public/avatars/u/1.jpg", 1024),
+    "https://kychahlyhrqvzquxpolz.supabase.co/storage/v1/object/public/avatars/u/1.jpg",
+  );
+  assert.equal(upgradeAvatarUrl("", 1024), "");
+});
