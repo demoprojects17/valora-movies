@@ -7,6 +7,8 @@ import AvatarCropper from "./AvatarCropper";
 import { normalizeAvatar } from "../lib/avatar";
 import {
   AVATAR_FRAMES,
+  PREMIUM_ART_FRAMES,
+  getAvatarFrameMeta,
   readStoredAvatarFrame,
   writeLocalAvatarFrame,
 } from "../lib/avatarFrames";
@@ -81,8 +83,11 @@ export default function CabinetProfile({
   const [draftFrame, setDraftFrame] = useState("none");
   const [frameBusy, setFrameBusy] = useState(false);
   useEffect(() => {
-    setAvatarFrame(readStoredAvatarFrame(user));
-  }, [user?.id, user?.user_metadata?.avatar_frame]);
+    setAvatarFrame(readStoredAvatarFrame(user, isPremium));
+  }, [user?.id, user?.user_metadata?.avatar_frame, isPremium]);
+  const activeFrameMeta = getAvatarFrameMeta(avatarFrame);
+  const draftFrameMeta = getAvatarFrameMeta(draftFrame);
+  const draftLocked = Boolean(draftFrameMeta?.premium && !isPremium);
   useEffect(() => setCoverCrop(null), [user?.id]);
   useEffect(() => setCropFile(null), [user?.id]);
   useEffect(() => {
@@ -145,16 +150,16 @@ export default function CabinetProfile({
       {showSettings && <span className="c-eyebrow">{w("Your personal movie journal", "შენი პირადი კინოჟურნალი")}</span>}
       <div className="p-identity">
         <div
-          className={`profile-photo-control${isPremium ? " is-premium" : ""}`}
+          className={`profile-photo-control${isPremium ? " is-premium" : ""}${activeFrameMeta?.image ? " has-art-frame" : ""}`}
         >
-          {isPremium && (
+          {isPremium && !activeFrameMeta?.image && (
             <span className="p-avatar-crown" aria-hidden="true">
               <Icon name="crownFill" size={22} />
             </span>
           )}
           <button
             type="button"
-            className={`p-avatar${avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+            className={`p-avatar${activeFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
             disabled={photoBusy}
             aria-label={w("Edit profile", "პროფილის შეცვლა")}
             onClick={() => {
@@ -162,10 +167,20 @@ export default function CabinetProfile({
               setProfileSheet("menu");
             }}
           >
-            <ProfileAvatar
-              user={user}
-              fallback={user ? name.charAt(0).toUpperCase() : "R"}
-            />
+            <span className="p-avatar-inner">
+              <ProfileAvatar
+                user={user}
+                fallback={user ? name.charAt(0).toUpperCase() : "R"}
+              />
+            </span>
+            {activeFrameMeta?.image && (
+              <img
+                className="avatar-art-frame"
+                src={activeFrameMeta.image}
+                alt=""
+                aria-hidden="true"
+              />
+            )}
           </button>
           <input
             ref={photoInput}
@@ -872,64 +887,137 @@ export default function CabinetProfile({
               <div className="p-frame-picker">
                 <div className="p-frame-preview-box">
                   <div
-                    className={`p-frame-preview-wrap${isPremium ? " is-premium" : ""}`}
+                    className={`p-frame-preview-wrap${isPremium ? " is-premium" : ""}${draftFrameMeta?.image ? " has-art-frame" : ""}`}
                   >
-                    {isPremium && (
+                    {isPremium && !draftFrameMeta?.image && (
                       <span className="p-avatar-crown" aria-hidden="true">
                         <Icon name="crownFill" size={22} />
                       </span>
                     )}
                     <div
-                      className={`p-avatar p-frame-preview-avatar${draftFrame !== "none" ? ` avatar-frame-${draftFrame}` : ""}`}
+                      className={`p-avatar p-frame-preview-avatar${draftFrameMeta?.image ? " is-art-frame" : draftFrame !== "none" ? ` avatar-frame-${draftFrame}` : ""}`}
                     >
-                      <ProfileAvatar
-                        user={user}
-                        fallback={user ? name.charAt(0).toUpperCase() : "R"}
-                      />
+                      <span className="p-avatar-inner">
+                        <ProfileAvatar
+                          user={user}
+                          fallback={user ? name.charAt(0).toUpperCase() : "R"}
+                        />
+                      </span>
+                      {draftFrameMeta?.image && (
+                        <img
+                          className="avatar-art-frame"
+                          src={draftFrameMeta.image}
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      )}
                     </div>
                   </div>
-                  <span className="p-frame-preview-label">
-                    {w(
-                      AVATAR_FRAMES.find((f) => f.id === draftFrame)?.en ||
-                        "No frame",
-                      AVATAR_FRAMES.find((f) => f.id === draftFrame)?.ka ||
-                        "ჩარჩოს გარეშე",
+                  <div className="p-frame-preview-meta">
+                    <span className="p-frame-preview-label">
+                      {w(draftFrameMeta.en, draftFrameMeta.ka)}
+                    </span>
+                    {draftFrameMeta?.premium && (
+                      <span className="p-frame-prem-tag">
+                        <Icon name="crownFill" size={11} />
+                        Premium
+                      </span>
                     )}
-                  </span>
+                  </div>
                 </div>
 
-                <div
-                  className="p-frame-grid"
-                  role="radiogroup"
-                  aria-label={w("Avatar frames", "ავატარის ჩარჩოები")}
-                >
-                  {AVATAR_FRAMES.map((frame) => {
-                    const active = draftFrame === frame.id;
-                    return (
-                      <button
-                        key={frame.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        className={`p-frame-item${active ? " active" : ""}`}
-                        onClick={() => setDraftFrame(frame.id)}
-                      >
-                        <span
-                          className={`p-frame-swatch${frame.id !== "none" ? ` avatar-frame-${frame.id}` : ""}`}
+                <div className="p-frame-sections">
+                  <div className="p-frame-sec-head">
+                    <span>{w("Color frames", "ფერადი ჩარჩოები")}</span>
+                  </div>
+                  <div
+                    className="p-frame-grid"
+                    role="radiogroup"
+                    aria-label={w("Color avatar frames", "ფერადი ჩარჩოები")}
+                  >
+                    {AVATAR_FRAMES.map((frame) => {
+                      const active = draftFrame === frame.id;
+                      return (
+                        <button
+                          key={frame.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          className={`p-frame-item${active ? " active" : ""}`}
+                          onClick={() => setDraftFrame(frame.id)}
                         >
-                          {user ? name.charAt(0).toUpperCase() : "R"}
-                        </span>
-                        <span className="p-frame-name">
-                          {w(frame.en, frame.ka)}
-                        </span>
-                        {active && (
-                          <span className="p-frame-check" aria-hidden="true">
-                            <Icon name="check" size={12} />
+                          <span
+                            className={`p-frame-swatch${frame.id !== "none" ? ` avatar-frame-${frame.id}` : ""}`}
+                          >
+                            {user ? name.charAt(0).toUpperCase() : "R"}
                           </span>
-                        )}
-                      </button>
-                    );
-                  })}
+                          <span className="p-frame-name">
+                            {w(frame.en, frame.ka)}
+                          </span>
+                          {active && (
+                            <span className="p-frame-check" aria-hidden="true">
+                              <Icon name="check" size={12} />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="p-frame-sec-head is-premium">
+                    <Icon name="crownFill" size={13} />
+                    <span>
+                      {w("Premium frames", "Premium ჩარჩოები")}
+                    </span>
+                    {!isPremium && (
+                      <span className="p-frame-lock-hint">
+                        {w("Premium only", "მხოლოდ Premium")}
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className="p-frame-grid p-frame-grid-art"
+                    role="radiogroup"
+                    aria-label={w("Premium avatar frames", "Premium ჩარჩოები")}
+                  >
+                    {PREMIUM_ART_FRAMES.map((frame) => {
+                      const active = draftFrame === frame.id;
+                      return (
+                        <button
+                          key={frame.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          className={`p-frame-item p-frame-item-art${active ? " active" : ""}${!isPremium ? " is-locked" : ""}`}
+                          onClick={() => setDraftFrame(frame.id)}
+                        >
+                          <span className="p-frame-art-swatch">
+                            <span className="p-frame-art-core">
+                              {user ? name.charAt(0).toUpperCase() : "R"}
+                            </span>
+                            <img
+                              className="avatar-art-frame"
+                              src={frame.image}
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="p-frame-name">
+                            {w(frame.en, frame.ka)}
+                          </span>
+                          {!isPremium ? (
+                            <span className="p-frame-lock" aria-hidden="true">
+                              <Icon name="lock" size={10} />
+                            </span>
+                          ) : active ? (
+                            <span className="p-frame-check" aria-hidden="true">
+                              <Icon name="check" size={12} />
+                            </span>
+                          ) : null}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="p-custom-actions">
@@ -941,31 +1029,47 @@ export default function CabinetProfile({
                   >
                     {w("Cancel", "გაუქმება")}
                   </button>
-                  <button
-                    type="button"
-                    className="pe-save"
-                    disabled={frameBusy}
-                    onClick={async () => {
-                      setFrameBusy(true);
-                      try {
-                        const saved = updateAvatarFrame
-                          ? await updateAvatarFrame(draftFrame)
-                          : writeLocalAvatarFrame(draftFrame);
-                        setAvatarFrame(saved);
+                  {draftLocked ? (
+                    <button
+                      type="button"
+                      className="pe-save"
+                      onClick={() => {
                         setProfileSheet(null);
-                      } catch {
-                        const saved = writeLocalAvatarFrame(draftFrame);
-                        setAvatarFrame(saved);
-                        setProfileSheet(null);
-                      } finally {
-                        setFrameBusy(false);
-                      }
-                    }}
-                  >
-                    {frameBusy
-                      ? w("Saving…", "ინახება…")
-                      : w("Save frame", "ჩარჩოს შენახვა")}
-                  </button>
+                        onOpenPremium?.();
+                      }}
+                    >
+                      <Icon name="crownFill" size={14} />
+                      <span>
+                        {w("Unlock with Premium", "გახსენი Premium-ით")}
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="pe-save"
+                      disabled={frameBusy}
+                      onClick={async () => {
+                        setFrameBusy(true);
+                        try {
+                          const saved = updateAvatarFrame
+                            ? await updateAvatarFrame(draftFrame)
+                            : writeLocalAvatarFrame(draftFrame);
+                          setAvatarFrame(saved);
+                          setProfileSheet(null);
+                        } catch {
+                          const saved = writeLocalAvatarFrame(draftFrame);
+                          setAvatarFrame(saved);
+                          setProfileSheet(null);
+                        } finally {
+                          setFrameBusy(false);
+                        }
+                      }}
+                    >
+                      {frameBusy
+                        ? w("Saving…", "ინახება…")
+                        : w("Save frame", "ჩარჩოს შენახვა")}
+                    </button>
+                  )}
                 </div>
               </div>
             )}

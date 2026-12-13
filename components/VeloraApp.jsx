@@ -13,7 +13,10 @@ import AdSlot from "./AdSlot";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
 import { isPremiumUser } from "../lib/premium.js";
-import { readStoredAvatarFrame } from "../lib/avatarFrames.js";
+import {
+  getAvatarFrameMeta,
+  readStoredAvatarFrame,
+} from "../lib/avatarFrames.js";
 import {
   searchTitlesPage,
   fetchTrailer,
@@ -917,13 +920,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
   }
   const isPremium = isPremiumUser(user);
   useEffect(() => {
-    setAvatarFrame(readStoredAvatarFrame(user));
+    setAvatarFrame(readStoredAvatarFrame(user, isPremium));
     const onFrame = (ev) => {
       if (typeof ev?.detail === "string") setAvatarFrame(ev.detail);
     };
     window.addEventListener("rateio-frame-change", onFrame);
     return () => window.removeEventListener("rateio-frame-change", onFrame);
-  }, [user?.id, user?.user_metadata?.avatar_frame]);
+  }, [user?.id, user?.user_metadata?.avatar_frame, isPremium]);
+  const headerFrameMeta = getAvatarFrameMeta(avatarFrame);
   useEffect(() => {
     if (!discover || typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -1319,18 +1323,28 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   title={t("cabinet")}
                   onClick={() => router.push("/cabinet")}
                 >
-                  {isPremium && (
+                  {isPremium && !headerFrameMeta?.image && (
                     <span className="avatar-premium-crown" aria-hidden="true">
                       <Icon name="crownFill" size={16} />
                     </span>
                   )}
                   <span
-                    className={`auth-avatar${avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                    className={`auth-avatar${headerFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
                   >
-                    <ProfileAvatar
-                      user={user}
-                      fallback={(user.email || "U")[0]}
-                    />
+                    <span className="auth-avatar-inner">
+                      <ProfileAvatar
+                        user={user}
+                        fallback={(user.email || "U")[0]}
+                      />
+                    </span>
+                    {headerFrameMeta?.image && (
+                      <img
+                        className="avatar-art-frame"
+                        src={headerFrameMeta.image}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    )}
                   </span>
                 </button>
               ) : (
