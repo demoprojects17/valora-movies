@@ -5,6 +5,11 @@ import SettingsOverview from "./SettingsOverview";
 import ProfileAvatar from "./ProfileAvatar";
 import AvatarCropper from "./AvatarCropper";
 import { normalizeAvatar } from "../lib/avatar";
+import {
+  AVATAR_FRAMES,
+  readStoredAvatarFrame,
+  writeLocalAvatarFrame,
+} from "../lib/avatarFrames";
 import { upgradeTmdbImage } from "../lib/media";
 import { isAdminUser } from "../lib/admin";
 
@@ -21,6 +26,7 @@ export default function CabinetProfile({
   syncLabel,
   sync,
   updateProfile,
+  updateAvatarFrame,
   uploadAvatar,
   uploadCover,
   onLogout,
@@ -62,6 +68,7 @@ export default function CabinetProfile({
     setEdit(true);
   };
   const editDialog = useRef(null);
+  const customDialog = useRef(null);
   const photoInput = useRef(null);
   const coverInput = useRef(null);
   const [coverBusy, setCoverBusy] = useState(false);
@@ -69,6 +76,13 @@ export default function CabinetProfile({
   const [photoError, setPhotoError] = useState("");
   const [cropFile, setCropFile] = useState(null);
   const [coverCrop, setCoverCrop] = useState(null);
+  const [avatarFrame, setAvatarFrame] = useState("none");
+  const [profileSheet, setProfileSheet] = useState(null);
+  const [draftFrame, setDraftFrame] = useState("none");
+  const [frameBusy, setFrameBusy] = useState(false);
+  useEffect(() => {
+    setAvatarFrame(readStoredAvatarFrame(user));
+  }, [user?.id, user?.user_metadata?.avatar_frame]);
   useEffect(() => setCoverCrop(null), [user?.id]);
   useEffect(() => setCropFile(null), [user?.id]);
   useEffect(() => {
@@ -77,6 +91,14 @@ export default function CabinetProfile({
       editDialog.current.querySelector("input")?.focus();
     }
   }, [edit]);
+  useEffect(() => {
+    const dlg = customDialog.current;
+    if (profileSheet && dlg && !dlg.open) {
+      dlg.showModal();
+    } else if (!profileSheet && dlg?.open) {
+      dlg.close();
+    }
+  }, [profileSheet]);
   const rated = items.filter((i) => i.rating);
   const average = rated.length
     ? (rated.reduce((n, i) => n + Number(i.rating), 0) / rated.length).toFixed(
@@ -133,10 +155,13 @@ export default function CabinetProfile({
           )}
           <button
             type="button"
-            className="p-avatar"
-            disabled={!user || photoBusy}
-            aria-label={w("Change profile photo", "პროფილის ფოტოს შეცვლა")}
-            onClick={() => photoInput.current?.click()}
+            className={`p-avatar${avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+            disabled={photoBusy}
+            aria-label={w("Edit profile", "პროფილის შეცვლა")}
+            onClick={() => {
+              setDraftFrame(avatarFrame);
+              setProfileSheet("menu");
+            }}
           >
             <ProfileAvatar
               user={user}
@@ -194,10 +219,17 @@ export default function CabinetProfile({
               ` · ${w("Member since", "წევრი")} ${new Date(user.created_at).getFullYear()}`}
           </p>
         </div>
-        <div className="p-badge">
-          <Icon name="check" size={13} />
-          {w("Personal collection", "პირადი კოლექცია")}
-        </div>
+        <button
+          type="button"
+          className="p-badge p-profile-edit-btn"
+          onClick={() => {
+            setDraftFrame(avatarFrame);
+            setProfileSheet("menu");
+          }}
+        >
+          <Icon name="pencil" size={13} />
+          {w("Edit profile", "პროფილის შეცვლა")}
+        </button>
       </div>
       {showSettings && <><p className="c-hero-intro">{w("Good stories stay with you. Keep them all in one place.", "კარგი ისტორიები გრჩება. შეინახე ყველა მათგანი ერთ სივრცეში.")}</p><button className="c-edit" onClick={openEditProfile}><Icon name="settings" size={15}/>{w("Edit profile", "პროფილის რედაქტირება")}</button><span className="c-member-since">RATEIO · {user?.created_at ? new Date(user.created_at).getFullYear() : w("LOCAL COLLECTION", "ადგილობრივი კოლექცია")}</span></>}
       </div>{showSettings && <div className="c-hero-art" aria-hidden="true">{["/assets/releases/resident-evil.jpg", "https://image.tmdb.org/t/p/original/iISM36voS1E8gX9BM0DVK0kgi3E.jpg", "https://image.tmdb.org/t/p/original/kVp4PsyB8V839mGQjkn6kevBwKV.jpg"].map((poster, index) => <div key={poster} className={`c-poster c-poster-${["one","two","three"][index]}`}><img src={poster} alt=""/></div>)}</div>}</div>
@@ -715,6 +747,217 @@ export default function CabinetProfile({
               </button>
             </div>
           </form>
+        </dialog>
+      )}
+      {profileSheet && (
+        <dialog
+          ref={customDialog}
+          className="p-custom-dlg"
+          aria-labelledby="pCustomTitle"
+          onCancel={(e) => {
+            e.preventDefault();
+            setProfileSheet(null);
+          }}
+          onClick={(e) => {
+            if (e.target === customDialog.current) setProfileSheet(null);
+          }}
+        >
+          <div className="p-custom-card">
+            <div className="p-custom-head">
+              <div className="p-custom-title-row">
+                {profileSheet === "frames" && (
+                  <button
+                    type="button"
+                    className="p-custom-icon-btn"
+                    aria-label={w("Back", "უკან")}
+                    onClick={() => setProfileSheet("menu")}
+                  >
+                    <Icon name="chevronLeft" size={16} />
+                  </button>
+                )}
+                <div>
+                  <h3 id="pCustomTitle">
+                    {profileSheet === "frames"
+                      ? w("Choose avatar frame", "ჩარჩოს დაყენება")
+                      : w("Edit profile", "პროფილის შეცვლა")}
+                  </h3>
+                  <p>
+                    {profileSheet === "frames"
+                      ? w(
+                          "Pick a frame that highlights your avatar",
+                          "აირჩიე ჩარჩო, რომელიც შენს ავატარს გამოარჩევს",
+                        )
+                      : w(
+                          "Customize your photo or set a standout frame",
+                          "შეცვალე ფოტო ან დააყენე გამორჩეული ჩარჩო",
+                        )}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="p-custom-icon-btn"
+                aria-label={w("Close", "დახურვა")}
+                onClick={() => setProfileSheet(null)}
+              >
+                <Icon name="close" size={16} />
+              </button>
+            </div>
+
+            {profileSheet === "menu" ? (
+              <div className="p-custom-options">
+                <button
+                  type="button"
+                  className="p-custom-option"
+                  disabled={photoBusy}
+                  onClick={() => {
+                    setProfileSheet(null);
+                    if (!user) {
+                      onSignIn();
+                      return;
+                    }
+                    setTimeout(() => photoInput.current?.click(), 0);
+                  }}
+                >
+                  <span className="p-custom-opt-ico">
+                    <Icon name="pencil" size={20} />
+                  </span>
+                  <span className="p-custom-opt-copy">
+                    <strong>{w("Change photo", "ფოტოს შეცვლა")}</strong>
+                    <span>
+                      {w(
+                        "Upload and crop your profile photo",
+                        "ატვირთე და მოჭერი პროფილის ფოტო",
+                      )}
+                    </span>
+                  </span>
+                  <Icon name="arrow" size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="p-custom-option"
+                  onClick={() => {
+                    setDraftFrame(avatarFrame);
+                    setProfileSheet("frames");
+                  }}
+                >
+                  <span className="p-custom-opt-ico">
+                    <Icon name="sparkles" size={20} />
+                  </span>
+                  <span className="p-custom-opt-copy">
+                    <strong>{w("Set frame", "ჩარჩოს დაყენება")}</strong>
+                    <span>
+                      {w(
+                        "Choose an animated emerald, gold or neon frame",
+                        "აირჩიე ზურმუხტის, ოქროს ან ნეონის ჩარჩო",
+                      )}
+                    </span>
+                  </span>
+                  <Icon name="arrow" size={15} />
+                </button>
+              </div>
+            ) : (
+              <div className="p-frame-picker">
+                <div className="p-frame-preview-box">
+                  <div
+                    className={`p-frame-preview-wrap${isPremium ? " is-premium" : ""}`}
+                  >
+                    {isPremium && (
+                      <span className="p-avatar-crown" aria-hidden="true">
+                        <Icon name="crownFill" size={22} />
+                      </span>
+                    )}
+                    <div
+                      className={`p-avatar p-frame-preview-avatar${draftFrame !== "none" ? ` avatar-frame-${draftFrame}` : ""}`}
+                    >
+                      <ProfileAvatar
+                        user={user}
+                        fallback={user ? name.charAt(0).toUpperCase() : "R"}
+                      />
+                    </div>
+                  </div>
+                  <span className="p-frame-preview-label">
+                    {w(
+                      AVATAR_FRAMES.find((f) => f.id === draftFrame)?.en ||
+                        "No frame",
+                      AVATAR_FRAMES.find((f) => f.id === draftFrame)?.ka ||
+                        "ჩარჩოს გარეშე",
+                    )}
+                  </span>
+                </div>
+
+                <div
+                  className="p-frame-grid"
+                  role="radiogroup"
+                  aria-label={w("Avatar frames", "ავატარის ჩარჩოები")}
+                >
+                  {AVATAR_FRAMES.map((frame) => {
+                    const active = draftFrame === frame.id;
+                    return (
+                      <button
+                        key={frame.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        className={`p-frame-item${active ? " active" : ""}`}
+                        onClick={() => setDraftFrame(frame.id)}
+                      >
+                        <span
+                          className={`p-frame-swatch${frame.id !== "none" ? ` avatar-frame-${frame.id}` : ""}`}
+                        >
+                          {user ? name.charAt(0).toUpperCase() : "R"}
+                        </span>
+                        <span className="p-frame-name">
+                          {w(frame.en, frame.ka)}
+                        </span>
+                        {active && (
+                          <span className="p-frame-check" aria-hidden="true">
+                            <Icon name="check" size={12} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="p-custom-actions">
+                  <button
+                    type="button"
+                    className="pe-cancel"
+                    disabled={frameBusy}
+                    onClick={() => setProfileSheet(null)}
+                  >
+                    {w("Cancel", "გაუქმება")}
+                  </button>
+                  <button
+                    type="button"
+                    className="pe-save"
+                    disabled={frameBusy}
+                    onClick={async () => {
+                      setFrameBusy(true);
+                      try {
+                        const saved = updateAvatarFrame
+                          ? await updateAvatarFrame(draftFrame)
+                          : writeLocalAvatarFrame(draftFrame);
+                        setAvatarFrame(saved);
+                        setProfileSheet(null);
+                      } catch {
+                        const saved = writeLocalAvatarFrame(draftFrame);
+                        setAvatarFrame(saved);
+                        setProfileSheet(null);
+                      } finally {
+                        setFrameBusy(false);
+                      }
+                    }}
+                  >
+                    {frameBusy
+                      ? w("Saving…", "ინახება…")
+                      : w("Save frame", "ჩარჩოს შენახვა")}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </dialog>
       )}
     </section>

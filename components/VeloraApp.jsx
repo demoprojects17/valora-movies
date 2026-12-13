@@ -13,6 +13,7 @@ import AdSlot from "./AdSlot";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
 import { isPremiumUser } from "../lib/premium.js";
+import { readStoredAvatarFrame } from "../lib/avatarFrames.js";
 import {
   searchTitlesPage,
   fetchTrailer,
@@ -529,6 +530,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
     setToast,
   } = data;
   const [lang, setLang] = useState("ka"),
+    [avatarFrame, setAvatarFrame] = useState("none"),
     [view, setView] = useState("library"),
     [query, setQuery] = useState(""),
     [filter, setFilter] = useState("all"),
@@ -915,6 +917,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
   }
   const isPremium = isPremiumUser(user);
   useEffect(() => {
+    setAvatarFrame(readStoredAvatarFrame(user));
+    const onFrame = (ev) => {
+      if (typeof ev?.detail === "string") setAvatarFrame(ev.detail);
+    };
+    window.addEventListener("rateio-frame-change", onFrame);
+    return () => window.removeEventListener("rateio-frame-change", onFrame);
+  }, [user?.id, user?.user_metadata?.avatar_frame]);
+  useEffect(() => {
     if (!discover || typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("view") === "ai") {
@@ -949,6 +959,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
       syncLabel={syncLabel}
       sync={sync}
       updateProfile={data.updateProfile}
+      updateAvatarFrame={data.updateAvatarFrame}
       uploadAvatar={data.uploadAvatar}
       uploadCover={data.uploadCover}
       onLogout={signOut}
@@ -1313,7 +1324,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       <Icon name="crownFill" size={16} />
                     </span>
                   )}
-                  <span className="auth-avatar">
+                  <span
+                    className={`auth-avatar${avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                  >
                     <ProfileAvatar
                       user={user}
                       fallback={(user.email || "U")[0]}
