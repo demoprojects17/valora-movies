@@ -137,7 +137,6 @@ export default function CabinetProfile({
     >
       {!showSettings && <div className="p-cover">
         {user?.user_metadata?.cover_url ? <img className="profile-cover-image" src={user.user_metadata.cover_url} alt=""/> : <div className="profile-art" />}
-        <button className="profile-cover-change" disabled={coverBusy} onClick={() => user ? coverInput.current?.click() : onSignIn()}><Icon name="pencil" size={15}/>{coverBusy ? w("Uploading…", "იტვირთება…") : w("Change cover photo", "ბანერის ფოტოს შეცვლა")}</button>
         <span className="p-cover-caption">
           {w("Your personal story space", "შენი ამბების პირადი სივრცე")}
         </span>
@@ -788,8 +787,8 @@ export default function CabinetProfile({
                           "აირჩიე ჩარჩო, რომელიც შენს ავატარს გამოარჩევს",
                         )
                       : w(
-                          "Customize your photo or set a standout frame",
-                          "შეცვალე ფოტო ან დააყენე გამორჩეული ჩარჩო",
+                          "Customize your photo, cover banner or avatar frame",
+                          "შეცვალე ფოტო, ბანერი ან დააყენე გამორჩეული ჩარჩო",
                         )}
                   </p>
                 </div>
@@ -820,18 +819,37 @@ export default function CabinetProfile({
                   }}
                 >
                   <span className="p-custom-opt-ico">
-                    <Icon name="pencil" size={20} />
+                    <Icon name="pencil" size={22} />
                   </span>
-                  <span className="p-custom-opt-copy">
-                    <strong>{w("Change photo", "ფოტოს შეცვლა")}</strong>
-                    <span>
-                      {w(
-                        "Upload and crop your profile photo",
-                        "ატვირთე და მოჭერი პროფილის ფოტო",
-                      )}
-                    </span>
+                  <strong>{w("Change photo", "ფოტოს შეცვლა")}</strong>
+                  <span className="p-custom-opt-sub">
+                    {w("Profile avatar", "პროფილის ავატარი")}
                   </span>
-                  <Icon name="arrow" size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="p-custom-option"
+                  disabled={coverBusy}
+                  onClick={() => {
+                    setProfileSheet(null);
+                    if (!user) {
+                      onSignIn();
+                      return;
+                    }
+                    setTimeout(() => coverInput.current?.click(), 0);
+                  }}
+                >
+                  <span className="p-custom-opt-ico">
+                    <Icon name="film" size={22} />
+                  </span>
+                  <strong>
+                    {coverBusy
+                      ? w("Uploading…", "იტვირთება…")
+                      : w("Change cover", "ბანერის შეცვლა")}
+                  </strong>
+                  <span className="p-custom-opt-sub">
+                    {w("Cabinet banner", "კაბინეტის ბანერი")}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -842,18 +860,12 @@ export default function CabinetProfile({
                   }}
                 >
                   <span className="p-custom-opt-ico">
-                    <Icon name="sparkles" size={20} />
+                    <Icon name="sparkles" size={22} />
                   </span>
-                  <span className="p-custom-opt-copy">
-                    <strong>{w("Set frame", "ჩარჩოს დაყენება")}</strong>
-                    <span>
-                      {w(
-                        "Choose an animated emerald, gold or neon frame",
-                        "აირჩიე ზურმუხტის, ოქროს ან ნეონის ჩარჩო",
-                      )}
-                    </span>
+                  <strong>{w("Set frame", "ჩარჩოს დაყენება")}</strong>
+                  <span className="p-custom-opt-sub">
+                    {w("Avatar frames", "ავატარის ჩარჩოები")}
                   </span>
-                  <Icon name="arrow" size={15} />
                 </button>
               </div>
             ) : (
