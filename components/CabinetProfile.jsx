@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import SettingsOverview from "./SettingsOverview";
+import MonthlyWrappedBanner from "./MonthlyWrapped";
 import ProfileAvatar from "./ProfileAvatar";
 import AvatarCropper from "./AvatarCropper";
 import { normalizeAvatar } from "../lib/avatar";
@@ -257,6 +258,14 @@ export default function CabinetProfile({
       </div>
       {showSettings && (
         <>
+          <MonthlyWrappedBanner
+            items={items}
+            lang={lang}
+            userName={name}
+            user={user}
+            activeFrameMeta={activeFrameMeta}
+            avatarFrame={avatarFrame}
+          />
           <SettingsOverview items={items} lang={lang} onUpdate={onUpdate}/>
           <div className="c-settings-heading" id="cabinet-settings"><span className="c-eyebrow">{w("Everything under your control", "ყველაფერი შენს კონტროლშია")}</span><h2>{w("Account and settings", "ანგარიში და პარამეტრები")}</h2></div>
           <div className="p-columns">
