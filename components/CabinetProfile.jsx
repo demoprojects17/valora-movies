@@ -204,18 +204,6 @@ export default function CabinetProfile({
               }
             }}
           />
-          {user && (
-            <button
-              type="button"
-              className="link"
-              disabled={photoBusy}
-              onClick={() => photoInput.current?.click()}
-            >
-              {photoBusy
-                ? w("Processing photo…", "ფოტო მუშავდება…")
-                : w("Change photo", "ფოტოს შეცვლა")}
-            </button>
-          )}
         </div>
         <div className="p-name">
           <div className="p-name-row">
