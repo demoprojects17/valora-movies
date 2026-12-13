@@ -100,6 +100,7 @@ export default function CabinetProfile({
     const dlg = customDialog.current;
     if (profileSheet && dlg && !dlg.open) {
       dlg.showModal();
+      dlg.querySelector(".p-custom-card")?.focus({ preventScroll: true });
     } else if (!profileSheet && dlg?.open) {
       dlg.close();
     }
@@ -776,7 +777,7 @@ export default function CabinetProfile({
             if (e.target === customDialog.current) setProfileSheet(null);
           }}
         >
-          <div className="p-custom-card">
+          <div className="p-custom-card" tabIndex={-1}>
             <div className="p-custom-head">
               <div className="p-custom-title-row">
                 {profileSheet === "frames" && (
@@ -833,8 +834,73 @@ export default function CabinetProfile({
                     setTimeout(() => photoInput.current?.click(), 0);
                   }}
                 >
-                  <span className="p-custom-opt-ico">
-                    <Icon name="pencil" size={22} />
+                  <span className="p-custom-art" aria-hidden="true">
+                    <svg
+                      width="92"
+                      height="92"
+                      viewBox="0 0 84 84"
+                      fill="none"
+                    >
+                      <circle
+                        cx="40"
+                        cy="40"
+                        r="31"
+                        fill="currentColor"
+                        fillOpacity="0.06"
+                        stroke="currentColor"
+                        strokeOpacity="0.42"
+                        strokeWidth="1.6"
+                      />
+                      <circle
+                        cx="40"
+                        cy="32"
+                        r="7.5"
+                        stroke="currentColor"
+                        strokeOpacity="0.82"
+                        strokeWidth="2.1"
+                      />
+                      <path
+                        d="M27.5 52.5c1.8-6.4 6.6-9.5 12.5-9.5s10.7 3.1 12.5 9.5"
+                        stroke="currentColor"
+                        strokeOpacity="0.82"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
+                      <circle
+                        cx="61"
+                        cy="60"
+                        r="12"
+                        className="p-art-badge-bg"
+                        stroke="currentColor"
+                        strokeOpacity="0.34"
+                        strokeWidth="1.3"
+                      />
+                      <rect
+                        x="54.5"
+                        y="55.5"
+                        width="13"
+                        height="9.5"
+                        rx="2.2"
+                        stroke="currentColor"
+                        strokeOpacity="0.86"
+                        strokeWidth="1.5"
+                      />
+                      <path
+                        d="M58 55.5l1.2-2h3.6l1.2 2"
+                        stroke="currentColor"
+                        strokeOpacity="0.86"
+                        strokeWidth="1.4"
+                        strokeLinejoin="round"
+                      />
+                      <circle
+                        cx="61"
+                        cy="60.3"
+                        r="2.2"
+                        stroke="currentColor"
+                        strokeOpacity="0.86"
+                        strokeWidth="1.4"
+                      />
+                    </svg>
                   </span>
                   <strong>{w("Change photo", "ფოტოს შეცვლა")}</strong>
                   <span className="p-custom-opt-sub">
@@ -854,8 +920,87 @@ export default function CabinetProfile({
                     setTimeout(() => coverInput.current?.click(), 0);
                   }}
                 >
-                  <span className="p-custom-opt-ico">
-                    <Icon name="film" size={22} />
+                  <span className="p-custom-art p-custom-art-cover" aria-hidden="true">
+                    <svg
+                      width="148"
+                      height="92"
+                      viewBox="0 0 134 84"
+                      fill="none"
+                    >
+                      <defs>
+                        <clipPath id="pCoverClip">
+                          <rect x="4" y="9" width="126" height="66" rx="10" />
+                        </clipPath>
+                      </defs>
+                      <g clipPath="url(#pCoverClip)">
+                        <rect
+                          x="4"
+                          y="9"
+                          width="126"
+                          height="66"
+                          rx="10"
+                          fill="currentColor"
+                          fillOpacity="0.06"
+                        />
+                        <path
+                          d="M4 22h126M4 33h126M4 44h126M4 55h126M22 9v48M40 9v48M58 9v48M76 9v48M94 9v48M112 9v48"
+                          stroke="currentColor"
+                          strokeOpacity="0.1"
+                          strokeWidth="1"
+                        />
+                        <path
+                          d="M4 46c22-18 46-12 68-4s42-6 58-18v33H4V46Z"
+                          fill="currentColor"
+                          fillOpacity="0.07"
+                        />
+                        <rect
+                          x="4"
+                          y="56"
+                          width="126"
+                          height="19"
+                          fill="currentColor"
+                          fillOpacity="0.1"
+                        />
+                        <circle
+                          cx="25"
+                          cy="55"
+                          r="13.5"
+                          className="p-art-badge-bg"
+                          stroke="currentColor"
+                          strokeOpacity="0.28"
+                          strokeWidth="1.4"
+                        />
+                      </g>
+                      <rect
+                        x="4"
+                        y="9"
+                        width="126"
+                        height="66"
+                        rx="10"
+                        stroke="currentColor"
+                        strokeOpacity="0.4"
+                        strokeWidth="1.5"
+                      />
+                      <rect
+                        x="58.5"
+                        y="33.5"
+                        width="17"
+                        height="17"
+                        rx="3.5"
+                        stroke="currentColor"
+                        strokeOpacity="0.88"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M64.5 44.5l7.2-7.2 2.4 2.4-7.2 7.2-3.2.8.8-3.2Z"
+                        fill="currentColor"
+                        fillOpacity="0.16"
+                        stroke="currentColor"
+                        strokeOpacity="0.92"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </span>
                   <strong>
                     {coverBusy
@@ -874,8 +1019,62 @@ export default function CabinetProfile({
                     setProfileSheet("frames");
                   }}
                 >
-                  <span className="p-custom-opt-ico">
-                    <Icon name="sparkles" size={22} />
+                  <span className="p-custom-art" aria-hidden="true">
+                    <svg
+                      width="92"
+                      height="92"
+                      viewBox="0 0 84 84"
+                      fill="none"
+                    >
+                      <circle
+                        cx="42"
+                        cy="42"
+                        r="31"
+                        fill="currentColor"
+                        fillOpacity="0.05"
+                        stroke="currentColor"
+                        strokeOpacity="0.62"
+                        strokeWidth="1.8"
+                      />
+                      <circle
+                        cx="42"
+                        cy="42"
+                        r="25"
+                        stroke="currentColor"
+                        strokeOpacity="0.42"
+                        strokeWidth="1.4"
+                      />
+                      <path
+                        d="M42 11l3 5.5-3 2-3-2 3-5.5ZM42 73l3-5.5-3-2-3 2 3 5.5ZM11 42l5.5-3 2 3-2 3L11 42ZM73 42l-5.5-3-2 3 2 3L73 42Z"
+                        fill="currentColor"
+                        fillOpacity="0.22"
+                        stroke="currentColor"
+                        strokeOpacity="0.6"
+                        strokeWidth="1.1"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M20.5 20.5l4.2 1.8M63.5 20.5l-4.2 1.8M20.5 63.5l4.2-1.8M63.5 63.5l-4.2-1.8"
+                        stroke="currentColor"
+                        strokeOpacity="0.48"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M44 29l2.4 7.6L54 39l-7.6 2.4L44 49l-2.4-7.6L34 39l7.6-2.4L44 29Z"
+                        stroke="currentColor"
+                        strokeOpacity="0.88"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M32 45l1.3 3.7 3.7 1.3-3.7 1.3L32 55l-1.3-3.7L27 50l3.7-1.3L32 45Z"
+                        stroke="currentColor"
+                        strokeOpacity="0.72"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </span>
                   <strong>{w("Set frame", "ჩარჩოს დაყენება")}</strong>
                   <span className="p-custom-opt-sub">
