@@ -72,6 +72,7 @@ export default function CabinetProfile({
   };
   const editDialog = useRef(null);
   const customDialog = useRef(null);
+  const photoPreviewDialog = useRef(null);
   const photoInput = useRef(null);
   const coverInput = useRef(null);
   const [coverBusy, setCoverBusy] = useState(false);
@@ -79,6 +80,7 @@ export default function CabinetProfile({
   const [photoError, setPhotoError] = useState("");
   const [cropFile, setCropFile] = useState(null);
   const [coverCrop, setCoverCrop] = useState(null);
+  const [photoPreviewOpen, setPhotoPreviewOpen] = useState(false);
   const [avatarFrame, setAvatarFrame] = useState("none");
   const [profileSheet, setProfileSheet] = useState(null);
   const [draftFrame, setDraftFrame] = useState("none");
@@ -106,6 +108,15 @@ export default function CabinetProfile({
       dlg.close();
     }
   }, [profileSheet]);
+  useEffect(() => {
+    const dlg = photoPreviewDialog.current;
+    if (photoPreviewOpen && dlg && !dlg.open) {
+      dlg.showModal();
+      dlg.querySelector(".p-lightbox-card")?.focus({ preventScroll: true });
+    } else if (!photoPreviewOpen && dlg?.open) {
+      dlg.close();
+    }
+  }, [photoPreviewOpen]);
   const rated = items.filter((i) => i.rating);
   const average = rated.length
     ? (rated.reduce((n, i) => n + Number(i.rating), 0) / rated.length).toFixed(
@@ -163,11 +174,8 @@ export default function CabinetProfile({
             type="button"
             className={`p-avatar${activeFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
             disabled={photoBusy}
-            aria-label={w("Edit profile", "პროფილის შეცვლა")}
-            onClick={() => {
-              setDraftFrame(avatarFrame);
-              setProfileSheet("menu");
-            }}
+            aria-label={w("View profile photo", "პროფილის ფოტოს ნახვა")}
+            onClick={() => setPhotoPreviewOpen(true)}
           >
             <span className="p-avatar-inner">
               <ProfileAvatar
@@ -1275,6 +1283,55 @@ export default function CabinetProfile({
                 </div>
               </div>
             )}
+          </div>
+        </dialog>
+      )}
+      {photoPreviewOpen && (
+        <dialog
+          ref={photoPreviewDialog}
+          className="p-photo-lightbox"
+          aria-label={w("Profile photo", "პროფილის ფოტო")}
+          onCancel={(e) => {
+            e.preventDefault();
+            setPhotoPreviewOpen(false);
+          }}
+          onClick={(e) => {
+            if (e.target === photoPreviewDialog.current) {
+              setPhotoPreviewOpen(false);
+            }
+          }}
+        >
+          <div className="p-lightbox-card" tabIndex={-1}>
+            <div className="p-lightbox-head">
+              <strong>{name}</strong>
+              <button
+                type="button"
+                className="p-custom-icon-btn"
+                aria-label={w("Close", "დახურვა")}
+                onClick={() => setPhotoPreviewOpen(false)}
+              >
+                <Icon name="close" size={16} />
+              </button>
+            </div>
+            <div className="p-lightbox-stage">
+              {user?.user_metadata?.avatar_url ? (
+                <img
+                  src={user.user_metadata.avatar_url}
+                  alt={name}
+                  className="p-lightbox-img"
+                />
+              ) : (
+                <div className="p-lightbox-empty">
+                  <span>{user ? name.charAt(0).toUpperCase() : "R"}</span>
+                  <p>
+                    {w(
+                      "No profile photo uploaded yet",
+                      "პროფილის ფოტო ჯერ არ არის დაყენებული",
+                    )}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </dialog>
       )}
