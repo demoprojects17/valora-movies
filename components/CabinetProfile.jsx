@@ -181,6 +181,9 @@ export default function CabinetProfile({
                 src={activeFrameMeta.image}
                 alt=""
                 aria-hidden="true"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
               />
             )}
           </button>
@@ -1105,6 +1108,9 @@ export default function CabinetProfile({
                           src={draftFrameMeta.image}
                           alt=""
                           aria-hidden="true"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
                         />
                       )}
                     </div>

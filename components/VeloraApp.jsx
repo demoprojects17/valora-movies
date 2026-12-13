@@ -1343,6 +1343,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
                         src={headerFrameMeta.image}
                         alt=""
                         aria-hidden="true"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     )}
                   </span>

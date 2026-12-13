@@ -235,6 +235,7 @@ export function MonthlyWrappedModal({
   const [selectedMonth, setSelectedMonth] = useState(initialMonthKey || defaultKey);
   const [slide, setSlide] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [failedFrameSrc, setFailedFrameSrc] = useState("");
 
   useEffect(() => {
     if (open) {
@@ -626,17 +627,21 @@ export function MonthlyWrappedModal({
                 <div className="mw-share-head">
                   <div className="mw-share-user">
                     <span
-                      className={`mw-share-avatar${activeFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                      className={`mw-share-avatar${activeFrameMeta?.image && failedFrameSrc !== activeFrameMeta.image ? " is-art-frame" : avatarFrame !== "none" && !activeFrameMeta?.image ? ` avatar-frame-${avatarFrame}` : ""}`}
                     >
                       <span className="p-avatar-inner">
-                        <ProfileAvatar user={user} name={userName} size={46} />
+                        <ProfileAvatar
+                          user={user}
+                          fallback={user ? userName.charAt(0).toUpperCase() : "R"}
+                        />
                       </span>
-                      {activeFrameMeta?.image && (
+                      {activeFrameMeta?.image && failedFrameSrc !== activeFrameMeta.image && (
                         <img
                           className="avatar-art-frame"
                           src={activeFrameMeta.image}
                           alt=""
                           aria-hidden="true"
+                          onError={() => setFailedFrameSrc(activeFrameMeta.image)}
                         />
                       )}
                     </span>
