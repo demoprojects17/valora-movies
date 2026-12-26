@@ -387,10 +387,8 @@ html[data-theme="night"] body {
   letter-spacing: -0.03em;
   color: #ffffff;
   text-shadow: 0 6px 32px rgba(0, 0, 0, 0.6);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
   min-height: 2.14em;
 }
 
@@ -3715,7 +3713,7 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
   }
 
   .cinema-meta-row {
-    min-height: 44px;
+    min-height: 26px;
   }
 
   .app .settings-profile .c-hero {
