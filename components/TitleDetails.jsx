@@ -393,7 +393,7 @@ export default function TitleDetails({
                   className="td-remove"
                   onClick={() => {
                     onRemove(personalItem.id);
-                    onClose();
+                    setHoverScore(null);
                   }}
                 >
                   <Icon name="trash" size={13} />
