@@ -4310,3 +4310,67 @@ html[data-theme="bright"] .cinema-pm-logout-btn {
 html[data-theme="bright"] .cinema-pm-logout-btn:hover {
   background: rgba(194, 65, 58, 0.12) !important;
 }
+
+/* Hover-reveal overlays for all catalog & trending poster cards on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .r-card .r-card-scrim,
+  .r-trend-card .r-trend-shade {
+    opacity: 0;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .r-card .r-card-badge,
+  .r-card .r-card-rating,
+  .r-trend-card .r-trend-rating,
+  .r-trend-card .r-trend-save {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition:
+      opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .r-card .r-card-body,
+  .r-trend-card .r-trend-title {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition:
+      opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .r-card:hover .r-card-scrim,
+  .r-card:focus-within .r-card-scrim,
+  .r-trend-card:hover .r-trend-shade,
+  .r-trend-card:focus-within .r-trend-shade {
+    opacity: 1;
+  }
+
+  .r-card:hover .r-card-badge,
+  .r-card:focus-within .r-card-badge,
+  .r-card:hover .r-card-rating,
+  .r-card:focus-within .r-card-rating,
+  .r-trend-card:hover .r-trend-rating,
+  .r-trend-card:focus-within .r-trend-rating,
+  .r-trend-card:hover .r-trend-save,
+  .r-trend-card:focus-within .r-trend-save {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .r-trend-card:hover .r-trend-save,
+  .r-trend-card:focus-within .r-trend-save {
+    pointer-events: auto;
+  }
+
+  .r-card:hover .r-card-body,
+  .r-card:focus-within .r-card-body,
+  .r-trend-card:hover .r-trend-title,
+  .r-trend-card:focus-within .r-trend-title {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
