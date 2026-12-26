@@ -614,6 +614,22 @@ export default function VeloraApp({ initialPage = "discover" }) {
   useEffect(() => {
     if (user && modal === "auth" && authMode === "signup") setModal(null);
   }, [user, modal, authMode]);
+  useEffect(() => {
+    if (modal !== "auth") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (legalOpen) setLegalOpen(false);
+        else close();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modal, legalOpen]);
   async function loadSearchPage(page, epoch, append = false) {
     if (searchRequest.current.busy) return;
     searchRequest.current.busy = true;
@@ -1234,13 +1250,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
         >
           <header
             className={`top cinema-top${
-              !settings &&
-              discover &&
-              !releaseCategory &&
-              search.trim().length < 2 &&
-              !navScrolled
-                ? " is-hero-overlay"
-                : " is-solid"
+              modal === "auth"
+                ? " is-auth-open"
+                : !settings &&
+                    discover &&
+                    !releaseCategory &&
+                    search.trim().length < 2 &&
+                    !navScrolled
+                  ? " is-hero-overlay"
+                  : " is-solid"
             }`}
           >
             <Link
@@ -1248,6 +1266,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               href="/"
               aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")}
               onClick={() => {
+                setModal(null);
                 setReleaseCategory(null);
                 setSearch("");
                 setSearchOpen(false);
@@ -1264,11 +1283,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <Link
                 href="/"
                 className={`cinema-nav-link${
-                  discover && !releaseCategory && search.trim().length < 2
+                  modal !== "auth" &&
+                  discover &&
+                  !releaseCategory &&
+                  search.trim().length < 2
                     ? " active"
                     : ""
                 }`}
                 onClick={() => {
+                  setModal(null);
                   setReleaseCategory(null);
                   setSearch("");
                   setSearchOpen(false);
@@ -1279,12 +1302,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
-                  (discover && releaseCategory === "movies") ||
-                  (!discover && !settings && view === "Film")
+                  modal !== "auth" &&
+                  ((discover && releaseCategory === "movies") ||
+                    (!discover && !settings && view === "Film"))
                     ? " active"
                     : ""
                 }`}
                 onClick={() => {
+                  setModal(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("movies");
@@ -1300,12 +1325,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
-                  (discover && releaseCategory === "anime") ||
-                  (!discover && !settings && view === "Anime")
+                  modal !== "auth" &&
+                  ((discover && releaseCategory === "anime") ||
+                    (!discover && !settings && view === "Anime"))
                     ? " active"
                     : ""
                 }`}
                 onClick={() => {
+                  setModal(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("anime");
@@ -1321,12 +1348,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
-                  (discover && releaseCategory === "series") ||
-                  (!discover && !settings && view === "Series")
+                  modal !== "auth" &&
+                  ((discover && releaseCategory === "series") ||
+                    (!discover && !settings && view === "Series"))
                     ? " active"
                     : ""
                 }`}
                 onClick={() => {
+                  setModal(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("series");
@@ -1342,21 +1371,26 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <Link
                 href="/cabinet"
                 className={`cinema-nav-link${
-                  !discover && !settings ? " active" : ""
+                  modal !== "auth" && !discover && !settings ? " active" : ""
                 }`}
+                onClick={() => setModal(null)}
               >
                 {t("cabinet")}
               </Link>
               <button
                 type="button"
                 className={`cinema-nav-link cinema-nav-ai${
-                  discover && releaseCategory === "recommendations"
+                  modal !== "auth" &&
+                  discover &&
+                  releaseCategory === "recommendations"
                     ? " active"
                     : ""
                 }`}
                 onClick={() => {
-                  if (isPremium) openAiFinder();
-                  else setModal("premium");
+                  if (isPremium) {
+                    setModal(null);
+                    openAiFinder();
+                  } else setModal("premium");
                 }}
               >
                 <Icon name="crownFill" size={13} />
@@ -1376,6 +1410,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   className="cinema-search-toggle"
                   aria-label={w("Search", "ძებნა")}
                   onClick={() => {
+                    if (modal === "auth") setModal(null);
                     if (searchOpen && !(discover ? search : query)) {
                       setSearchOpen(false);
                     } else {
@@ -1422,6 +1457,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   aria-label={w("Settings", "პარამეტრები")}
                   title={w("Settings", "პარამეტრები")}
                   aria-current={settings ? "page" : undefined}
+                  onClick={() => setModal(null)}
                 >
                   <Icon name="settings" size={18} />
                 </Link>
@@ -1463,10 +1499,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 ) : (
                   <button
                     type="button"
-                    className="theme-toggle auth-btn"
+                    className={`theme-toggle auth-btn${modal === "auth" ? " is-active" : ""}`}
                     aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
                     title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
                     onClick={() => {
+                      if (modal === "auth") {
+                        close();
+                        return;
+                      }
                       setAuthMode("signin");
                       setEmail("");
                       setPassword("");
@@ -2087,26 +2127,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
           }
         />
       )}
-      <Dialog id="authDlg" open={modal === "auth"} onClose={close}>
-        <div
-          className="auth-stage"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) close();
-          }}
+      {modal === "auth" && (
+        <dialog
+          id="authDlg"
+          open
+          className="cinema-auth-inline"
+          aria-label={authTitle}
         >
-          <button
-            id="closeAuth"
-            type="button"
-            className="auth-close"
-            aria-label={w("Close", "დახურვა")}
-            onClick={close}
-          >
-            <Icon name="close" size={18} />
-          </button>
-          <div className="auth-brand cinema-auth-brand" aria-hidden="true">
-            <span className="cinema-brand-pill">RATE</span>
-            <span className="cinema-brand-rest">IO</span>
-          </div>
+          <div className="auth-stage">
           <div className="auth-card">
             <div className="auth-head">
               <h3 id="authTitle">{authTitle}</h3>
@@ -2526,7 +2554,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
             </div>
           )}
         </div>
-      </Dialog>
+        </dialog>
+      )}
       <Dialog
         id="trailerDlg"
         open={modal === "trailer"}

@@ -45,6 +45,7 @@ html[data-theme="night"] body {
   grid-template-columns: 1fr !important;
   min-height: 100vh;
   background: var(--cinema-bg);
+  isolation: auto !important;
 }
 
 .app::before {
@@ -1060,37 +1061,48 @@ html[data-theme="bright"] .app {
   background: #f6f7f9 !important;
 }
 
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid {
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open {
   background: rgba(255, 255, 255, 0.92) !important;
   border-bottom-color: rgba(15, 23, 42, 0.08) !important;
 }
 
 html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-brand-rest,
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link {
-  color: #374151;
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-brand-rest,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-nav-link {
+  color: #374151 !important;
 }
 
 html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link.active,
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link:hover {
-  color: #111827;
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link:hover,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-nav-link.active,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-nav-link:hover {
+  color: #111827 !important;
 }
 
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link::after {
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link::after,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-nav-link::after {
   background: rgba(15, 23, 42, 0.1);
 }
 
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link.active::after {
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-nav-link.active::after,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-nav-link.active::after {
   background: #b48c32;
   box-shadow: 0 2px 10px rgba(180, 140, 50, 0.42);
 }
 
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-divider {
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-divider,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-divider {
   background: rgba(15, 23, 42, 0.16);
 }
 
 html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-search-toggle,
 html[data-theme="bright"] .app > main .top.cinema-top.is-solid .theme-toggle,
-html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-lang-btn {
+html[data-theme="bright"] .app > main .top.cinema-top.is-solid .cinema-lang-btn,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-search-toggle,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .theme-toggle,
+html[data-theme="bright"] .app > main .top.cinema-top.is-auth-open .cinema-lang-btn {
   color: #1f2937 !important;
   background: #f1f5f9 !important;
   border-color: #e2e8f0 !important;
@@ -1533,14 +1545,104 @@ html[data-theme="night"] dialog.title-details .td-actions button.td-btn-ghost.sa
   color: var(--cinema-gold-soft) !important;
 }
 
-/* Auth Modal — Champagne Gold */
-html[data-theme="night"] dialog#authDlg .auth-stage {
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgba(198, 160, 74, 0.16) 0%, transparent 65%),
-    #090806 !important;
+/* Auth Modal — Champagne Gold (inline page under floating top navbar) */
+dialog#authDlg.cinema-auth-inline {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: block;
 }
 
+dialog#authDlg.cinema-auth-inline .auth-stage {
+  padding-top: 96px;
+  padding-bottom: 40px;
+}
+
+.app .cinema-top .theme-toggle.auth-btn.is-active {
+  border-color: rgba(198, 160, 74, 0.72) !important;
+  color: var(--cinema-gold-light) !important;
+  background: rgba(198, 160, 74, 0.16) !important;
+  box-shadow: 0 0 14px rgba(198, 160, 74, 0.25);
+}
+
+html[data-theme="night"] dialog#authDlg .auth-stage {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(198, 160, 74, 0.14) 0%, transparent 65%),
+    #090806 !important;
+  gap: 20px;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-stage {
+  background: #ffffff !important;
+  gap: 20px;
+}
+
+dialog#authDlg .auth-card,
 html[data-theme="night"] dialog#authDlg .auth-card,
+html[data-theme="bright"] dialog#authDlg .auth-card {
+  width: min(390px, 100%) !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+dialog#authDlg .auth-input,
+dialog#authDlg .auth-social-btn,
+dialog#authDlg .auth-submit {
+  height: 46px !important;
+  border-radius: 12px !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-social-btn {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-social-btn:hover:not(:disabled) {
+  background: #f8fafc !important;
+  border-color: #9ca3af !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-forgot,
+html[data-theme="bright"] dialog#authDlg .auth-consent-link,
+html[data-theme="bright"] dialog#authDlg .auth-legal-body h5,
+html[data-theme="bright"] dialog#authDlg .auth-toggle-link {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-input:focus,
+html[data-theme="bright"] dialog#authDlg .auth-consent:hover .auth-consent-box {
+  border-color: #b48c32 !important;
+  box-shadow: 0 0 0 3px rgba(180, 140, 50, 0.16) !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-consent-input:checked + .auth-consent-box {
+  background: #111215 !important;
+  border-color: #111215 !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-submit {
+  background: #111215 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="bright"] dialog#authDlg .auth-submit:hover:not(:disabled) {
+  background: #1f2228 !important;
+}
+
 html[data-theme="night"] dialog#authDlg .auth-legal-sheet {
   background: linear-gradient(180deg, #14120e 0%, #0c0b09 100%) !important;
   border-color: rgba(198, 160, 74, 0.26) !important;
