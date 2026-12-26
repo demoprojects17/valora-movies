@@ -3611,3 +3611,96 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     font-size: 11.5px !important;
   }
 }
+
+/* Monthly Wrapped Dedicated Page (/wrapped) */
+.mw-open-btn,
+a.mw-nav-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mw-page-wrap {
+  width: min(860px, 100%);
+  min-height: calc(100dvh - 72px);
+  margin: 0 auto;
+  padding: 20px 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.mw-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mw-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 160, 74, 0.24);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.mw-back-link:hover {
+  border-color: rgba(229, 201, 128, 0.56);
+  background: rgba(198, 160, 74, 0.12);
+  color: var(--cinema-gold-light);
+}
+
+.mw-card.mw-page-card {
+  width: 100%;
+  padding: 30px 34px 32px;
+  gap: 22px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+}
+
+.mw-page-card .mw-slide-head h3 {
+  font-size: clamp(26px, 3.2vw, 34px);
+}
+
+.mw-page-card .mw-bars {
+  height: 184px;
+}
+
+html[data-theme="bright"] .mw-back-link {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #374151;
+}
+
+html[data-theme="bright"] .mw-back-link:hover {
+  border-color: #b48c32;
+  background: rgba(180, 140, 50, 0.08);
+  color: #8a691e;
+}
+
+html[data-theme="bright"] .mw-card.mw-page-card {
+  box-shadow: 0 18px 48px rgba(15, 38, 26, 0.08);
+}
+
+@media (max-width: 640px) {
+  .mw-page-wrap {
+    min-height: calc(100dvh - 88px);
+    padding: 12px 0 40px;
+    justify-content: flex-start;
+  }
+
+  .mw-card.mw-page-card {
+    padding: 20px 18px 22px;
+    gap: 16px;
+  }
+}

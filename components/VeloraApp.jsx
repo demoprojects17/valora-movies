@@ -10,6 +10,7 @@ import SiteFooter from "./SiteFooter";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
 import PremiumModal from "./PremiumModal";
+import { MonthlyWrappedView } from "./MonthlyWrapped";
 import AdSlot from "./AdSlot";
 import { useRouter } from "next/navigation";
 import { useVelora } from "../lib/useVelora.js";
@@ -474,6 +475,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
   const settings = initialPage === "settings";
   const isPrivacy = initialPage === "privacy";
   const isTerms = initialPage === "terms";
+  const isWrapped = initialPage === "wrapped";
   const isLegal = isPrivacy || isTerms;
   const isCabinet = initialPage === "library";
   const [detailItem, setDetailItem] = useState(null);
@@ -904,7 +906,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
         setSearch("");
         setReleaseCategory(target);
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (settings || isLegal) {
+      } else if (settings || isLegal || isWrapped) {
         router.push(`/?category=${target}`);
       } else {
         setView(
@@ -1376,7 +1378,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("movies");
-                  } else if (settings || isLegal) {
+                  } else if (settings || isLegal || isWrapped) {
                     router.push("/?category=movies");
                   } else {
                     setView("Film");
@@ -1402,7 +1404,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("anime");
-                  } else if (settings || isLegal) {
+                  } else if (settings || isLegal || isWrapped) {
                     router.push("/?category=anime");
                   } else {
                     setView("Anime");
@@ -1428,7 +1430,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("series");
-                  } else if (settings || isLegal) {
+                  } else if (settings || isLegal || isWrapped) {
                     router.push("/?category=series");
                   } else {
                     setView("Series");
@@ -1632,7 +1634,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               ))}
             </div>
           )}
-          {!isLegal && !(!settings && discover && search.trim().length < 2) && (
+          {!isLegal && !isWrapped && !(!settings && discover && search.trim().length < 2) && (
             <div className="page-heading">
               <div>
                 <h1>
@@ -1670,7 +1672,22 @@ export default function VeloraApp({ initialPage = "discover" }) {
           )}
           {(isCabinet || settings) && accountPanel}
           <div id="view" aria-busy={!ready}>
-            {isPrivacy ? (
+            {isWrapped ? (
+              <MonthlyWrappedView
+                items={items}
+                lang={lang}
+                userName={
+                  user?.user_metadata?.display_name ||
+                  user?.user_metadata?.full_name ||
+                  user?.user_metadata?.name ||
+                  user?.email?.split("@")[0] ||
+                  w("Local collection", "ადგილობრივი კოლექცია")
+                }
+                user={user}
+                activeFrameMeta={headerFrameMeta}
+                avatarFrame={avatarFrame}
+              />
+            ) : isPrivacy ? (
               <article className="cinema-legal-main">
                 <h1>Privacy Policy</h1>
                 <p className="cinema-legal-updated">Last updated: December 2026</p>

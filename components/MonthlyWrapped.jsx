@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import Icon from "./Icon";
 import ProfileAvatar from "./ProfileAvatar";
 import { upgradeTmdbImage } from "../lib/media";
@@ -31,39 +32,39 @@ function downloadWrappedPng(wrapped, userName, lang) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  // Deep emerald background gradient
+  // Deep obsidian background gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#081710");
-  bg.addColorStop(0.5, "#0b1f15");
-  bg.addColorStop(1, "#050d09");
+  bg.addColorStop(0, "#15120c");
+  bg.addColorStop(0.5, "#0d0b08");
+  bg.addColorStop(1, "#070604");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Ambient emerald glow blobs
+  // Ambient champagne gold glow blobs
   const glow1 = ctx.createRadialGradient(220, 210, 20, 220, 210, 420);
-  glow1.addColorStop(0, "rgba(62, 226, 126, 0.24)");
-  glow1.addColorStop(1, "rgba(62, 226, 126, 0)");
+  glow1.addColorStop(0, "rgba(198, 160, 74, 0.24)");
+  glow1.addColorStop(1, "rgba(198, 160, 74, 0)");
   ctx.fillStyle = glow1;
   ctx.fillRect(0, 0, W, H);
 
   const glow2 = ctx.createRadialGradient(880, 1120, 20, 880, 1120, 460);
-  glow2.addColorStop(0, "rgba(52, 211, 153, 0.2)");
-  glow2.addColorStop(1, "rgba(52, 211, 153, 0)");
+  glow2.addColorStop(0, "rgba(229, 201, 128, 0.16)");
+  glow2.addColorStop(1, "rgba(229, 201, 128, 0)");
   ctx.fillStyle = glow2;
   ctx.fillRect(0, 0, W, H);
 
   // Outer frame border
   drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 40);
-  ctx.strokeStyle = "rgba(110, 240, 158, 0.24)";
+  ctx.strokeStyle = "rgba(198, 160, 74, 0.3)";
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
   // Header brand + month tag
-  ctx.fillStyle = "#4be889";
+  ctx.fillStyle = "#e5c980";
   ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.fillText("RATEIO · MONTHLY WRAPPED", 96, 130);
 
-  ctx.fillStyle = "#f4fcf7";
+  ctx.fillStyle = "#faf6ee";
   ctx.font = "800 68px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   const headline =
     lang === "ka"
@@ -71,7 +72,7 @@ function downloadWrappedPng(wrapped, userName, lang) {
       : `${wrapped.monthName}, graphed`;
   ctx.fillText(headline, 96, 224);
 
-  ctx.fillStyle = "rgba(196, 222, 206, 0.78)";
+  ctx.fillStyle = "rgba(218, 208, 188, 0.78)";
   ctx.font = "500 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.fillText(`${userName} · ${wrapped.monthWithYear}`, 96, 276);
 
@@ -90,9 +91,9 @@ function downloadWrappedPng(wrapped, userName, lang) {
     const bx = 96 + i * (boxW + boxGap);
     const by = 330;
     drawRoundedRect(ctx, bx, by, boxW, 146, 24);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
     ctx.fill();
-    ctx.strokeStyle = "rgba(110, 240, 158, 0.18)";
+    ctx.strokeStyle = "rgba(198, 160, 74, 0.22)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -100,7 +101,7 @@ function downloadWrappedPng(wrapped, userName, lang) {
     ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(val, bx + 28, by + 76);
 
-    ctx.fillStyle = "rgba(186, 212, 196, 0.72)";
+    ctx.fillStyle = "rgba(212, 202, 184, 0.72)";
     ctx.font = "500 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(label, bx + 28, by + 118);
   });
@@ -109,11 +110,11 @@ function downloadWrappedPng(wrapped, userName, lang) {
   drawRoundedRect(ctx, 96, 514, W - 192, 336, 28);
   ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(110, 240, 158, 0.16)";
+  ctx.strokeStyle = "rgba(198, 160, 74, 0.2)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#e8f8ee";
+  ctx.fillStyle = "#f4ebd6";
   ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.fillText(
     lang === "ka" ? "შეფასებების გრაფიკი (1–10)" : "Rating curve (1–10)",
@@ -134,24 +135,24 @@ function downloadWrappedPng(wrapped, userName, lang) {
     drawRoundedRect(ctx, x, y, barW, h, 10);
     if (b.isPeak) {
       const grad = ctx.createLinearGradient(x, y, x, chartBottom);
-      grad.addColorStop(0, "#6ef5a4");
-      grad.addColorStop(1, "#16a34a");
+      grad.addColorStop(0, "#ecd292");
+      grad.addColorStop(1, "#c6a04a");
       ctx.fillStyle = grad;
     } else if (b.count > 0) {
-      ctx.fillStyle = "rgba(74, 222, 128, 0.45)";
+      ctx.fillStyle = "rgba(198, 160, 74, 0.5)";
     } else {
       ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
     }
     ctx.fill();
 
     if (b.count > 0) {
-      ctx.fillStyle = b.isPeak ? "#8bf7b5" : "rgba(220, 242, 228, 0.78)";
+      ctx.fillStyle = b.isPeak ? "#f2dc9b" : "rgba(232, 222, 200, 0.78)";
       ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(String(b.count), x + barW / 2, y - 10);
     }
 
-    ctx.fillStyle = "rgba(180, 206, 190, 0.72)";
+    ctx.fillStyle = "rgba(206, 196, 178, 0.72)";
     ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(String(b.score), x + barW / 2, chartBottom + 32);
@@ -162,11 +163,11 @@ function downloadWrappedPng(wrapped, userName, lang) {
   drawRoundedRect(ctx, 96, 886, W - 192, 286, 28);
   ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(110, 240, 158, 0.16)";
+  ctx.strokeStyle = "rgba(198, 160, 74, 0.2)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#5bf097";
+  ctx.fillStyle = "#e5c980";
   ctx.font = "700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.fillText(
     lang === "ka" ? "თვის რჩეულები" : "TOP RATED PICKS",
@@ -178,13 +179,13 @@ function downloadWrappedPng(wrapped, userName, lang) {
   if (picks.length) {
     picks.forEach((item, idx) => {
       const py = 992 + idx * 54;
-      ctx.fillStyle = "#f4fcf7";
+      ctx.fillStyle = "#faf6ee";
       ctx.font = "600 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       const label = `${idx + 1}. ${item.title}`.slice(0, 36);
       ctx.fillText(label, 132, py);
 
       if (item.rating) {
-        ctx.fillStyle = "#6ef5a4";
+        ctx.fillStyle = "#e5c980";
         ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         ctx.textAlign = "right";
         ctx.fillText(`★ ${item.rating}`, W - 132, py);
@@ -192,7 +193,7 @@ function downloadWrappedPng(wrapped, userName, lang) {
       }
     });
   } else {
-    ctx.fillStyle = "rgba(186, 212, 196, 0.72)";
+    ctx.fillStyle = "rgba(212, 202, 184, 0.72)";
     ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(
       lang === "ka" ? "დაამატე შეფასებები ამ თვეში" : "Rate titles this month to highlight favorites",
@@ -202,11 +203,11 @@ function downloadWrappedPng(wrapped, userName, lang) {
   }
 
   // Footer persona pill + domain
-  ctx.fillStyle = "#8bf7b5";
+  ctx.fillStyle = "#e5c980";
   ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.fillText(`✦ ${wrapped.persona.title}`, 96, 1244);
 
-  ctx.fillStyle = "rgba(186, 212, 196, 0.62)";
+  ctx.fillStyle = "rgba(212, 202, 184, 0.62)";
   ctx.font = "600 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
   ctx.textAlign = "right";
   ctx.fillText("rateio.demurigegia0.workers.dev", W - 96, 1244);
@@ -218,9 +219,7 @@ function downloadWrappedPng(wrapped, userName, lang) {
   link.click();
 }
 
-export function MonthlyWrappedModal({
-  open,
-  onClose,
+export function MonthlyWrappedView({
   items,
   lang,
   userName,
@@ -230,7 +229,6 @@ export function MonthlyWrappedModal({
   initialMonthKey,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
-  const dialogRef = useRef(null);
   const { months, defaultKey } = useMemo(() => listWrappedMonths(items), [items]);
   const [selectedMonth, setSelectedMonth] = useState(initialMonthKey || defaultKey);
   const [slide, setSlide] = useState(0);
@@ -238,22 +236,8 @@ export function MonthlyWrappedModal({
   const [failedFrameSrc, setFailedFrameSrc] = useState("");
 
   useEffect(() => {
-    if (open) {
-      setSelectedMonth(initialMonthKey || defaultKey);
-      setSlide(0);
-      setCopied(false);
-    }
-  }, [open, initialMonthKey, defaultKey]);
-
-  useEffect(() => {
-    const dlg = dialogRef.current;
-    if (open && dlg && !dlg.open) {
-      dlg.showModal();
-      dlg.querySelector(".mw-card")?.focus({ preventScroll: true });
-    } else if (!open && dlg?.open) {
-      dlg.close();
-    }
-  }, [open]);
+    setSelectedMonth(initialMonthKey || defaultKey);
+  }, [initialMonthKey, defaultKey]);
 
   const wrapped = useMemo(
     () => buildMonthlyWrapped(items, selectedMonth, lang),
@@ -278,15 +262,21 @@ export function MonthlyWrappedModal({
 
   const totalSlides = 4;
 
-  const handleKeyDown = (e) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      setSlide((s) => Math.min(totalSlides - 1, s + 1));
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      setSlide((s) => Math.max(0, s - 1));
-    }
-  };
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setSlide((s) => Math.min(totalSlides - 1, s + 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setSlide((s) => Math.max(0, s - 1));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const handleCopySummary = async () => {
     const topList = wrapped.topRated
@@ -304,23 +294,31 @@ export function MonthlyWrappedModal({
     } catch {}
   };
 
-  if (!open) return null;
-
   return (
-    <dialog
-      ref={dialogRef}
-      className="mw-dlg"
+    <section
+      className="mw-page-wrap"
       aria-labelledby="mwTitle"
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
-      }}
-      onClick={(e) => {
-        if (e.target === dialogRef.current) onClose();
-      }}
-      onKeyDown={handleKeyDown}
     >
-      <div className="mw-card" tabIndex={-1}>
+      <div className="mw-page-topbar">
+        <Link href="/settings" className="mw-back-link">
+          <Icon name="chevronLeft" size={15} />
+          <span>{w("Back to Settings", "უკან პარამეტრებში")}</span>
+        </Link>
+        <div className="mw-month-strip" role="group" aria-label={w("Select month", "აირჩიე თვე")}>
+          {monthOptions.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`mw-month-pill${selectedMonth === opt.key ? " active" : ""}`}
+              onClick={() => setSelectedMonth(opt.key)}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mw-card mw-page-card">
         <div className="mw-progress" role="tablist" aria-label={w("Wrapped slides", "შეჯამების სლაიდები")}>
           {[0, 1, 2, 3].map((idx) => (
             <button
@@ -333,29 +331,6 @@ export function MonthlyWrappedModal({
               onClick={() => setSlide(idx)}
             />
           ))}
-        </div>
-
-        <div className="mw-top">
-          <div className="mw-month-strip" role="group" aria-label={w("Select month", "აირჩიე თვე")}>
-            {monthOptions.map((opt) => (
-              <button
-                key={opt.key}
-                type="button"
-                className={`mw-month-pill${selectedMonth === opt.key ? " active" : ""}`}
-                onClick={() => setSelectedMonth(opt.key)}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="p-custom-icon-btn"
-            aria-label={w("Close", "დახურვა")}
-            onClick={onClose}
-          >
-            <Icon name="close" size={16} />
-          </button>
         </div>
 
         <div className="mw-stage">
@@ -738,27 +713,22 @@ export function MonthlyWrappedModal({
               <Icon name="arrow" size={15} />
             </button>
           ) : (
-            <button
-              type="button"
+            <Link
+              href="/settings"
               className="mw-nav-btn mw-nav-primary"
-              onClick={onClose}
             >
               {w("Done", "დასრულება")}
-            </button>
+            </Link>
           )}
         </div>
       </div>
-    </dialog>
+    </section>
   );
 }
 
 export default function MonthlyWrappedBanner({
   items,
   lang,
-  userName,
-  user,
-  activeFrameMeta,
-  avatarFrame,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
   const { defaultKey } = useMemo(() => listWrappedMonths(items), [items]);
@@ -767,7 +737,6 @@ export default function MonthlyWrappedBanner({
     [items, defaultKey, lang],
   );
   const [dismissed, setDismissed] = useState(false);
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -786,56 +755,39 @@ export default function MonthlyWrappedBanner({
     } catch {}
   };
 
+  if (dismissed) return null;
+
   return (
-    <>
-      {!dismissed && (
-        <section
-          className="mw-banner"
-          aria-label={w("Monthly wrapped", "თვის შეჯამება")}
+    <section
+      className="mw-banner"
+      aria-label={w("Monthly wrapped", "თვის შეჯამება")}
+    >
+      <div className="mw-banner-copy">
+        <h3>
+          {lang === "ka"
+            ? `შენი ${wrapped.monthName}, შეჯამებული`
+            : `Your ${wrapped.monthName}, graphed`}
+        </h3>
+        <p>
+          {w(
+            "Every title you rated this month, in one story you can share",
+            "ყველა ფილმი, სერიალი და ანიმე, რაც ამ თვეში შეაფასე — ერთ გასაზიარებელ ისტორიაში",
+          )}
+        </p>
+      </div>
+      <div className="mw-banner-actions">
+        <Link href="/wrapped" className="mw-open-btn">
+          {w("Open wrapped", "შეჯამების ნახვა")}
+        </Link>
+        <button
+          type="button"
+          className="mw-dismiss-btn"
+          aria-label={w("Dismiss", "დამალვა")}
+          onClick={handleDismiss}
         >
-          <div className="mw-banner-copy">
-            <h3>
-              {lang === "ka"
-                ? `შენი ${wrapped.monthName}, შეჯამებული`
-                : `Your ${wrapped.monthName}, graphed`}
-            </h3>
-            <p>
-              {w(
-                "Every title you rated this month, in one story you can share",
-                "ყველა ფილმი, სერიალი და ანიმე, რაც ამ თვეში შეაფასე — ერთ გასაზიარებელ ისტორიაში",
-              )}
-            </p>
-          </div>
-          <div className="mw-banner-actions">
-            <button
-              type="button"
-              className="mw-open-btn"
-              onClick={() => setOpen(true)}
-            >
-              {w("Open wrapped", "შეჯამების ნახვა")}
-            </button>
-            <button
-              type="button"
-              className="mw-dismiss-btn"
-              aria-label={w("Dismiss", "დამალვა")}
-              onClick={handleDismiss}
-            >
-              <Icon name="close" size={16} />
-            </button>
-          </div>
-        </section>
-      )}
-      <MonthlyWrappedModal
-        open={open}
-        onClose={() => setOpen(false)}
-        items={items}
-        lang={lang}
-        userName={userName}
-        user={user}
-        activeFrameMeta={activeFrameMeta}
-        avatarFrame={avatarFrame}
-        initialMonthKey={defaultKey}
-      />
-    </>
+          <Icon name="close" size={16} />
+        </button>
+      </div>
+    </section>
   );
 }
