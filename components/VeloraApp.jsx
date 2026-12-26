@@ -472,6 +472,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
   const router = useRouter();
   const discover = initialPage === "discover";
   const settings = initialPage === "settings";
+  const isPrivacy = initialPage === "privacy";
+  const isTerms = initialPage === "terms";
+  const isLegal = isPrivacy || isTerms;
+  const isCabinet = initialPage === "library";
   const [detailItem, setDetailItem] = useState(null);
   const [theme, setTheme] = useState("night");
   useEffect(() => {
@@ -588,6 +592,15 @@ export default function VeloraApp({ initialPage = "discover" }) {
     { id: "seen", label: t("seen"), color: "#1fd68a" },
     { id: "dropped", label: t("dropped"), color: "#e26d6d" },
   ];
+  useEffect(() => {
+    if (!discover) return;
+    try {
+      const cat = new URLSearchParams(window.location.search).get("category");
+      if (cat === "movies" || cat === "anime" || cat === "series") {
+        setReleaseCategory(cat);
+      }
+    } catch {}
+  }, [discover]);
   useEffect(() => {
     const onScroll = () => {
       setNavScrolled(window.scrollY > 36);
@@ -891,8 +904,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
         setSearch("");
         setReleaseCategory(target);
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (settings) {
-        router.push("/");
+      } else if (settings || isLegal) {
+        router.push(`/?category=${target}`);
       } else {
         setView(
           target === "movies" ? "Film" : target === "anime" ? "Anime" : "Series",
@@ -902,7 +915,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
       return;
     }
     if (target === "cabinet") {
-      if (discover || settings) router.push("/cabinet");
+      if (!isCabinet) router.push("/cabinet");
       else window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -1289,7 +1302,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
         >
           <header
             className={`top cinema-top${
-              modal === "auth"
+              modal === "auth" || modal === "premium"
                 ? " is-auth-open"
                 : detailItem
                   ? detailScrolled
@@ -1329,6 +1342,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 className={`cinema-nav-link${
                   !detailItem &&
                   modal !== "auth" &&
+                  modal !== "premium" &&
                   discover &&
                   !releaseCategory &&
                   search.trim().length < 2
@@ -1350,8 +1364,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 className={`cinema-nav-link${
                   !detailItem &&
                   modal !== "auth" &&
+                  modal !== "premium" &&
                   ((discover && releaseCategory === "movies") ||
-                    (!discover && !settings && view === "Film"))
+                    (isCabinet && view === "Film"))
                     ? " active"
                     : ""
                 }`}
@@ -1361,8 +1376,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("movies");
-                  } else if (settings) {
-                    router.push("/");
+                  } else if (settings || isLegal) {
+                    router.push("/?category=movies");
                   } else {
                     setView("Film");
                   }
@@ -1375,8 +1390,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 className={`cinema-nav-link${
                   !detailItem &&
                   modal !== "auth" &&
+                  modal !== "premium" &&
                   ((discover && releaseCategory === "anime") ||
-                    (!discover && !settings && view === "Anime"))
+                    (isCabinet && view === "Anime"))
                     ? " active"
                     : ""
                 }`}
@@ -1386,8 +1402,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("anime");
-                  } else if (settings) {
-                    router.push("/");
+                  } else if (settings || isLegal) {
+                    router.push("/?category=anime");
                   } else {
                     setView("Anime");
                   }
@@ -1400,8 +1416,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 className={`cinema-nav-link${
                   !detailItem &&
                   modal !== "auth" &&
+                  modal !== "premium" &&
                   ((discover && releaseCategory === "series") ||
-                    (!discover && !settings && view === "Series"))
+                    (isCabinet && view === "Series"))
                     ? " active"
                     : ""
                 }`}
@@ -1411,8 +1428,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("series");
-                  } else if (settings) {
-                    router.push("/");
+                  } else if (settings || isLegal) {
+                    router.push("/?category=series");
                   } else {
                     setView("Series");
                   }
@@ -1423,7 +1440,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <Link
                 href="/cabinet"
                 className={`cinema-nav-link${
-                  !detailItem && modal !== "auth" && !discover && !settings
+                  !detailItem &&
+                  modal !== "auth" &&
+                  modal !== "premium" &&
+                  isCabinet
                     ? " active"
                     : ""
                 }`}
@@ -1437,10 +1457,12 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link cinema-nav-ai${
-                  !detailItem &&
-                  modal !== "auth" &&
-                  discover &&
-                  releaseCategory === "recommendations"
+                  (!detailItem && modal === "premium") ||
+                  (!detailItem &&
+                    modal !== "auth" &&
+                    modal !== "premium" &&
+                    discover &&
+                    releaseCategory === "recommendations")
                     ? " active"
                     : ""
                 }`}
@@ -1469,7 +1491,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   className="cinema-search-toggle"
                   aria-label={w("Search", "ძებნა")}
                   onClick={() => {
-                    if (modal === "auth") setModal(null);
+                    if (modal === "auth" || modal === "premium") setModal(null);
                     if (detailItem) setDetailItem(null);
                     if (searchOpen && !(discover ? search : query)) {
                       setSearchOpen(false);
@@ -1587,7 +1609,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </div>
             </div>
           </header>
-          {!discover && !settings && (
+          {isCabinet && (
             <div className="cinema-cabinet-tabs" role="tablist" aria-label={t("cabinet")}>
               {[
                 ["library", t("library")],
@@ -1610,7 +1632,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               ))}
             </div>
           )}
-          {!(!settings && discover && search.trim().length < 2) && (
+          {!isLegal && !(!settings && discover && search.trim().length < 2) && (
             <div className="page-heading">
               <div>
                 <h1>
@@ -1646,9 +1668,52 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </span>
             </div>
           )}
-          {!discover && accountPanel}
+          {(isCabinet || settings) && accountPanel}
           <div id="view" aria-busy={!ready}>
-            {settings ? null : discover ? (
+            {isPrivacy ? (
+              <article className="cinema-legal-main">
+                <h1>Privacy Policy</h1>
+                <p className="cinema-legal-updated">Last updated: December 2026</p>
+                <p>
+                  RateIO stores your movie, series, and anime watchlist, personal
+                  ratings, watch progress, and basic profile details (display name,
+                  email address, and optional avatar or cover image) so you can sync
+                  your library across devices.
+                </p>
+                <h2>Information We Use</h2>
+                <p>
+                  When you sign in with Email or Google, we receive your account email
+                  and basic profile name/avatar strictly to authenticate your session
+                  and associate your personal library with your account via Supabase.
+                </p>
+                <h2>Data Sharing &amp; Deletion</h2>
+                <p>
+                  We do not sell or share your personal data with third parties. You may
+                  export or remove your titles at any time from your RateIO cabinet or
+                  contact us at demurigegia0@gmail.com to delete your account data.
+                </p>
+              </article>
+            ) : isTerms ? (
+              <article className="cinema-legal-main">
+                <h1>Terms of Service</h1>
+                <p className="cinema-legal-updated">Last updated: December 2026</p>
+                <p>
+                  RateIO is a personal tracking application for movies, series, and
+                  anime. By creating an account or using RateIO, you agree to use the
+                  service responsibly and keep your account credentials secure.
+                </p>
+                <h2>Content &amp; Catalog Metadata</h2>
+                <p>
+                  Film, series, and anime metadata and artwork are provided for
+                  informational and personal tracking purposes. RateIO does not host or
+                  stream copyrighted video files.
+                </p>
+                <h2>Contact</h2>
+                <p>
+                  For questions or account requests, contact demurigegia0@gmail.com.
+                </p>
+              </article>
+            ) : settings ? null : discover ? (
               <section className="catalog-view">
                 {search.trim().length < 2 && (
                   <ReleaseHome
@@ -1948,6 +2013,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           setModal("auth");
         }}
         onOpenAiFinder={openAiFinder}
+        onNavigate={handleFooterNavigate}
       />
       <Dialog id="dlg" open={modal === "add"} onClose={close}>
         <h3>{w("Add a title", "სათაურის დამატება")}</h3>

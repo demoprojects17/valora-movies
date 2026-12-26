@@ -137,6 +137,17 @@ export default function CabinetProfile({
     ],
     [average, w("Average rating", "საშუალო შეფასება"), "spark"],
   ];
+  const statsCards = stats.map(([count, label, icon]) => (
+    <div className="stat" key={icon}>
+      <div className="profile-stat-icon">
+        <Icon name={icon} size={18} />
+      </div>
+      <div>
+        <b>{count}</b>
+        <span>{label}</span>
+      </div>
+    </div>
+  ));
   const actions = (
     <>
       <button className="link" onClick={onImport}>
@@ -247,26 +258,18 @@ export default function CabinetProfile({
         </button>
       </div>
       {showSettings && <><p className="c-hero-intro">{w("Good stories stay with you. Keep them all in one place.", "კარგი ისტორიები გრჩება. შეინახე ყველა მათგანი ერთ სივრცეში.")}</p><button className="c-edit" onClick={openEditProfile}><Icon name="settings" size={15}/>{w("Edit profile", "პროფილის რედაქტირება")}</button><span className="c-member-since">RATEIO · {user?.created_at ? new Date(user.created_at).getFullYear() : w("LOCAL COLLECTION", "ადგილობრივი კოლექცია")}</span></>}
-      </div>{showSettings && <div className="c-hero-art" aria-hidden="true">{["/assets/releases/resident-evil.jpg", "https://image.tmdb.org/t/p/original/iISM36voS1E8gX9BM0DVK0kgi3E.jpg", "https://image.tmdb.org/t/p/original/kVp4PsyB8V839mGQjkn6kevBwKV.jpg"].map((poster, index) => <div key={poster} className={`c-poster c-poster-${["one","two","three"][index]}`}><img src={poster} alt=""/></div>)}</div>}</div>
+      </div>{showSettings && <div className="stats profile-stats c-hero-stats">{statsCards}</div>}</div>
       <input ref={coverInput} type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.heic,.heif" aria-label={w("Cover photo", "ბანერის ფოტო")} onChange={async (event) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; setPhotoError(""); setCoverBusy(true); try { const banner = document.querySelector("#profileDlg .p-cover"); setCoverCrop({ file: await normalizeAvatar(file), aspect: banner ? banner.clientWidth / banner.clientHeight : 6 }); } catch (error) { setPhotoError(error.message); } finally { setCoverBusy(false); } }}/>
       {photoError && (
         <p className="avatar-error" role="alert">
           {photoError}
         </p>
       )}
-      <div className="stats profile-stats">
-        {stats.map(([count, label, icon]) => (
-          <div className="stat" key={icon}>
-            <div className="profile-stat-icon">
-              <Icon name={icon} size={18} />
-            </div>
-            <div>
-              <b>{count}</b>
-              <span>{label}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+      {!showSettings && (
+        <div className="stats profile-stats">
+          {statsCards}
+        </div>
+      )}
       {showSettings && (
         <>
           <MonthlyWrappedBanner

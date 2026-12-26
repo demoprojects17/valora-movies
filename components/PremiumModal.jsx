@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "./Icon";
+import SiteFooter from "./SiteFooter";
 
 export default function PremiumModal({
   open,
@@ -10,18 +11,25 @@ export default function PremiumModal({
   isPremium,
   onSignIn,
   onOpenAiFinder,
+  onNavigate,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
-  const dialogRef = useRef(null);
   const [billing, setBilling] = useState("yearly");
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-    if (open && !el.open) el.showModal();
-    if (!open && el.open) el.close();
-  }, [open]);
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setNotice("");
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  if (!open) return null;
 
   function closeModal() {
     setNotice("");
@@ -74,27 +82,13 @@ export default function PremiumModal({
 
   return (
     <dialog
-      ref={dialogRef}
       id="premiumDlg"
-      className="premium-modal"
-      onCancel={(e) => {
-        e.preventDefault();
-        closeModal();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeModal();
-      }}
+      open
+      className="premium-modal cinema-premium-inline"
+      aria-label={w("Choose a plan", "აირჩიე გეგმა")}
     >
       <div className="pm-stage">
-        <button
-          type="button"
-          className="pm-close"
-          aria-label={w("Close", "დახურვა")}
-          onClick={closeModal}
-        >
-          <Icon name="close" size={18} />
-        </button>
-
+        <div className="pm-stage-main">
         <header className="pm-header">
           <h2>{w("Choose a plan", "აირჩიე გეგმა")}</h2>
           <p>{w("Plans", "გეგმები")}</p>
@@ -270,8 +264,8 @@ export default function PremiumModal({
                 <Icon name="check" size={15} />
                 <span>
                   {w(
-                    "Glowing emerald crown above your avatar",
-                    "მწვანე მანათობელი გვირგვინი პროფილის თავზე",
+                    "Glowing golden crown above your avatar",
+                    "ოქროსფერი მანათობელი გვირგვინი პროფილის თავზე",
                   )}
                 </span>
               </li>
@@ -363,6 +357,8 @@ export default function PremiumModal({
             {notice}
           </p>
         )}
+        </div>
+        <SiteFooter onNavigate={onNavigate} />
       </div>
     </dialog>
   );

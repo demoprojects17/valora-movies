@@ -402,8 +402,7 @@ export default function ReleaseHome({
                   className="cinema-btn-gold"
                   onClick={() => openDetail(activeHero)}
                 >
-                  <Icon name="playFill" size={14} />
-                  <span>{w("Watch now", "ნახვა")}</span>
+                  <span>{w("Explore now", "დეტალები")}</span>
                 </button>
                 <button
                   type="button"
