@@ -3815,8 +3815,26 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
 
   .app .cab-card .cab-status-select {
     font-size: 12px;
-    min-height: 30px;
+    min-height: 36px;
     padding: 4px 8px;
+  }
+
+  .app .cab-card .cab-controls {
+    gap: 7px !important;
+    position: relative;
+    z-index: 4;
+  }
+
+  .app .cab-card .cab-controls .neon-trigger,
+  .app .cab-card .cab-controls .cab-select-status,
+  .app .cab-card .cab-controls .cab-select-rating {
+    height: 38px !important;
+    min-height: 38px !important;
+    flex-shrink: 0 !important;
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+    border-radius: 10px !important;
+    touch-action: manipulation;
   }
 
   .cinema-meta-row {
