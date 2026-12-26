@@ -3716,6 +3716,37 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     min-height: 26px;
   }
 
+  /* Keep search filter pills cleanly on one row on mobile */
+  .app > main.cinema-main .search-filters {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .app > main.cinema-main .search-filters .neon-select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .app > main.cinema-main .search-filters .neon-trigger {
+    width: 100%;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    gap: 4px;
+    white-space: nowrap;
+    justify-content: center;
+  }
+
+  .app > main.cinema-main .search-filter-reset {
+    flex: 0 0 auto;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
   .app .settings-profile .c-hero {
     display: grid !important;
     grid-template-columns: 1fr !important;
