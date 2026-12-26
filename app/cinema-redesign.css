@@ -3567,6 +3567,20 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
 }
 
 @media (max-width: 600px) {
+  /* Hide duplicate top text nav on mobile where bottom .mobile-nav is active */
+  .app > main .top.cinema-top {
+    flex-wrap: nowrap;
+    padding: 12px 16px;
+  }
+
+  .app > main .top.cinema-top .cinema-nav {
+    display: none !important;
+  }
+
+  .cinema-hero-inner {
+    padding: 86px 20px 12px;
+  }
+
   .app .settings-profile .c-hero {
     display: grid !important;
     grid-template-columns: 1fr !important;
