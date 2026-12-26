@@ -3734,6 +3734,22 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     gap: 10px;
   }
 
+  /* Smooth 60fps mobile scrolling: avoid full-width live blur layers & heavy shadows */
+  .app > main .top.cinema-top.is-solid,
+  .mobile-nav,
+  .rateio-chatbot-launcher {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html[data-theme="night"] .app > main .top.cinema-top.is-solid {
+    background: rgba(8, 9, 13, 0.96) !important;
+  }
+
+  html[data-theme="night"] .mobile-nav {
+    background: rgba(8, 9, 13, 0.97) !important;
+  }
+
   /* Clean, aligned & smooth-scrolling cabinet cards on mobile */
   .app .grid {
     gap: 10px !important;
@@ -3741,22 +3757,30 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
 
   .app .cab-card {
     min-width: 0;
-    content-visibility: auto;
-    contain-intrinsic-size: 180px 280px;
   }
 
   .app .cab-card,
   .app .cab-card *,
   .app #profileDlg,
-  .app #profileDlg * {
+  .app #profileDlg *,
+  .neon-trigger {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
 
   .app .cab-card .cab-surface {
     overflow: hidden;
-    contain: layout paint;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="night"] .app .cab-card .cab-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.25) 0%,
+      rgba(8, 9, 12, 0.08) 34%,
+      rgba(8, 9, 12, 0.78) 68%,
+      rgba(7, 8, 11, 0.97) 100%
+    ) !important;
   }
 
   .app .cab-card .cab-kind,
@@ -3767,7 +3791,7 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
   .app .cab-card .cab-trailer,
   .app .cab-card .neon-trigger,
   .app .cab-card .cab-select-wrap {
-    background: rgba(12, 13, 18, 0.86) !important;
+    background: rgba(12, 13, 18, 0.88) !important;
     box-shadow: none !important;
   }
 
