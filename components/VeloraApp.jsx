@@ -1615,86 +1615,128 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       role="menu"
                       aria-label={w("Account menu", "ანგარიშის მენიუ")}
                     >
-                      {user && (
-                        <>
-                          <div className="cinema-pm-user">
-                            <strong>
-                              {user.user_metadata?.display_name ||
-                                user.user_metadata?.full_name ||
-                                user.user_metadata?.name ||
-                                user.email?.split("@")[0]}
-                            </strong>
-                            <span>{user.email}</span>
-                          </div>
-                          <div className="cinema-pm-divider" role="separator" />
-                        </>
-                      )}
-
-                      <Link
-                        href="/settings"
-                        role="menuitem"
-                        className={`cinema-pm-item${settings ? " is-current" : ""}`}
-                        onClick={() => {
-                          setProfileMenuOpen(false);
-                          setModal(null);
-                          setDetailItem(null);
-                        }}
-                      >
-                        <Icon name="settings" size={16} />
-                        <span>{w("Settings", "პარამეტრები")}</span>
-                      </Link>
-
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className="cinema-pm-item"
-                        onClick={toggleTheme}
-                      >
-                        <Icon name={theme === "night" ? "sun" : "moon"} size={16} />
-                        <span>
-                          {theme === "night"
-                            ? w("Bright mode", "ნათელი რეჟიმი")
-                            : w("Night mode", "ბნელი რეჟიმი")}
+                      <div className="cinema-pm-header">
+                        <span className="cinema-pm-avatar" aria-hidden="true">
+                          {user ? (
+                            <ProfileAvatar
+                              user={user}
+                              fallback={(user.email || "U")[0]}
+                            />
+                          ) : (
+                            <Icon name="user" size={18} />
+                          )}
                         </span>
-                        <em className="cinema-pm-badge">
-                          {theme === "night" ? "Dark" : "Light"}
-                        </em>
-                      </button>
+                        <div className="cinema-pm-user">
+                          <div className="cinema-pm-name-row">
+                            <strong>
+                              {user
+                                ? user.user_metadata?.display_name ||
+                                  user.user_metadata?.full_name ||
+                                  user.user_metadata?.name ||
+                                  user.email?.split("@")[0]
+                                : w("Guest account", "სტუმარი")}
+                            </strong>
+                            {user && isPremium && (
+                              <span className="cinema-pm-pro">
+                                <Icon name="crownFill" size={10} />
+                                PRO
+                              </span>
+                            )}
+                          </div>
+                          <span>
+                            {user
+                              ? user.email
+                              : w("Sign in to sync library", "შედი ბიბლიოთეკის სინქისთვის")}
+                          </span>
+                        </div>
+                      </div>
 
-                      <div className="cinema-pm-divider" role="separator" />
-
-                      {user ? (
-                        <button
-                          type="button"
+                      <div className="cinema-pm-section">
+                        <Link
+                          href="/settings"
                           role="menuitem"
-                          className="cinema-pm-item is-danger"
+                          className={`cinema-pm-row${settings ? " is-current" : ""}`}
                           onClick={() => {
                             setProfileMenuOpen(false);
-                            signOut();
-                          }}
-                        >
-                          <span>{w("Log out", "გამოსვლა")}</span>
-                          <Icon name="arrow" size={14} className="cinema-pm-trail" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className="cinema-pm-item is-accent"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
+                            setModal(null);
                             setDetailItem(null);
-                            setAuthMode("signin");
-                            setEmail("");
-                            setPassword("");
-                            setModal("auth");
                           }}
                         >
-                          <Icon name="user" size={16} />
-                          <span>{w("Log in", "შესვლა")}</span>
+                          <span className="cinema-pm-icon-well">
+                            <Icon name="settings" size={16} />
+                          </span>
+                          <span className="cinema-pm-row-copy">
+                            <strong>{w("Settings", "პარამეტრები")}</strong>
+                            <small>{w("Profile, stats & wrapped", "პროფილი და პარამეტრები")}</small>
+                          </span>
                           <Icon name="arrow" size={14} className="cinema-pm-trail" />
-                        </button>
-                      )}
+                        </Link>
+                      </div>
+
+                      <div className="cinema-pm-theme-block">
+                        <span className="cinema-pm-label">
+                          {w("Appearance", "თემა")}
+                        </span>
+                        <div className="cinema-pm-segment" role="group" aria-label={w("Theme", "თემა")}>
+                          <button
+                            type="button"
+                            className={`cinema-pm-seg-btn${theme === "night" ? " active" : ""}`}
+                            aria-pressed={theme === "night"}
+                            onClick={() => {
+                              if (theme !== "night") toggleTheme();
+                            }}
+                          >
+                            <Icon name="moon" size={14} />
+                            <span>{w("Dark", "ბნელი")}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`cinema-pm-seg-btn${theme === "bright" ? " active" : ""}`}
+                            aria-pressed={theme === "bright"}
+                            onClick={() => {
+                              if (theme !== "bright") toggleTheme();
+                            }}
+                          >
+                            <Icon name="sun" size={14} />
+                            <span>{w("Light", "ნათელი")}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="cinema-pm-foot">
+                        {user ? (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="cinema-pm-logout-btn"
+                            onClick={() => {
+                              setProfileMenuOpen(false);
+                              signOut();
+                            }}
+                          >
+                            <span>{w("Log out", "გამოსვლა")}</span>
+                            <Icon name="arrow" size={14} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="cinema-pm-login-btn"
+                            onClick={() => {
+                              setProfileMenuOpen(false);
+                              setDetailItem(null);
+                              setAuthMode("signin");
+                              setEmail("");
+                              setPassword("");
+                              setModal("auth");
+                            }}
+                          >
+                            <Icon name="user" size={15} />
+                            <span>{w("Log in", "შესვლა")}</span>
+                            <Icon name="arrow" size={14} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

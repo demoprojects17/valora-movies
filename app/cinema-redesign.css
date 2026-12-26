@@ -3928,7 +3928,7 @@ dialog#trailerDlg.cinema-trailer-dlg::backdrop {
   }
 }
 
-/* Navbar Profile Dropdown Menu */
+/* Navbar Profile Dropdown Menu — Crafted Obsidian & Gold Popover */
 .cinema-profile-wrap {
   position: relative;
   display: inline-flex;
@@ -3938,7 +3938,7 @@ dialog#trailerDlg.cinema-trailer-dlg::backdrop {
 @keyframes cinemaMenuPop {
   from {
     opacity: 0;
-    transform: translateY(-5px) scale(0.98);
+    transform: translateY(-6px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -3948,30 +3948,69 @@ dialog#trailerDlg.cinema-trailer-dlg::backdrop {
 
 .cinema-profile-menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 12px);
   right: 0;
   z-index: 95;
-  width: 226px;
-  padding: 6px;
-  border-radius: 16px;
-  border: 1px solid rgba(198, 160, 74, 0.24);
-  background: rgba(17, 15, 12, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  width: 276px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(198, 160, 74, 0.28);
+  background:
+    radial-gradient(85% 65% at 10% 0%, rgba(198, 160, 74, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(22, 19, 15, 0.98) 0%, rgba(12, 11, 9, 0.98) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    0 28px 68px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  animation: cinemaMenuPop 140ms ease-out;
+  gap: 10px;
+  animation: cinemaMenuPop 150ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.cinema-pm-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cinema-pm-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(198, 160, 74, 0.26), rgba(198, 160, 74, 0.08));
+  border: 1px solid rgba(198, 160, 74, 0.36);
+  color: var(--cinema-gold-light);
+}
+
+.cinema-pm-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cinema-pm-user {
-  padding: 8px 10px 9px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cinema-pm-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -3984,155 +4023,290 @@ dialog#trailerDlg.cinema-trailer-dlg::backdrop {
   text-overflow: ellipsis;
 }
 
+.cinema-pm-pro {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(198, 160, 74, 0.18);
+  border: 1px solid rgba(198, 160, 74, 0.42);
+  color: var(--cinema-gold-light);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
 .cinema-pm-user span {
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(255, 255, 255, 0.54);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.cinema-pm-divider {
-  height: 1px;
-  margin: 4px 6px;
-  background: rgba(255, 255, 255, 0.08);
+.cinema-pm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.cinema-pm-item {
+.cinema-pm-row {
   width: 100%;
-  min-height: 38px !important;
-  padding: 8px 11px !important;
-  border: 0 !important;
-  border-radius: 10px !important;
+  padding: 9px 10px !important;
+  border-radius: 13px !important;
+  border: 1px solid transparent !important;
   background: transparent !important;
-  color: rgba(255, 255, 255, 0.86) !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
   text-decoration: none !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 10px !important;
+  gap: 11px !important;
   cursor: pointer;
-  transition: background 140ms ease;
+  transition: background 150ms ease, border-color 150ms ease;
   box-sizing: border-box;
 }
 
-.cinema-pm-item svg {
-  color: rgba(255, 255, 255, 0.64);
+.cinema-pm-row:hover,
+.cinema-pm-row.is-current {
+  background: rgba(198, 160, 74, 0.1) !important;
+  border-color: rgba(198, 160, 74, 0.24) !important;
+}
+
+.cinema-pm-icon-well {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   flex-shrink: 0;
-  transition: color 140ms ease;
-}
-
-.cinema-pm-item:hover {
-  background: rgba(198, 160, 74, 0.14) !important;
-  color: #ffffff !important;
-}
-
-.cinema-pm-item:hover svg {
+  display: grid;
+  place-items: center;
+  background: rgba(198, 160, 74, 0.12);
+  border: 1px solid rgba(198, 160, 74, 0.24);
   color: var(--cinema-gold-light);
 }
 
-.cinema-pm-item.is-current {
-  background: rgba(198, 160, 74, 0.12) !important;
-  color: var(--cinema-gold-light) !important;
+.cinema-pm-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
 }
 
-.cinema-pm-item.is-current svg {
-  color: var(--cinema-gold-light);
+.cinema-pm-row-copy strong {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #ffffff;
+  line-height: 1.2;
 }
 
-.cinema-pm-badge {
-  margin-left: auto;
-  font-style: normal;
+.cinema-pm-row-copy small {
   font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(198, 160, 74, 0.28);
-  background: rgba(198, 160, 74, 0.1);
-  color: var(--cinema-gold-light);
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.25;
 }
 
 .cinema-pm-trail {
   margin-left: auto;
+  color: rgba(255, 255, 255, 0.42);
+  flex-shrink: 0;
+  transition: transform 150ms ease, color 150ms ease;
 }
 
-.cinema-pm-item.is-accent {
-  color: var(--cinema-gold-light) !important;
-}
-
-.cinema-pm-item.is-accent svg {
+.cinema-pm-row:hover .cinema-pm-trail {
   color: var(--cinema-gold-light);
+  transform: translateX(2px);
 }
 
-.cinema-pm-item.is-danger {
-  color: #e9a7a1 !important;
+.cinema-pm-theme-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 2px 0;
 }
 
-.cinema-pm-item.is-danger svg {
-  color: #e9a7a1;
+.cinema-pm-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.44);
+  padding-left: 4px;
 }
 
-.cinema-pm-item.is-danger:hover {
-  background: rgba(233, 167, 161, 0.12) !important;
-  color: #ffc2bc !important;
+.cinema-pm-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.cinema-pm-item.is-danger:hover svg {
-  color: #ffc2bc;
+.cinema-pm-seg-btn {
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
+.cinema-pm-seg-btn:hover:not(.active) {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.cinema-pm-seg-btn.active {
+  background: linear-gradient(135deg, rgba(223, 190, 111, 0.22), rgba(198, 160, 74, 0.12)) !important;
+  border-color: rgba(198, 160, 74, 0.48) !important;
+  color: var(--cinema-gold-light) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.cinema-pm-foot {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cinema-pm-login-btn {
+  width: 100%;
+  min-height: 40px !important;
+  padding: 8px 14px !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, #dfbe6f 0%, #c6a04a 100%) !important;
+  color: #0b0904 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(198, 160, 74, 0.24);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.cinema-pm-login-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.cinema-pm-logout-btn {
+  width: 100%;
+  min-height: 38px !important;
+  padding: 8px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(233, 167, 161, 0.22) !important;
+  background: rgba(233, 167, 161, 0.08) !important;
+  color: #f0b2ac !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.cinema-pm-logout-btn:hover {
+  background: rgba(233, 167, 161, 0.16) !important;
+  border-color: rgba(233, 167, 161, 0.42) !important;
+  color: #ffd0cb !important;
+}
+
+/* Light Mode — Profile Popover */
 html[data-theme="bright"] .cinema-profile-menu {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+  background:
+    radial-gradient(85% 65% at 10% 0%, rgba(198, 160, 74, 0.1) 0%, transparent 65%),
+    rgba(255, 255, 255, 0.98);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 24px 56px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
 }
 
-html[data-theme="bright"] .cinema-pm-user strong {
-  color: #111827;
+html[data-theme="bright"] .cinema-pm-header {
+  background: #f8f7f4;
+  border-color: rgba(15, 23, 42, 0.07);
 }
 
-html[data-theme="bright"] .cinema-pm-user span {
-  color: #6b7280;
-}
-
-html[data-theme="bright"] .cinema-pm-divider {
-  background: rgba(15, 23, 42, 0.08);
-}
-
-html[data-theme="bright"] .cinema-pm-item {
-  color: #1f2937 !important;
-}
-
-html[data-theme="bright"] .cinema-pm-item svg {
-  color: #6b7280;
-}
-
-html[data-theme="bright"] .cinema-pm-item:hover {
-  background: rgba(180, 140, 50, 0.1) !important;
-  color: #111827 !important;
-}
-
-html[data-theme="bright"] .cinema-pm-item:hover svg,
-html[data-theme="bright"] .cinema-pm-item.is-current,
-html[data-theme="bright"] .cinema-pm-item.is-current svg,
-html[data-theme="bright"] .cinema-pm-item.is-accent,
-html[data-theme="bright"] .cinema-pm-item.is-accent svg {
-  color: #8a691e !important;
-}
-
-html[data-theme="bright"] .cinema-pm-badge {
+html[data-theme="bright"] .cinema-pm-avatar {
+  background: rgba(180, 140, 50, 0.12);
   border-color: rgba(180, 140, 50, 0.34);
-  background: rgba(180, 140, 50, 0.1);
   color: #8a691e;
 }
 
-html[data-theme="bright"] .cinema-pm-item.is-danger,
-html[data-theme="bright"] .cinema-pm-item.is-danger svg {
-  color: #c2413a !important;
+html[data-theme="bright"] .cinema-pm-user strong,
+html[data-theme="bright"] .cinema-pm-row-copy strong {
+  color: #111827;
 }
 
-html[data-theme="bright"] .cinema-pm-item.is-danger:hover {
-  background: rgba(194, 65, 58, 0.08) !important;
+html[data-theme="bright"] .cinema-pm-user span,
+html[data-theme="bright"] .cinema-pm-row-copy small,
+html[data-theme="bright"] .cinema-pm-label {
+  color: #6b7280;
+}
+
+html[data-theme="bright"] .cinema-pm-pro {
+  background: rgba(180, 140, 50, 0.14);
+  border-color: rgba(180, 140, 50, 0.36);
+  color: #8a691e;
+}
+
+html[data-theme="bright"] .cinema-pm-icon-well {
+  background: rgba(180, 140, 50, 0.1);
+  border-color: rgba(180, 140, 50, 0.25);
+  color: #8a691e;
+}
+
+html[data-theme="bright"] .cinema-pm-row:hover,
+html[data-theme="bright"] .cinema-pm-row.is-current {
+  background: rgba(180, 140, 50, 0.09) !important;
+  border-color: rgba(180, 140, 50, 0.25) !important;
+}
+
+html[data-theme="bright"] .cinema-pm-trail {
+  color: #9ca3af;
+}
+
+html[data-theme="bright"] .cinema-pm-segment {
+  background: #f3f4f6;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="bright"] .cinema-pm-seg-btn {
+  color: #4b5563 !important;
+}
+
+html[data-theme="bright"] .cinema-pm-seg-btn.active {
+  background: #ffffff !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #8a691e !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="bright"] .cinema-pm-foot {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="bright"] .cinema-pm-logout-btn {
+  border-color: rgba(194, 65, 58, 0.24) !important;
+  background: rgba(194, 65, 58, 0.06) !important;
+  color: #b91c1c !important;
+}
+
+html[data-theme="bright"] .cinema-pm-logout-btn:hover {
+  background: rgba(194, 65, 58, 0.12) !important;
 }
