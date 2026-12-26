@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
 import Icon from "./Icon";
-import NeonSelect from "./NeonSelect";
 import TitleComments from "./TitleComments";
 
 export default function TitleDetails({
@@ -243,154 +242,21 @@ export default function TitleDetails({
           </section>
           {onPersonalChange && (
             <section className="td-personal">
-              <div className="td-card-head">
-                <span className="td-card-bar" aria-hidden="true" />
-                <h3>{rateHeading}</h3>
-              </div>
               {(() => {
                 const currentRating = Number(personalItem?.rating) || 0;
                 const displayScore = hoverScore ?? currentRating;
-                const toggleRatingFor = (starIdx) => {
-                  const prevFull = (starIdx - 1) * 2;
-                  const half = starIdx * 2 - 0.5;
-                  const full = starIdx * 2;
-                  const isCurrentHalf =
-                    currentRating > prevFull && currentRating < full;
-                  return isCurrentHalf ? full : half;
-                };
-                const scoreFromPointer = (e, starIdx) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const isLeftHalf = e.clientX < rect.left + rect.width / 2;
-                  return isLeftHalf ? starIdx * 2 - 0.5 : starIdx * 2;
-                };
-                return (
-                  <>
-                    <p className="td-personal-sub">
-                      {displayScore
-                        ? `${w("Your rating", "შენი შეფასება")}: ${displayScore} / 10`
-                        : w("Your rating", "შენი შეფასება")}
-                    </p>
-                    <div
-                      className={`td-stars${hoverScore !== null ? " hovering" : ""}`}
-                      role="group"
-                      aria-label={w("Your rating", "შენი შეფასება")}
-                      onMouseLeave={() => setHoverScore(null)}
-                      onPointerLeave={() => setHoverScore(null)}
-                    >
-                      {[1, 2, 3, 4, 5].map((starIdx) => {
-                        const prevFull = (starIdx - 1) * 2;
-                        const half = starIdx * 2 - 0.5;
-                        const full = starIdx * 2;
-                        const fillState =
-                          displayScore >= full
-                            ? "full"
-                            : displayScore > prevFull
-                              ? "half"
-                              : "empty";
-                        const toggleScore = toggleRatingFor(starIdx);
-                        return (
-                          <button
-                            type="button"
-                            key={starIdx}
-                            data-fill={fillState}
-                            aria-label={`${half} / ${full} / 10`}
-                            title={`${half} / 10 · ${full} / 10`}
-                            aria-pressed={
-                              currentRating > prevFull && currentRating <= full
-                            }
-                            onPointerDown={(e) => {
-                              lastPointerType.current =
-                                e.pointerType || "mouse";
-                            }}
-                            onPointerMove={(e) => {
-                              if (e.pointerType === "touch") return;
-                              lastPointerType.current =
-                                e.pointerType || "mouse";
-                              setHoverScore(scoreFromPointer(e, starIdx));
-                            }}
-                            onMouseMove={(e) => {
-                              if (lastPointerType.current === "touch") return;
-                              setHoverScore(scoreFromPointer(e, starIdx));
-                            }}
-                            onFocus={() => {
-                              if (lastPointerType.current === "touch") return;
-                              setHoverScore(toggleScore);
-                            }}
-                            onBlur={() => setHoverScore(null)}
-                            onClick={(e) => {
-                              const isTouch =
-                                lastPointerType.current === "touch" ||
-                                (typeof window !== "undefined" &&
-                                  window.matchMedia?.(
-                                    "(hover: none) and (pointer: coarse)",
-                                  )?.matches &&
-                                  e.clientX === 0 &&
-                                  e.clientY === 0);
-                              const hasPointerCoords =
-                                e.clientX !== 0 || e.clientY !== 0;
-                              const chosenScore =
-                                isTouch || !hasPointerCoords
-                                  ? toggleScore
-                                  : scoreFromPointer(e, starIdx);
-                              setHoverScore(null);
-                              onPersonalChange(
-                                {
-                                  ...data,
-                                  ...item,
-                                  ...(personalItem?.id != null
-                                    ? { id: personalItem.id }
-                                    : {}),
-                                },
-                                { rating: chosenScore },
-                              );
-                            }}
-                            className={fillState !== "empty" ? "selected" : ""}
-                          >
-                            <span className="td-star-wrap" aria-hidden="true">
-                              <span className="td-star-base">
-                                <Icon name="starFill" size={26} />
-                              </span>
-                              <span className="td-star-fill">
-                                <span className="td-star-clip">
-                                  <Icon name="starFill" size={26} />
-                                </span>
-                              </span>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </>
-                );
-              })()}
-              <NeonSelect
-                variant="status"
-                className="td-status-select"
-                ariaLabel={w("Watch status", "ყურების სტატუსი")}
-                value={personalItem?.status || "want"}
-                options={[
-                  {
-                    value: "want",
-                    label: w("Want to watch", "მინდა ვუყურო"),
-                    icon: "playOutline",
-                  },
-                  {
-                    value: "watching",
-                    label: w("Watching", "ვუყურებ"),
-                    icon: "check",
-                  },
-                  {
-                    value: "seen",
-                    label: w("Watched", "ნანახი"),
-                    icon: "flag",
-                  },
-                  {
-                    value: "dropped",
-                    label: w("Dropped", "მიტოვებული"),
-                    icon: "ban",
-                  },
-                ]}
-                onChange={(next) =>
+                const currentStatus = personalItem?.status || "";
+                const statusOptions = [
+                  { value: "want", label: "Want to watch", icon: "bookmark" },
+                  { value: "watching", label: "Watching", icon: "playOutline" },
+                  { value: "seen", label: "Watched", icon: "check" },
+                  { value: "dropped", label: "Dropped", icon: "close" },
+                ];
+                const saveScore = (nextScore) => {
+                  const clamped = Math.max(
+                    1,
+                    Math.min(10, Math.round(nextScore * 2) / 2),
+                  );
                   onPersonalChange(
                     {
                       ...data,
@@ -399,19 +265,126 @@ export default function TitleDetails({
                         ? { id: personalItem.id }
                         : {}),
                     },
-                    { status: next },
-                  )
-                }
-              />
-              <span className="td-note">
-                <Icon name="check" size={14} />
-                <span>
-                  {w(
-                    "Your rating and watch status are saved to your collection.",
-                    "შეფასება და სტატუსი შენს კოლექციაში ინახება.",
-                  )}
-                </span>
-              </span>
+                    { rating: clamped },
+                  );
+                };
+                return (
+                  <>
+                    <div className="td-personal-head">
+                      <h3>{rateHeading}</h3>
+                      <div className="td-score-controls">
+                        {currentRating > 0 && (
+                          <button
+                            type="button"
+                            className="td-score-step"
+                            aria-label="Decrease rating by 0.5"
+                            title="-0.5"
+                            disabled={currentRating <= 1}
+                            onClick={() => saveScore(currentRating - 0.5)}
+                          >
+                            −
+                          </button>
+                        )}
+                        <span
+                          className={`td-score-pill${displayScore ? " has-score" : ""}`}
+                        >
+                          {displayScore ? `${displayScore} / 10` : "Not rated"}
+                        </span>
+                        {currentRating > 0 && (
+                          <button
+                            type="button"
+                            className="td-score-step"
+                            aria-label="Increase rating by 0.5"
+                            title="+0.5"
+                            disabled={currentRating >= 10}
+                            onClick={() => saveScore(currentRating + 0.5)}
+                          >
+                            +
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <div
+                      className={`td-stars td-stars-10${hoverScore !== null ? " hovering" : ""}`}
+                      role="group"
+                      aria-label={w("Your rating", "შენი შეფასება")}
+                      onMouseLeave={() => setHoverScore(null)}
+                      onPointerLeave={() => setHoverScore(null)}
+                    >
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => {
+                        const fillState =
+                          displayScore >= score
+                            ? "full"
+                            : displayScore >= score - 0.5
+                              ? "half"
+                              : "empty";
+                        return (
+                          <button
+                            type="button"
+                            key={score}
+                            data-fill={fillState}
+                            aria-label={`Rate ${score} out of 10`}
+                            title={`${score} / 10`}
+                            aria-pressed={currentRating === score}
+                            onMouseEnter={() => setHoverScore(score)}
+                            onFocus={() => setHoverScore(score)}
+                            onBlur={() => setHoverScore(null)}
+                            onClick={() => {
+                              setHoverScore(null);
+                              saveScore(score);
+                            }}
+                            className={fillState !== "empty" ? "selected" : ""}
+                          >
+                            <span className="td-star-wrap" aria-hidden="true">
+                              <span className="td-star-base">
+                                <Icon name="starFill" size={20} />
+                              </span>
+                              <span className="td-star-fill">
+                                <span className="td-star-clip">
+                                  <Icon name="starFill" size={20} />
+                                </span>
+                              </span>
+                            </span>
+                            <span className="td-star-num">{score}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div
+                      className="td-status-pills"
+                      role="group"
+                      aria-label="Watch status"
+                    >
+                      {statusOptions.map((opt) => {
+                        const isActive = currentStatus === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            aria-pressed={isActive}
+                            className={`td-status-pill${isActive ? " is-active" : ""}`}
+                            onClick={() =>
+                              onPersonalChange(
+                                {
+                                  ...data,
+                                  ...item,
+                                  ...(personalItem?.id != null
+                                    ? { id: personalItem.id }
+                                    : {}),
+                                },
+                                { status: opt.value },
+                              )
+                            }
+                          >
+                            <Icon name={opt.icon} size={13} />
+                            <span>{opt.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
               {personalItem && onRemove && (
                 <button
                   type="button"
@@ -421,7 +394,8 @@ export default function TitleDetails({
                     onClose();
                   }}
                 >
-                  {w("Remove from collection", "კოლექციიდან წაშლა")}
+                  <Icon name="trash" size={13} />
+                  <span>{w("Remove from collection", "კოლექციიდან წაშლა")}</span>
                 </button>
               )}
             </section>
