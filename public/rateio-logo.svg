@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="38%" r="64%">
-      <stop offset="0%" stop-color="#2b2212" />
-      <stop offset="52%" stop-color="#110e09" />
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#2e2413" />
+      <stop offset="52%" stop-color="#120e09" />
       <stop offset="100%" stop-color="#070604" />
     </radialGradient>
     <linearGradient id="goldMain" x1="140" y1="110" x2="380" y2="410" gradientUnits="userSpaceOnUse">
@@ -15,8 +15,7 @@
       <stop offset="100%" stop-color="#5d4410" stop-opacity="0.18" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
-  <rect x="7" y="7" width="498" height="498" rx="105" stroke="#c6a04a" stroke-opacity="0.42" stroke-width="7" />
+  <rect width="512" height="512" fill="url(#bgGlow)" />
   <path
     d="M150 124C150 112.954 158.954 104 170 104H272C333.856 104 374 139.2 374 193C374 233.4 350.8 263.4 313.5 274.8L371.4 379.5C377.4 390.4 369.5 404 357 404H313.2C304.2 404 295.9 399.1 291.6 391.2L242.5 292H214V384C214 395.046 205.046 404 194 404H170C158.954 404 150 395.046 150 384V124ZM214 158V238H267C294.2 238 310 223.4 310 198C310 172.6 294.2 158 267 158H214Z"
     fill="url(#goldMain)"
