@@ -45,6 +45,8 @@ export default function ReleaseHome({
   };
   const pickedStart = useRef(false);
   const stripCentered = useRef(false);
+  const prevSlideRef = useRef(7);
+  const recenterTimerRef = useRef(null);
   const features = useMemo(
     () =>
       rotateReleases(featuredReleases, startIndex).map((item) =>
@@ -300,37 +302,105 @@ export default function ReleaseHome({
     };
   }, [heroItems, startReady, category]);
 
+  const loopedHeroItems = useMemo(() => {
+    if (!heroItems.length) return [];
+    const out = [];
+    for (let copy = 0; copy < 3; copy++) {
+      for (let idx = 0; idx < heroItems.length; idx++) {
+        out.push({
+          item: heroItems[idx],
+          idx,
+          copy,
+          loopIdx: copy * heroItems.length + idx,
+        });
+      }
+    }
+    return out;
+  }, [heroItems]);
+
   useEffect(() => {
     if (category) {
       stripCentered.current = false;
       return;
     }
-    if (!startReady) return;
+    if (!startReady || !heroItems.length) return;
     const track = stripTrack.current;
     if (!track) return;
-    const card = track.querySelector(`[data-slide-idx="${slide}"]`);
-    if (!card) return;
+
+    if (recenterTimerRef.current) {
+      window.clearTimeout(recenterTimerRef.current);
+      recenterTimerRef.current = null;
+    }
+
+    const n = heroItems.length;
+    const prev = prevSlideRef.current;
+    prevSlideRef.current = slide;
+
     const isInitial = !stripCentered.current;
     stripCentered.current = true;
+
+    const wrappedForward = !isInitial && prev === n - 1 && slide === 0;
+    const wrappedBackward = !isInitial && prev === 0 && slide === n - 1;
+    const middleLoopIdx = n + slide;
+    const animateLoopIdx = wrappedForward
+      ? 2 * n
+      : wrappedBackward
+        ? n - 1
+        : middleLoopIdx;
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const centerNow = () => {
+
+    const scrollToLoopIdx = (loopIdx, behavior) => {
+      const card = track.querySelector(`[data-loop-idx="${loopIdx}"]`);
+      if (!card) return;
       const targetLeft = Math.max(
         0,
         card.offsetLeft - track.clientWidth / 2 + card.offsetWidth / 2,
       );
-      track.scrollTo({
-        left: targetLeft,
-        behavior: isInitial || reducedMotion ? "auto" : "smooth",
-      });
+      track.scrollTo({ left: targetLeft, behavior });
     };
-    centerNow();
+
+    const behavior = isInitial || reducedMotion ? "auto" : "smooth";
+    scrollToLoopIdx(animateLoopIdx, behavior);
+
     if (isInitial) {
-      const raf = window.requestAnimationFrame(centerNow);
+      const raf = window.requestAnimationFrame(() =>
+        scrollToLoopIdx(middleLoopIdx, "auto"),
+      );
       return () => window.cancelAnimationFrame(raf);
     }
-  }, [slide, startReady, startIndex, category]);
+
+    if ((wrappedForward || wrappedBackward) && !reducedMotion) {
+      recenterTimerRef.current = window.setTimeout(() => {
+        recenterTimerRef.current = null;
+        scrollToLoopIdx(middleLoopIdx, "auto");
+      }, 420);
+      return () => {
+        if (recenterTimerRef.current) {
+          window.clearTimeout(recenterTimerRef.current);
+          recenterTimerRef.current = null;
+        }
+      };
+    }
+  }, [slide, startReady, startIndex, category, heroItems.length]);
+
+  function handleStripScroll() {
+    const track = stripTrack.current;
+    const n = heroItems.length;
+    if (!track || n < 2 || recenterTimerRef.current) return;
+    const firstCopyCard = track.querySelector(`[data-loop-idx="0"]`);
+    const secondCopyCard = track.querySelector(`[data-loop-idx="${n}"]`);
+    if (!firstCopyCard || !secondCopyCard) return;
+    const setWidth = secondCopyCard.offsetLeft - firstCopyCard.offsetLeft;
+    if (setWidth <= 0) return;
+    if (track.scrollLeft < setWidth * 0.25) {
+      track.scrollLeft += setWidth;
+    } else if (track.scrollLeft > setWidth * 1.75) {
+      track.scrollLeft -= setWidth;
+    }
+  }
 
   useEffect(() => {
     if (
@@ -570,19 +640,21 @@ export default function ReleaseHome({
             <div
               {...stripDrag}
               ref={stripTrack}
+              onScroll={handleStripScroll}
               className="cinema-strip"
               role="listbox"
               aria-label={w("Featured posters", "გამორჩეული პოსტერები")}
             >
-              {heroItems.map((item, idx) => {
+              {loopedHeroItems.map(({ item, idx, copy, loopIdx }) => {
                 const isActive = idx === slide;
                 return (
                   <button
-                    key={`${startIndex}-${item.id}`}
+                    key={`${startIndex}-${copy}-${item.id}`}
                     type="button"
                     role="option"
                     aria-selected={isActive}
                     data-slide-idx={idx}
+                    data-loop-idx={loopIdx}
                     data-active={isActive}
                     className={`cinema-poster-card${isActive ? " is-active" : ""}`}
                     onClick={() => setSlide(idx)}
@@ -593,7 +665,7 @@ export default function ReleaseHome({
                         "w780",
                       )}
                       alt={item.title}
-                      loading={Math.abs(idx - slide) <= 5 ? "eager" : "lazy"}
+                      loading={copy === 1 && Math.abs(idx - slide) <= 5 ? "eager" : "lazy"}
                       draggable={false}
                     />
                   </button>
