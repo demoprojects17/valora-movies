@@ -205,7 +205,12 @@ html[data-theme="night"] body {
   flex-shrink: 0;
 }
 
+.cinema-tools .top-search.cinema-search {
+  order: 1 !important;
+}
+
 .cinema-tools .auth-area {
+  order: 2 !important;
   margin-left: 0 !important;
 }
 
