@@ -483,6 +483,25 @@ export default function VeloraApp({ initialPage = "discover" }) {
   const isLegal = isPrivacy || isTerms;
   const isCabinet = initialPage === "library";
   const [detailItem, setDetailItem] = useState(null);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef(null);
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const onPointerDown = (e) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setProfileMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [profileMenuOpen]);
   const [theme, setTheme] = useState("night");
   useEffect(() => {
     setTheme(
@@ -1538,80 +1557,147 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 )}
               </div>
               <div id="authArea" className="auth-area">
-                {themeButton}
-                <Link
-                  href="/settings"
-                  className="theme-toggle settings-toggle"
-                  aria-label={w("Settings", "პარამეტრები")}
-                  title={w("Settings", "პარამეტრები")}
-                  aria-current={settings ? "page" : undefined}
-                  onClick={() => {
-                    setModal(null);
-                    setDetailItem(null);
-                  }}
-                >
-                  <Icon name="settings" size={18} />
-                </Link>
-                {user ? (
-                  <button
-                    type="button"
-                    className={`auth-user${isPremium ? " is-premium" : ""}`}
-                    aria-label={w("Open my cabinet", "ჩემი კაბინეტის გახსნა")}
-                    title={t("cabinet")}
-                    onClick={() => {
-                      setModal(null);
-                      setDetailItem(null);
-                      router.push("/cabinet");
-                    }}
-                  >
-                    {isPremium && !headerFrameMeta?.image && (
-                      <span className="avatar-premium-crown" aria-hidden="true">
-                        <Icon name="crownFill" size={16} />
-                      </span>
-                    )}
-                    <span
-                      className={`auth-avatar${headerFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                <div className="cinema-profile-wrap" ref={profileMenuRef}>
+                  {user ? (
+                    <button
+                      type="button"
+                      className={`auth-user${isPremium ? " is-premium" : ""}${profileMenuOpen ? " is-open" : ""}`}
+                      aria-label={w("Account menu", "ანგარიშის მენიუ")}
+                      title={w("Account menu", "ანგარიშის მენიუ")}
+                      aria-haspopup="menu"
+                      aria-expanded={profileMenuOpen}
+                      onClick={() => setProfileMenuOpen((v) => !v)}
                     >
-                      <span className="auth-avatar-inner">
-                        <ProfileAvatar
-                          user={user}
-                          fallback={(user.email || "U")[0]}
-                        />
-                      </span>
-                      {headerFrameMeta?.image && (
-                        <img
-                          className="avatar-art-frame"
-                          src={headerFrameMeta.image}
-                          alt=""
-                          aria-hidden="true"
-                          onError={(e) => {
-                            e.currentTarget.style.display = "none";
-                          }}
-                        />
+                      {isPremium && !headerFrameMeta?.image && (
+                        <span className="avatar-premium-crown" aria-hidden="true">
+                          <Icon name="crownFill" size={16} />
+                        </span>
                       )}
-                    </span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className={`theme-toggle auth-btn${modal === "auth" ? " is-active" : ""}`}
-                    aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
-                    title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
-                    onClick={() => {
-                      setDetailItem(null);
-                      if (modal === "auth") {
-                        close();
-                        return;
-                      }
-                      setAuthMode("signin");
-                      setEmail("");
-                      setPassword("");
-                      setModal("auth");
-                    }}
-                  >
-                    <Icon name="user" size={18} />
-                  </button>
-                )}
+                      <span
+                        className={`auth-avatar${headerFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                      >
+                        <span className="auth-avatar-inner">
+                          <ProfileAvatar
+                            user={user}
+                            fallback={(user.email || "U")[0]}
+                          />
+                        </span>
+                        {headerFrameMeta?.image && (
+                          <img
+                            className="avatar-art-frame"
+                            src={headerFrameMeta.image}
+                            alt=""
+                            aria-hidden="true"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className={`theme-toggle auth-btn${profileMenuOpen || modal === "auth" ? " is-active" : ""}`}
+                      aria-label={w("Account menu", "ანგარიშის მენიუ")}
+                      title={w("Account menu", "ანგარიშის მენიუ")}
+                      aria-haspopup="menu"
+                      aria-expanded={profileMenuOpen}
+                      onClick={() => setProfileMenuOpen((v) => !v)}
+                    >
+                      <Icon name="user" size={18} />
+                    </button>
+                  )}
+
+                  {profileMenuOpen && (
+                    <div
+                      className="cinema-profile-menu"
+                      role="menu"
+                      aria-label={w("Account menu", "ანგარიშის მენიუ")}
+                    >
+                      {user && (
+                        <>
+                          <div className="cinema-pm-user">
+                            <strong>
+                              {user.user_metadata?.display_name ||
+                                user.user_metadata?.full_name ||
+                                user.user_metadata?.name ||
+                                user.email?.split("@")[0]}
+                            </strong>
+                            <span>{user.email}</span>
+                          </div>
+                          <div className="cinema-pm-divider" role="separator" />
+                        </>
+                      )}
+
+                      <Link
+                        href="/settings"
+                        role="menuitem"
+                        className={`cinema-pm-item${settings ? " is-current" : ""}`}
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          setModal(null);
+                          setDetailItem(null);
+                        }}
+                      >
+                        <Icon name="settings" size={16} />
+                        <span>{w("Settings", "პარამეტრები")}</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="cinema-pm-item"
+                        onClick={toggleTheme}
+                      >
+                        <Icon name={theme === "night" ? "sun" : "moon"} size={16} />
+                        <span>
+                          {theme === "night"
+                            ? w("Bright mode", "ნათელი რეჟიმი")
+                            : w("Night mode", "ბნელი რეჟიმი")}
+                        </span>
+                        <em className="cinema-pm-badge">
+                          {theme === "night" ? "Dark" : "Light"}
+                        </em>
+                      </button>
+
+                      <div className="cinema-pm-divider" role="separator" />
+
+                      {user ? (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="cinema-pm-item is-danger"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            signOut();
+                          }}
+                        >
+                          <span>{w("Log out", "გამოსვლა")}</span>
+                          <Icon name="arrow" size={14} className="cinema-pm-trail" />
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="cinema-pm-item is-accent"
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            setDetailItem(null);
+                            setAuthMode("signin");
+                            setEmail("");
+                            setPassword("");
+                            setModal("auth");
+                          }}
+                        >
+                          <Icon name="user" size={16} />
+                          <span>{w("Log in", "შესვლა")}</span>
+                          <Icon name="arrow" size={14} className="cinema-pm-trail" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </header>
