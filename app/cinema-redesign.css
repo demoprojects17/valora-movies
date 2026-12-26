@@ -3708,7 +3708,15 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     padding-top: 72px !important;
   }
 
-  .app > main.cinema-main:not(.is-hero-page) #view {
+  .app > main.cinema-main:not(.is-hero-page) .page-heading,
+  .app > main.cinema-main:not(.is-hero-page) #profileDlg,
+  .app > main.cinema-main:not(.is-hero-page) #view,
+  .cinema-cabinet-tabs {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .app > main.cinema-main:not(.is-hero-page) #view:has(.cinema-below) {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
@@ -3724,6 +3732,63 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
 
   .app .r-home .r-grid {
     gap: 10px;
+  }
+
+  /* Clean, aligned cabinet cards on mobile */
+  .app .grid {
+    gap: 10px !important;
+  }
+
+  .app .cab-card {
+    min-width: 0;
+  }
+
+  .app .cab-card .cab-surface {
+    overflow: hidden;
+  }
+
+  .app .cab-card .cab-top {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .app .cab-card .cab-kind,
+  .app .cab-card .cab-score {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .app .cab-card .cab-del {
+    width: 26px;
+    height: 26px;
+  }
+
+  .app .cab-card .cab-body {
+    padding: 10px 9px 9px;
+    gap: 6px;
+  }
+
+  .app .cab-card .cab-title {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .app .cab-card .cab-meta {
+    gap: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .app .cab-card .cab-meta-sep,
+  .app .cab-card .cab-meta-tag {
+    display: none;
+  }
+
+  .app .cab-card .cab-status-select {
+    font-size: 12px;
+    min-height: 30px;
+    padding: 4px 8px;
   }
 
   .cinema-meta-row {
