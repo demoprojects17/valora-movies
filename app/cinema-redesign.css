@@ -3708,8 +3708,22 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     padding-top: 72px !important;
   }
 
+  .app > main.cinema-main:not(.is-hero-page) #view {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .cinema-below {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
   .app > main.cinema-main:not(.is-hero-page) .cinema-below {
     padding-top: 10px;
+  }
+
+  .app .r-home .r-grid {
+    gap: 10px;
   }
 
   .cinema-meta-row {
