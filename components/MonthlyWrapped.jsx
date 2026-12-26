@@ -10,8 +10,6 @@ import {
   listWrappedMonths,
 } from "../lib/wrapped";
 
-const DISMISS_PREFIX = "rateio_wrapped_dismissed_";
-
 function drawRoundedRect(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
@@ -736,26 +734,6 @@ export default function MonthlyWrappedBanner({
     () => buildMonthlyWrapped(items, defaultKey, lang),
     [items, defaultKey, lang],
   );
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    try {
-      setDismissed(
-        window.localStorage.getItem(`${DISMISS_PREFIX}${defaultKey}`) === "1",
-      );
-    } catch {
-      setDismissed(false);
-    }
-  }, [defaultKey]);
-
-  const handleDismiss = () => {
-    setDismissed(true);
-    try {
-      window.localStorage.setItem(`${DISMISS_PREFIX}${defaultKey}`, "1");
-    } catch {}
-  };
-
-  if (dismissed) return null;
 
   return (
     <section
@@ -779,14 +757,6 @@ export default function MonthlyWrappedBanner({
         <Link href="/wrapped" className="mw-open-btn">
           {w("Open wrapped", "შეჯამების ნახვა")}
         </Link>
-        <button
-          type="button"
-          className="mw-dismiss-btn"
-          aria-label={w("Dismiss", "დამალვა")}
-          onClick={handleDismiss}
-        >
-          <Icon name="close" size={16} />
-        </button>
       </div>
     </section>
   );
