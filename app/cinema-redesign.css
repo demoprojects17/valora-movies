@@ -71,10 +71,10 @@ html[data-theme="night"] body {
   left: 0;
   right: 0;
   z-index: 60;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   height: 76px;
   padding: 0 clamp(24px, 4.5vw, 68px);
   margin: 0 !important;
@@ -101,6 +101,7 @@ html[data-theme="night"] body {
 .cinema-brand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 8px;
   text-decoration: none;
   flex-shrink: 0;
@@ -128,12 +129,13 @@ html[data-theme="night"] body {
   letter-spacing: 0.06em;
 }
 
-/* Center-right clean underline navigation */
+/* Centered clean underline navigation */
 .cinema-nav {
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: clamp(18px, 2.4vw, 34px);
-  margin-left: auto;
+  margin: 0;
 }
 
 .cinema-nav-link {
@@ -195,15 +197,17 @@ html[data-theme="night"] body {
 .cinema-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-self: end;
+  gap: 10px;
   flex-shrink: 0;
 }
 
+.cinema-tools .auth-area {
+  margin-left: 0 !important;
+}
+
 .cinema-divider {
-  width: 1px;
-  height: 18px;
-  background: rgba(255, 255, 255, 0.24);
-  margin: 0 4px;
+  display: none;
 }
 
 /* Expandable Search Bar */
@@ -212,6 +216,7 @@ html[data-theme="night"] body {
   display: inline-flex;
   align-items: center;
   width: 38px;
+  min-width: 0 !important;
   max-width: none !important;
   flex: 0 0 auto !important;
   height: 38px;
@@ -1117,6 +1122,8 @@ html[data-theme="bright"] .cinema-cab-tab.active {
    ========================================================================== */
 @media (max-width: 960px) {
   .app > main .top.cinema-top {
+    display: flex;
+    justify-content: space-between;
     height: auto;
     flex-wrap: wrap;
     padding: 12px 18px;

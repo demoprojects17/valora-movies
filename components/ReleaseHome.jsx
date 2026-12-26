@@ -189,24 +189,32 @@ export default function ReleaseHome({
       stripCentered.current = false;
       return;
     }
+    if (!startReady) return;
     const track = stripTrack.current;
     if (!track) return;
     const card = track.querySelector(`[data-slide-idx="${slide}"]`);
     if (!card) return;
-    const targetLeft = Math.max(
-      0,
-      card.offsetLeft - track.clientWidth / 2 + card.offsetWidth / 2,
-    );
     const isInitial = !stripCentered.current;
     stripCentered.current = true;
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    track.scrollTo({
-      left: targetLeft,
-      behavior: isInitial || reducedMotion ? "auto" : "smooth",
-    });
-  }, [slide, startReady, category]);
+    const centerNow = () => {
+      const targetLeft = Math.max(
+        0,
+        card.offsetLeft - track.clientWidth / 2 + card.offsetWidth / 2,
+      );
+      track.scrollTo({
+        left: targetLeft,
+        behavior: isInitial || reducedMotion ? "auto" : "smooth",
+      });
+    };
+    centerNow();
+    if (isInitial) {
+      const raf = window.requestAnimationFrame(centerNow);
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, [slide, startReady, startIndex, category]);
 
   useEffect(() => {
     if (
