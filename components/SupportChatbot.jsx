@@ -13,11 +13,11 @@ import {
 const LANG_STORAGE_KEY = "rateio.chatbot.lang";
 const QUICK_FAQS = getQuickFaqs();
 
-function makeGreetingMessage(lang) {
+function makeGreetingMessage() {
   return {
     id: `greet-${Date.now()}`,
     role: "bot",
-    text: CHATBOT_UI[lang].greeting,
+    text: CHATBOT_UI.en.greeting,
     actions: [],
     followUps: [],
     isGreeting: true,
@@ -26,10 +26,10 @@ function makeGreetingMessage(lang) {
 
 export default function SupportChatbot() {
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState("ka");
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState(() => [makeGreetingMessage("ka")]);
+  const [messages, setMessages] = useState(() => [makeGreetingMessage()]);
   const [isTyping, setIsTyping] = useState(false);
+  const lang = "en";
 
   const listRef = useRef(null);
   const inputRef = useRef(null);
@@ -56,11 +56,7 @@ export default function SupportChatbot() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === "ka" || saved === "en") {
-        setLang(saved);
-        setMessages([makeGreetingMessage(saved)]);
-      }
+      localStorage.removeItem(LANG_STORAGE_KEY);
     } catch {}
   }, []);
 
@@ -86,25 +82,12 @@ export default function SupportChatbot() {
     }
   }, [open]);
 
-  const ui = CHATBOT_UI[lang];
-
-  const switchLang = (nextLang) => {
-    if (nextLang === lang) return;
-    setLang(nextLang);
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, nextLang);
-    } catch {}
-    setMessages((prev) =>
-      prev.length === 1 && prev[0].isGreeting
-        ? [makeGreetingMessage(nextLang)]
-        : prev
-    );
-  };
+  const ui = CHATBOT_UI.en;
 
   const resetChat = () => {
     clearPendingTimers();
     setIsTyping(false);
-    setMessages([makeGreetingMessage(lang)]);
+    setMessages([makeGreetingMessage()]);
     setInput("");
   };
 
@@ -194,13 +177,7 @@ export default function SupportChatbot() {
     const trimmed = input.trim();
     if (!trimmed) return;
 
-    const replyLang = detectQueryLang(trimmed, lang);
-    if (replyLang !== lang) {
-      setLang(replyLang);
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, replyLang);
-      } catch {}
-    }
+    const replyLang = "en";
 
     setInput("");
     clearPendingTimers();
@@ -316,27 +293,6 @@ export default function SupportChatbot() {
             </div>
 
             <div className="rateio-chatbot-controls">
-              <div
-                className="rateio-chatbot-lang"
-                role="group"
-                aria-label="Language"
-              >
-                <button
-                  type="button"
-                  className={lang === "ka" ? "active" : ""}
-                  onClick={() => switchLang("ka")}
-                >
-                  KA
-                </button>
-                <button
-                  type="button"
-                  className={lang === "en" ? "active" : ""}
-                  onClick={() => switchLang("en")}
-                >
-                  EN
-                </button>
-              </div>
-
               <button
                 type="button"
                 className="rateio-chatbot-icon-btn"

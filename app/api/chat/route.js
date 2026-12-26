@@ -17,7 +17,7 @@ Key facts about RateIO:
 - Support email: demurigegia0@gmail.com.
 
 Rules:
-- Reply in the exact same language as the user's message (Georgian if Georgian, English if English).
+- Always reply in English.
 - Keep replies concise (2–4 sentences), natural, warm, and helpful — no markdown headers or bullet walls.
 - You can answer both questions about RateIO and brief general questions about movies, anime, or series.`;
 
@@ -101,8 +101,7 @@ export async function POST(request) {
     return Response.json({ error: "empty_message" }, { status: 400 });
   }
 
-  const fallbackLang = body?.lang === "en" ? "en" : "ka";
-  const lang = detectQueryLang(message, fallbackLang);
+  const lang = "en";
   const matched = matchFaq(message);
 
   const geminiKey = process.env.GEMINI_API_KEY || "";
