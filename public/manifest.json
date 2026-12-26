@@ -2,12 +2,13 @@
   "name": "RateIO",
   "short_name": "RateIO",
   "description": "Movies, anime and series tracker",
-  "start_url": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0907",
-  "theme_color": "#0a0907",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
