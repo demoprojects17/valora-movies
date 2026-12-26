@@ -39,9 +39,11 @@ export default function NeonSelect({
     const rect = el.getBoundingClientRect();
     const isRating = variant === "rating";
     const menuWidth = isRating
-      ? Math.max(rect.width, 108)
+      ? Math.max(rect.width, 212)
       : Math.max(rect.width, 178);
-    const estHeight = Math.min(options.length * 40 + 18, 360);
+    const estHeight = isRating
+      ? 238
+      : Math.min(options.length * 40 + 18, 360);
     const spaceBelow = window.innerHeight - rect.bottom - 10;
     const spaceAbove = rect.top - 10;
     const openUp = spaceBelow < estHeight && spaceAbove > spaceBelow;
