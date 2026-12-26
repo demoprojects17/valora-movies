@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
-import TitleDetails from "./TitleDetails";
 import ReleaseRow from "./ReleaseRow";
 import AiRecommender from "./AiRecommender";
 import { useDragScroll } from "../lib/useDragScroll";
@@ -29,13 +28,17 @@ export default function ReleaseHome({
   setCategory,
   isPremium = false,
   onOpenPremium,
+  onOpenDetails,
+  detailOpen = false,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
   const [slide, setSlide] = useState(7),
     [startIndex, setStartIndex] = useState(0),
     [startReady, setStartReady] = useState(false),
-    [stripPaused, setStripPaused] = useState(false),
-    [detail, setDetail] = useState(null);
+    [stripPaused, setStripPaused] = useState(false);
+  const openDetail = (entry) => {
+    if (onOpenDetails && entry) onOpenDetails(localizeRelease(entry, lang));
+  };
   const pickedStart = useRef(false);
   const stripCentered = useRef(false);
   const features = useMemo(
@@ -220,7 +223,7 @@ export default function ReleaseHome({
     if (
       !startReady ||
       category ||
-      detail ||
+      detailOpen ||
       stripPaused ||
       heroItems.length < 2
     )
@@ -230,7 +233,7 @@ export default function ReleaseHome({
       setSlide((current) => wrapSlideIndex(current + 1, heroItems.length));
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [startReady, category, detail, stripPaused, heroItems.length, slide]);
+  }, [startReady, category, detailOpen, stripPaused, heroItems.length, slide]);
 
   function goToSlide(index) {
     if (!heroItems.length) return;
@@ -380,7 +383,7 @@ export default function ReleaseHome({
                 <button
                   type="button"
                   className="cinema-see-more"
-                  onClick={() => setDetail(activeHero)}
+                  onClick={() => openDetail(activeHero)}
                 >
                   {w("See more", "ვრცლად")}
                 </button>
@@ -397,7 +400,7 @@ export default function ReleaseHome({
                 <button
                   type="button"
                   className="cinema-btn-gold"
-                  onClick={() => setDetail(activeHero)}
+                  onClick={() => openDetail(activeHero)}
                 >
                   <Icon name="playFill" size={14} />
                   <span>{w("Watch now", "ნახვა")}</span>
@@ -527,7 +530,7 @@ export default function ReleaseHome({
                   type="button"
                   className="r-card-open"
                   aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
-                  onClick={() => setDetail(item)}
+                  onClick={() => openDetail(item)}
                 />
                 {item.rating && (
                   <span
@@ -677,7 +680,7 @@ export default function ReleaseHome({
           isPremium={isPremium}
           isSaved={isSaved}
           onSave={save}
-          onOpenDetail={(rec) => setDetail(rec)}
+          onOpenDetail={(rec) => openDetail(rec)}
           onOpenPremium={onOpenPremium}
         />
       )}
@@ -822,7 +825,7 @@ export default function ReleaseHome({
                         type="button"
                         className="r-card-open"
                         aria-label={`${item.title} — ${w("Details", "დეტალები")}`}
-                        onClick={() => setDetail(item)}
+                        onClick={() => openDetail(item)}
                       />
                       <span className="r-card-badge">
                         <Icon name={kindIcon} size={13} />
@@ -1008,69 +1011,6 @@ export default function ReleaseHome({
           )}
         </span>
       </div>
-
-      {detail && (
-        <TitleDetails
-          item={localizeRelease(detail, lang)}
-          personalItem={
-            items.find((entry) => entry.id === detail.id) ||
-            items.find(
-              (entry) =>
-                detail.tmdbId &&
-                entry.tmdbId === detail.tmdbId &&
-                entry.media === detail.media,
-            ) ||
-            items.find(
-              (entry) =>
-                entry.title.toLowerCase() === detail.title.toLowerCase(),
-            )
-          }
-          onPersonalChange={onPersonalChange}
-          onRemove={onRemove}
-          lang={lang}
-          onClose={() => setDetail(null)}
-          actions={
-            <>
-              <button
-                type="button"
-                className="td-btn-primary"
-                onClick={() => {
-                  const selected = detail;
-                  setDetail(null);
-                  onTrailer({
-                    ...selected,
-                    kind:
-                      selected.category === "movies"
-                        ? "Film"
-                        : selected.category === "series"
-                          ? "Series"
-                          : "Anime",
-                    year:
-                      selected.year ||
-                      String(selected.date || "").match(/\b\d{4}\b/)?.[0],
-                  });
-                }}
-              >
-                <Icon name="playFill" size={14} />
-                <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
-              </button>
-              <button
-                type="button"
-                className={`td-btn-ghost${isSaved(detail) ? " saved" : ""}`}
-                disabled={isSaved(detail)}
-                onClick={() => save(detail)}
-              >
-                <Icon name={isSaved(detail) ? "check" : "plus"} size={15} />
-                <span>
-                  {isSaved(detail)
-                    ? w("In your collection", "შენახულია სანახავ სიაში")
-                    : w("Add to watchlist", "სანახავ სიაში დამატება")}
-                </span>
-              </button>
-            </>
-          }
-        />
-      )}
       </div>
     </div>
   );

@@ -566,7 +566,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [episode, setEpisode] = useState(1),
     [trailer, setTrailer] = useState(null),
     [searchOpen, setSearchOpen] = useState(false),
-    [navScrolled, setNavScrolled] = useState(false);
+    [navScrolled, setNavScrolled] = useState(false),
+    [detailScrolled, setDetailScrolled] = useState(false);
   const fileRef = useRef(null),
     lbRef = useRef(null),
     titleRef = useRef(null),
@@ -1252,13 +1253,17 @@ export default function VeloraApp({ initialPage = "discover" }) {
             className={`top cinema-top${
               modal === "auth"
                 ? " is-auth-open"
-                : !settings &&
-                    discover &&
-                    !releaseCategory &&
-                    search.trim().length < 2 &&
-                    !navScrolled
-                  ? " is-hero-overlay"
-                  : " is-solid"
+                : detailItem
+                  ? detailScrolled
+                    ? " is-solid"
+                    : " is-hero-overlay"
+                  : !settings &&
+                      discover &&
+                      !releaseCategory &&
+                      search.trim().length < 2 &&
+                      !navScrolled
+                    ? " is-hero-overlay"
+                    : " is-solid"
             }`}
           >
             <Link
@@ -1267,6 +1272,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")}
               onClick={() => {
                 setModal(null);
+                setDetailItem(null);
                 setReleaseCategory(null);
                 setSearch("");
                 setSearchOpen(false);
@@ -1283,6 +1289,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <Link
                 href="/"
                 className={`cinema-nav-link${
+                  !detailItem &&
                   modal !== "auth" &&
                   discover &&
                   !releaseCategory &&
@@ -1292,6 +1299,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 }`}
                 onClick={() => {
                   setModal(null);
+                  setDetailItem(null);
                   setReleaseCategory(null);
                   setSearch("");
                   setSearchOpen(false);
@@ -1302,6 +1310,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
+                  !detailItem &&
                   modal !== "auth" &&
                   ((discover && releaseCategory === "movies") ||
                     (!discover && !settings && view === "Film"))
@@ -1310,6 +1319,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 }`}
                 onClick={() => {
                   setModal(null);
+                  setDetailItem(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("movies");
@@ -1325,6 +1335,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
+                  !detailItem &&
                   modal !== "auth" &&
                   ((discover && releaseCategory === "anime") ||
                     (!discover && !settings && view === "Anime"))
@@ -1333,6 +1344,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 }`}
                 onClick={() => {
                   setModal(null);
+                  setDetailItem(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("anime");
@@ -1348,6 +1360,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <button
                 type="button"
                 className={`cinema-nav-link${
+                  !detailItem &&
                   modal !== "auth" &&
                   ((discover && releaseCategory === "series") ||
                     (!discover && !settings && view === "Series"))
@@ -1356,6 +1369,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                 }`}
                 onClick={() => {
                   setModal(null);
+                  setDetailItem(null);
                   if (discover) {
                     setSearch("");
                     setReleaseCategory("series");
@@ -1371,15 +1385,21 @@ export default function VeloraApp({ initialPage = "discover" }) {
               <Link
                 href="/cabinet"
                 className={`cinema-nav-link${
-                  modal !== "auth" && !discover && !settings ? " active" : ""
+                  !detailItem && modal !== "auth" && !discover && !settings
+                    ? " active"
+                    : ""
                 }`}
-                onClick={() => setModal(null)}
+                onClick={() => {
+                  setModal(null);
+                  setDetailItem(null);
+                }}
               >
                 {t("cabinet")}
               </Link>
               <button
                 type="button"
                 className={`cinema-nav-link cinema-nav-ai${
+                  !detailItem &&
                   modal !== "auth" &&
                   discover &&
                   releaseCategory === "recommendations"
@@ -1387,6 +1407,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     : ""
                 }`}
                 onClick={() => {
+                  setDetailItem(null);
                   if (isPremium) {
                     setModal(null);
                     openAiFinder();
@@ -1411,6 +1432,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   aria-label={w("Search", "ძებნა")}
                   onClick={() => {
                     if (modal === "auth") setModal(null);
+                    if (detailItem) setDetailItem(null);
                     if (searchOpen && !(discover ? search : query)) {
                       setSearchOpen(false);
                     } else {
@@ -1457,7 +1479,10 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   aria-label={w("Settings", "პარამეტრები")}
                   title={w("Settings", "პარამეტრები")}
                   aria-current={settings ? "page" : undefined}
-                  onClick={() => setModal(null)}
+                  onClick={() => {
+                    setModal(null);
+                    setDetailItem(null);
+                  }}
                 >
                   <Icon name="settings" size={18} />
                 </Link>
@@ -1467,7 +1492,11 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     className={`auth-user${isPremium ? " is-premium" : ""}`}
                     aria-label={w("Open my cabinet", "ჩემი კაბინეტის გახსნა")}
                     title={t("cabinet")}
-                    onClick={() => router.push("/cabinet")}
+                    onClick={() => {
+                      setModal(null);
+                      setDetailItem(null);
+                      router.push("/cabinet");
+                    }}
                   >
                     {isPremium && !headerFrameMeta?.image && (
                       <span className="avatar-premium-crown" aria-hidden="true">
@@ -1503,6 +1532,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
                     title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
                     onClick={() => {
+                      setDetailItem(null);
                       if (modal === "auth") {
                         close();
                         return;
@@ -1598,6 +1628,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
                     lang={lang}
                     isPremium={isPremium}
                     onOpenPremium={() => setModal("premium")}
+                    onOpenDetails={setDetailItem}
+                    detailOpen={Boolean(detailItem)}
                     onSave={(item) => {
                       addItems([item]);
                       setToast(
@@ -2100,33 +2132,110 @@ export default function VeloraApp({ initialPage = "discover" }) {
           </button>
         </div>
       </Dialog>
-      {detailItem && (
-        <TitleDetails
-          item={detailItem}
-          personalItem={
-            items.find((entry) => entry.id === detailItem.id) ||
-            items.find((entry) => keyOf(entry) === keyOf(detailItem))
-          }
-          onPersonalChange={changePersonalDetails}
-          onRemove={removeItem}
-          lang={lang}
-          onClose={() => setDetailItem(null)}
-          actions={
-            <button
-              type="button"
-              className="td-btn-primary"
-              onClick={() => {
-                const selected = detailItem;
-                setDetailItem(null);
-                void playTrailer(selected);
-              }}
-            >
-              <Icon name="playFill" size={14} />
-              <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
-            </button>
-          }
-        />
-      )}
+      {detailItem && (() => {
+        const personalMatch =
+          items.find((entry) => entry.id === detailItem.id) ||
+          items.find(
+            (entry) =>
+              detailItem.tmdbId &&
+              entry.tmdbId === detailItem.tmdbId &&
+              entry.media === detailItem.media,
+          ) ||
+          items.find((entry) => keyOf(entry) === keyOf(detailItem)) ||
+          items.find(
+            (entry) =>
+              entry.title.toLowerCase() ===
+              String(detailItem.title || "").toLowerCase(),
+          );
+        const alreadySaved = Boolean(personalMatch);
+        return (
+          <TitleDetails
+            item={detailItem}
+            personalItem={personalMatch}
+            onPersonalChange={changePersonalDetails}
+            onRemove={removeItem}
+            user={user}
+            isPremium={isPremium}
+            onScrollChange={setDetailScrolled}
+            onSignIn={() => {
+              setDetailItem(null);
+              setAuthMode("signin");
+              setEmail("");
+              setPassword("");
+              setModal("auth");
+            }}
+            lang={lang}
+            onClose={() => setDetailItem(null)}
+            actions={
+              <>
+                <button
+                  type="button"
+                  className="td-btn-primary"
+                  onClick={() => {
+                    void playTrailer({
+                      ...detailItem,
+                      kind:
+                        detailItem.kind ||
+                        (detailItem.category === "movies"
+                          ? "Film"
+                          : detailItem.category === "series"
+                            ? "Series"
+                            : "Anime"),
+                      year:
+                        detailItem.year ||
+                        String(detailItem.date || "").match(/\b\d{4}\b/)?.[0],
+                    });
+                  }}
+                >
+                  <Icon name="playFill" size={14} />
+                  <span>{w("Watch trailer", "თრეილერის ნახვა")}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`td-btn-ghost${alreadySaved ? " saved" : ""}`}
+                  disabled={alreadySaved}
+                  onClick={() => {
+                    if (alreadySaved) return;
+                    addItems([
+                      {
+                        title: detailItem.title,
+                        year:
+                          detailItem.year ||
+                          String(detailItem.date || "").match(/\b\d{4}\b/)?.[0] ||
+                          "2026",
+                        tmdbId: detailItem.tmdbId,
+                        media: detailItem.media,
+                        kind:
+                          detailItem.kind ||
+                          (detailItem.category === "movies"
+                            ? "Film"
+                            : detailItem.category === "anime"
+                              ? "Anime"
+                              : "Series"),
+                        poster: detailItem.poster,
+                        overview: detailItem.overview || detailItem.description,
+                        link: detailItem.link || detailItem.source,
+                        status: "want",
+                        rating: null,
+                      },
+                    ]);
+                    setToast(
+                      w("Added to your watchlist", "დაემატა სანახავ სიას"),
+                    );
+                  }}
+                >
+                  <Icon name={alreadySaved ? "check" : "plus"} size={15} />
+                  <span>
+                    {alreadySaved
+                      ? w("In your collection", "შენახულია სანახავ სიაში")
+                      : w("Add to watchlist", "სანახავ სიაში დამატება")}
+                  </span>
+                </button>
+              </>
+            }
+          />
+        );
+      })()}
       {modal === "auth" && (
         <dialog
           id="authDlg"

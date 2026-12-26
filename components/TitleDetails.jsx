@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
 import Icon from "./Icon";
 import NeonSelect from "./NeonSelect";
+import TitleComments from "./TitleComments";
 
 export default function TitleDetails({
   item,
@@ -12,8 +13,12 @@ export default function TitleDetails({
   personalItem,
   onPersonalChange,
   onRemove,
+  user = null,
+  isPremium = false,
+  onSignIn,
+  onScrollChange,
 }) {
-  const dialog = useRef(null);
+  const pageRef = useRef(null);
   const [data, setData] = useState(null);
   const [state, setState] = useState("loading");
   const [retry, setRetry] = useState(0);
@@ -21,15 +26,22 @@ export default function TitleDetails({
   const lastPointerType = useRef("mouse");
   const w = (en, ka) => (lang === "ka" ? ka : en);
   useEffect(() => {
-    const el = dialog.current;
-    el.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      el.close();
-      document.body.style.overflow = previous;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
     };
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+  useEffect(() => {
+    if (pageRef.current) pageRef.current.scrollTop = 0;
+    onScrollChange?.(false);
+    return () => onScrollChange?.(false);
+  }, [item, onScrollChange]);
   useEffect(() => {
     let active = true;
     setData(null);
@@ -85,25 +97,13 @@ export default function TitleDetails({
         ? `https://www.themoviedb.org/${item.media}/${item.tmdbId}`
         : `https://www.themoviedb.org/search?query=${encodeURIComponent(item.title)}`;
   return (
-    <dialog
-      ref={dialog}
-      className="title-details"
+    <section
+      ref={pageRef}
+      className="title-details title-details-page"
       aria-label={item.title}
-      onCancel={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          const r = e.currentTarget.getBoundingClientRect();
-          if (
-            e.clientX < r.left ||
-            e.clientX > r.right ||
-            e.clientY < r.top ||
-            e.clientY > r.bottom
-          )
-            onClose();
-        }
-      }}
+      onScroll={(e) => onScrollChange?.(e.currentTarget.scrollTop > 28)}
     >
-      <div className="td-cover">
+      <div className="td-page-hero">
         {coverImage && (
           <img
             className="td-cover-image"
@@ -117,68 +117,72 @@ export default function TitleDetails({
           />
         )}
         <div className="td-cover-shade" />
-        <span className="td-category">
-          {categoryLabel}
-          {releaseYear ? ` / ${releaseYear}` : ""}
-        </span>
-        <button
-          type="button"
-          className="td-close"
-          aria-label={w("Close", "დახურვა")}
-          onClick={onClose}
-        >
-          <Icon name="close" size={17} />
-        </button>
+        <div className="td-page-hero-inner">
+          <div className="td-page-topbar">
+            <button
+              type="button"
+              className="td-back"
+              onClick={onClose}
+            >
+              <Icon name="chevronLeft" size={16} />
+              <span>{w("Back", "უკან")}</span>
+            </button>
+            <span className="td-category">
+              {categoryLabel}
+              {releaseYear ? ` / ${releaseYear}` : ""}
+            </span>
+          </div>
+          <div className="td-heading">
+            <div className="td-title">
+              <span className="td-kicker">
+                <span className="td-kicker-dot" aria-hidden="true" />
+                <span>{w("Your next story", "შენი შემდეგი ისტორია")}</span>
+              </span>
+              <h1>{item.title}</h1>
+              <div className="td-genres">
+                {genreList.map((g, idx) => (
+                  <span key={g}>
+                    <Icon
+                      name={idx === 0 ? "clapper" : idx === 1 ? "starFill" : "spark"}
+                      size={12}
+                    />
+                    {g}
+                  </span>
+                ))}
+                {releaseYear && (
+                  <span>
+                    <Icon name="calendar" size={12} />
+                    {releaseYear}
+                  </span>
+                )}
+              </div>
+            </div>
+            <a
+              className="td-rating"
+              href={tmdbHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.title} — ${w("Open on TMDB", "გახსნა TMDB-ზე")}`}
+              title={w("Open on TMDB", "გახსნა TMDB-ზე")}
+            >
+              <div className="td-rating-score">
+                <Icon name="starFill" size={20} />
+                <strong>{rating ? Number(rating).toFixed(1) : "—"}</strong>
+                <small>/ 10</small>
+              </div>
+              <span className="td-rating-src">
+                <span>
+                  TMDB
+                  {data?.votes ? ` · ${data.votes.toLocaleString()}` : ""}
+                </span>
+                <Icon name="external" size={12} />
+              </span>
+            </a>
+          </div>
+          {actions && <div className="td-actions">{actions}</div>}
+        </div>
       </div>
       <div className="td-content">
-        <div className="td-heading">
-          <div className="td-title">
-            <span className="td-kicker">
-              <span className="td-kicker-dot" aria-hidden="true" />
-              <span>{w("Your next story", "შენი შემდეგი ისტორია")}</span>
-            </span>
-            <h2>{item.title}</h2>
-            <div className="td-genres">
-              {genreList.map((g, idx) => (
-                <span key={g}>
-                  <Icon
-                    name={idx === 0 ? "clapper" : idx === 1 ? "starFill" : "spark"}
-                    size={12}
-                  />
-                  {g}
-                </span>
-              ))}
-              {releaseYear && (
-                <span>
-                  <Icon name="calendar" size={12} />
-                  {releaseYear}
-                </span>
-              )}
-            </div>
-          </div>
-          <a
-            className="td-rating"
-            href={tmdbHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${item.title} — ${w("Open on TMDB", "გახსნა TMDB-ზე")}`}
-            title={w("Open on TMDB", "გახსნა TMDB-ზე")}
-          >
-            <div className="td-rating-score">
-              <Icon name="starFill" size={20} />
-              <strong>{rating ? Number(rating).toFixed(1) : "—"}</strong>
-              <small>/ 10</small>
-            </div>
-            <span className="td-rating-src">
-              <span>
-                TMDB
-                {data?.votes ? ` · ${data.votes.toLocaleString()}` : ""}
-              </span>
-              <Icon name="external" size={12} />
-            </span>
-          </a>
-        </div>
-        {actions && <div className="td-actions">{actions}</div>}
         <div className="td-columns">
           <section className="td-about">
             <div className="td-card-head">
@@ -423,6 +427,13 @@ export default function TitleDetails({
             </section>
           )}
         </div>
+        <TitleComments
+          item={{ ...item, ...(data || {}) }}
+          user={user}
+          isPremium={isPremium}
+          personalRating={personalItem?.rating ?? null}
+          onSignIn={onSignIn}
+        />
         <div className="td-foot">
           <Icon name="moon" size={15} />
           <span>
@@ -433,6 +444,6 @@ export default function TitleDetails({
           </span>
         </div>
       </div>
-    </dialog>
+    </section>
   );
 }
