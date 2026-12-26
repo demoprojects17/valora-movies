@@ -3704,3 +3704,226 @@ html[data-theme="bright"] .mw-card.mw-page-card {
     gap: 16px;
   }
 }
+
+/* Cinema Trailer Lightbox — Full Theater Scale with RateIO Brand Header */
+dialog#trailerDlg.cinema-trailer-dlg {
+  padding: 0 !important;
+  margin: auto !important;
+  width: min(1320px, 95vw, calc((92dvh - 64px) * 16 / 9)) !important;
+  max-width: 95vw !important;
+  max-height: 94dvh !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(198, 160, 74, 0.28) !important;
+  background: #060607 !important;
+  color: #f4f2ec !important;
+  overflow: hidden !important;
+  box-shadow:
+    0 36px 120px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+
+dialog#trailerDlg.cinema-trailer-dlg::backdrop {
+  background: rgba(3, 3, 5, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+.cinema-trailer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #161411 0%, #0d0c0a 100%);
+  border-bottom: 1px solid rgba(198, 160, 74, 0.16);
+}
+
+.cinema-trailer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cinema-trailer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.cinema-trailer-brand .cinema-brand-pill {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: var(--cinema-gold);
+  color: #090a0d;
+  line-height: 1;
+}
+
+.cinema-trailer-brand .cinema-brand-rest {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cinema-gold-light);
+  line-height: 1;
+}
+
+.cinema-trailer-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.cinema-trailer-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cinema-trailer-meta b {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.cinema-trailer-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.cinema-trailer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cinema-trailer-yt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 160, 74, 0.28);
+  background: rgba(198, 160, 74, 0.09);
+  color: var(--cinema-gold-light) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cinema-trailer-yt:hover {
+  background: rgba(198, 160, 74, 0.2);
+  border-color: rgba(229, 201, 128, 0.58);
+  color: #ffffff !important;
+}
+
+.cinema-trailer-close {
+  width: 34px;
+  height: 34px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cinema-trailer-close:hover {
+  background: rgba(198, 160, 74, 0.2) !important;
+  border-color: rgba(229, 201, 128, 0.56) !important;
+  color: #ffffff !important;
+}
+
+.cinema-trailer-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.cinema-trailer-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+
+.cinema-trailer-state p {
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.cinema-trailer-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dfbe6f 0%, #c6a04a 100%);
+  color: #0b0904 !important;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  dialog#trailerDlg.cinema-trailer-dlg {
+    width: 96vw !important;
+    border-radius: 12px !important;
+  }
+
+  .cinema-trailer-bar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .cinema-trailer-sep,
+  .cinema-trailer-sub {
+    display: none;
+  }
+
+  .cinema-trailer-meta b {
+    font-size: 13.5px;
+  }
+
+  .cinema-trailer-yt {
+    padding: 0 10px;
+    font-size: 11.5px;
+    height: 30px;
+  }
+
+  .cinema-trailer-close {
+    width: 30px;
+    height: 30px;
+  }
+}

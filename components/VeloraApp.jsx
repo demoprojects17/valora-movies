@@ -39,7 +39,7 @@ const headerStyle = {
   alignItems: "center",
   marginBottom: 12,
 };
-function Dialog({ id, open, onClose, children, style }) {
+function Dialog({ id, open, onClose, children, style, className }) {
   const ref = useRef(null);
   useEffect(() => {
     const d = ref.current;
@@ -50,8 +50,12 @@ function Dialog({ id, open, onClose, children, style }) {
     <dialog
       id={id}
       ref={ref}
+      className={className}
       style={style}
       onCancel={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       onClose={() => {
         if (open) onClose();
       }}
@@ -2793,67 +2797,89 @@ export default function VeloraApp({ initialPage = "discover" }) {
       )}
       <Dialog
         id="trailerDlg"
+        className="cinema-trailer-dlg"
         open={modal === "trailer"}
         onClose={close}
-        style={{
-          padding: 0,
-          background: "#000",
-          border: "1px solid var(--line)",
-          borderRadius: 18,
-          overflow: "hidden",
-          width: "min(820px,94vw)",
-        }}
       >
-        <div
-          style={{
-            ...headerStyle,
-            padding: "12px 18px",
-            background: "var(--side)",
-            marginBottom: 0,
-          }}
-        >
-          <b id="trailerTitle" style={{ fontSize: 15 }}>
-            ▶ {trailer?.item.title}
-            {trailer?.item.year ? ` (${trailer.item.year})` : ""}
-            {trailer?.error
-              ? ` — ${trailer.error === "missing" ? w("Trailer not found", "თრეილერი ვერ მოიძებნა") : trailer.error === "key" ? w("TMDB key problem", "TMDB გასაღები არ მუშაობს") : w("Couldn't load trailer", "თრეილერის ჩატვირთვა ვერ მოხერხდა")}`
-              : ""}
-          </b>
-          <a
-            id="trailerYT"
-            href={
-              trailer?.key
-                ? `https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}`
-                : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${trailer?.item.title || ""} ${trailer?.item.year || ""} trailer`)}`
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ marginLeft: "auto", marginRight: 12 }}
-          >
-            {trailer?.key
-              ? w("Open on YouTube ↗", "YouTube-ზე გახსნა ↗")
-              : w("Search on YouTube ↗", "YouTube-ზე ძებნა ↗")}
-          </a>
-          <button
-            id="closeTrailer"
-            className="x"
-            style={closeStyle}
-            onClick={close}
-          >
-            ×
-          </button>
+        <div className="cinema-trailer-bar">
+          <div className="cinema-trailer-left">
+            <span className="cinema-trailer-brand" aria-hidden="true">
+              <span className="cinema-brand-pill">RATE</span>
+              <span className="cinema-brand-rest">IO</span>
+            </span>
+            <span className="cinema-trailer-sep" aria-hidden="true" />
+            <div className="cinema-trailer-meta">
+              <b id="trailerTitle">
+                {trailer?.item.title}
+                {trailer?.item.year ? ` (${trailer.item.year})` : ""}
+              </b>
+              <span className="cinema-trailer-sub">
+                {trailer?.loading
+                  ? w("Loading trailer…", "თრეილერი იტვირთება…")
+                  : trailer?.error
+                    ? trailer.error === "missing"
+                      ? w("Trailer not found", "თრეილერი ვერ მოიძებნა")
+                      : trailer.error === "key"
+                        ? w("TMDB key problem", "TMDB გასაღები არ მუშაობს")
+                        : w("Couldn't load trailer", "თრეილერის ჩატვირთვა ვერ მოხერხდა")
+                    : w("Official Trailer · RateIO", "ოფიციალური თრეილერი · RateIO")}
+              </span>
+            </div>
+          </div>
+          <div className="cinema-trailer-actions">
+            <a
+              id="trailerYT"
+              className="cinema-trailer-yt"
+              href={
+                trailer?.key
+                  ? `https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}`
+                  : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${trailer?.item.title || ""} ${trailer?.item.year || ""} trailer`)}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {trailer?.key
+                ? w("YouTube ↗", "YouTube ↗")
+                : w("Search on YouTube ↗", "YouTube-ზე ძებნა ↗")}
+            </a>
+            <button
+              id="closeTrailer"
+              type="button"
+              className="cinema-trailer-close"
+              aria-label={w("Close trailer", "თრეილერის დახურვა")}
+              onClick={close}
+            >
+              <Icon name="close" size={18} />
+            </button>
+          </div>
         </div>
-        <div
-          style={{
-            position: "relative",
-            paddingTop: "56.25%",
-            background: "#000",
-          }}
-        >
+        <div className="cinema-trailer-stage">
           <a id="trailerThumb" style={{ display: "none" }}>
             <span id="trailerThumbText" />
             <span id="trailerThumbNote" />
           </a>
+          {trailer?.loading && (
+            <div className="cinema-trailer-state">
+              <span>{w("Loading trailer…", "თრეილერი იტვირთება…")}</span>
+            </div>
+          )}
+          {!trailer?.loading && !trailer?.key && trailer?.error && (
+            <div className="cinema-trailer-state">
+              <p>
+                {trailer.error === "missing"
+                  ? w("No official embeddable trailer found for this title.", "ამ სათაურისთვის ოფიციალური თრეილერი ვერ მოიძებნა.")
+                  : w("Couldn't load the trailer right now.", "თრეილერის ჩატვირთვა ამჟამად ვერ მოხერხდა.")}
+              </p>
+              <a
+                className="cinema-trailer-fallback-btn"
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${trailer?.item.title || ""} ${trailer?.item.year || ""} trailer`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {w("Watch on YouTube ↗", "ნახვა YouTube-ზე ↗")}
+              </a>
+            </div>
+          )}
           <iframe
             id="trailerFrame"
             title={t("trailer")}
@@ -2868,6 +2894,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
               width: "100%",
               height: "100%",
               border: 0,
+              opacity: modal === "trailer" && trailer?.key ? 1 : 0,
+              pointerEvents: modal === "trailer" && trailer?.key ? "auto" : "none",
             }}
             allowFullScreen
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
