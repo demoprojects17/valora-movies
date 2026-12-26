@@ -4753,6 +4753,87 @@ html[data-theme="bright"] .cinema-pm-logout-btn:hover {
   }
 }
 
+/* Clean Cinema Glass Dropdown Menus (Status, Filter, etc.) */
+.neon-menu {
+  padding: 6px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(15, 16, 21, 0.96) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.68),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset !important;
+  gap: 3px !important;
+}
+
+.neon-menu .neon-option {
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  gap: 9px !important;
+  box-shadow: none !important;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease !important;
+}
+
+.neon-menu .neon-option:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.neon-menu .neon-option.selected {
+  background: rgba(198, 160, 74, 0.16) !important;
+  border-color: rgba(198, 160, 74, 0.44) !important;
+  color: var(--cinema-gold-soft, #f1dfae) !important;
+  font-weight: 650 !important;
+  box-shadow: none !important;
+}
+
+.neon-menu .neon-option .neon-option-icon {
+  color: rgba(255, 255, 255, 0.52) !important;
+  filter: none !important;
+}
+
+.neon-menu .neon-option.selected .neon-option-icon {
+  color: var(--cinema-gold-light, #e5c980) !important;
+}
+
+html[data-theme="bright"] .neon-menu {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+}
+
+html[data-theme="bright"] .neon-menu .neon-option {
+  color: #1f2937 !important;
+}
+
+html[data-theme="bright"] .neon-menu .neon-option:hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .neon-menu .neon-option.selected {
+  background: rgba(180, 140, 50, 0.14) !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .neon-menu .neon-option .neon-option-icon {
+  color: #6b7280 !important;
+}
+
+html[data-theme="bright"] .neon-menu .neon-option.selected .neon-option-icon {
+  color: #8c6a1f !important;
+}
+
 /* Compact 4-column Cinema Glass Rating Grid Picker */
 .neon-menu.rating {
   display: grid !important;
