@@ -3734,17 +3734,42 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     gap: 10px;
   }
 
-  /* Clean, aligned cabinet cards on mobile */
+  /* Clean, aligned & smooth-scrolling cabinet cards on mobile */
   .app .grid {
     gap: 10px !important;
   }
 
   .app .cab-card {
     min-width: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 180px 280px;
   }
 
   .app .cab-card .cab-surface {
     overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .app .cab-card .cab-kind,
+  .app .cab-card .cab-score,
+  .app .cab-card .cab-del,
+  .app .cab-card .cab-trailer,
+  .app .cab-card .cab-ep,
+  .app .cab-card .cab-ep-dec,
+  .app .cab-card .cab-status-select {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .app .cab-card .cab-kind,
+  .app .cab-card .cab-score,
+  .app .cab-card .cab-del,
+  .app .cab-card .cab-trailer {
+    background: rgba(12, 13, 18, 0.84) !important;
+  }
+
+  .app .cab-card .cab-score svg {
+    filter: none !important;
   }
 
   .app .cab-card .cab-top {

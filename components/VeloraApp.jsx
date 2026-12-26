@@ -132,7 +132,7 @@ function Card({
   const kindLabel = kinds.find((k) => k.id === i.kind)?.label || i.kind;
   const kindIcon =
     i.kind === "Series" ? "tv" : i.kind === "Anime" ? "clapper" : "film";
-  const posterSrc = upgradeTmdbImage(i.poster, "original");
+  const posterSrc = upgradeTmdbImage(i.poster, "w500");
   const hasPoster = Boolean(posterSrc && failed !== posterSrc);
   const badgeScore = i.tmdbRating
     ? Number(i.tmdbRating).toFixed(1)
