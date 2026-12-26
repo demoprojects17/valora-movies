@@ -3745,30 +3745,33 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     contain-intrinsic-size: 180px 280px;
   }
 
-  .app .cab-card .cab-surface {
-    overflow: hidden;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  .app .cab-card .cab-kind,
-  .app .cab-card .cab-score,
-  .app .cab-card .cab-del,
-  .app .cab-card .cab-trailer,
-  .app .cab-card .cab-ep,
-  .app .cab-card .cab-ep-dec,
-  .app .cab-card .cab-status-select {
+  .app .cab-card,
+  .app .cab-card *,
+  .app #profileDlg,
+  .app #profileDlg * {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
 
-  .app .cab-card .cab-kind,
-  .app .cab-card .cab-score,
-  .app .cab-card .cab-del,
-  .app .cab-card .cab-trailer {
-    background: rgba(12, 13, 18, 0.84) !important;
+  .app .cab-card .cab-surface {
+    overflow: hidden;
+    contain: layout paint;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38) !important;
   }
 
-  .app .cab-card .cab-score svg {
+  .app .cab-card .cab-kind,
+  .app .cab-card .cab-pill,
+  .app .cab-card .cab-score,
+  .app .cab-card .cab-remove,
+  .app .cab-card .cab-plus,
+  .app .cab-card .cab-trailer,
+  .app .cab-card .neon-trigger,
+  .app .cab-card .cab-select-wrap {
+    background: rgba(12, 13, 18, 0.86) !important;
+    box-shadow: none !important;
+  }
+
+  .app .cab-card svg {
     filter: none !important;
   }
 
