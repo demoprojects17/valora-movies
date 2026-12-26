@@ -796,19 +796,6 @@ export default function ReleaseHome({
         </section>
       )}
 
-      {category && (
-        <div className="r-category-back">
-          <button
-            type="button"
-            className="r-genre-clear"
-            onClick={() => setCategory(null)}
-          >
-            <Icon name="chevronLeft" size={15} />
-            {w("Show all categories", "ყველა კატეგორიის ჩვენება")}
-          </button>
-        </div>
-      )}
-
       {category === "recommendations" && (
         <AiRecommender
           items={items}
