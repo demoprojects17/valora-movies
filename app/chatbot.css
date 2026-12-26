@@ -1,0 +1,491 @@
+/* ==========================================================================
+   RateIO Floating Support / FAQ Chatbot (Bottom-Right)
+   Matches Cinema Obsidian + Gold (night) and Bright themes
+   ========================================================================== */
+
+.rateio-chatbot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.rateio-chatbot > * {
+  pointer-events: auto;
+}
+
+.rateio-chatbot-launcher {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.55);
+  background: linear-gradient(
+    145deg,
+    var(--cinema-gold-light, #e5c980) 0%,
+    var(--cinema-gold, #c6a04a) 55%,
+    var(--cinema-gold-deep, #9c7a2d) 100%
+  );
+  color: #0b0904;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.rateio-chatbot-launcher:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  opacity: 1;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.32);
+}
+
+.rateio-chatbot-launcher:active {
+  transform: scale(0.96);
+}
+
+.rateio-chatbot-panel {
+  width: min(360px, calc(100vw - 28px));
+  max-height: min(520px, calc(100dvh - 110px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 18, 22, 0.94);
+  color: #ffffff;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.16);
+  animation: rateioChatbotPop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: bottom right;
+}
+
+@keyframes rateioChatbotPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rateio-chatbot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.12) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.rateio-chatbot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rateio-chatbot-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.18);
+  border: 1px solid rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.4);
+  color: var(--cinema-gold-light, #e5c980);
+}
+
+.rateio-chatbot-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rateio-chatbot-titles strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rateio-chatbot-titles span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rateio-chatbot-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rateio-chatbot-lang {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rateio-chatbot-lang button {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.rateio-chatbot-lang button.active {
+  background: var(--cinema-gold, #c6a04a);
+  color: #0b0904;
+}
+
+.rateio-chatbot-icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
+  display: grid;
+  place-items: center;
+}
+
+.rateio-chatbot-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.rateio-chatbot-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+
+.rateio-chatbot-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 92%;
+}
+
+.rateio-chatbot-msg.is-bot {
+  align-self: flex-start;
+}
+
+.rateio-chatbot-msg.is-user {
+  align-self: flex-end;
+}
+
+.rateio-chatbot-bubble {
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.rateio-chatbot-msg.is-bot .rateio-chatbot-bubble {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom-left-radius: 4px;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.rateio-chatbot-msg.is-user .rateio-chatbot-bubble {
+  background: var(--cinema-gold, #c6a04a);
+  color: #0b0904;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+
+.rateio-chatbot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rateio-chatbot-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.45);
+  background: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.14);
+  color: var(--cinema-gold-soft, #f1dfae);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.rateio-chatbot-action:hover {
+  background: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.24);
+  border-color: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.72);
+}
+
+.rateio-chatbot-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.rateio-chatbot-quick-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rateio-chatbot-quick-list,
+.rateio-chatbot-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rateio-chatbot-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.rateio-chatbot-chip:hover {
+  background: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.15);
+  border-color: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.5);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.rateio-chatbot-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(11, 12, 16, 0.8);
+}
+
+.rateio-chatbot-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.rateio-chatbot-form input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.rateio-chatbot-form input:focus {
+  outline: none;
+  border-color: rgba(var(--cinema-gold-rgb, 198, 160, 74), 0.65);
+}
+
+.rateio-chatbot-send {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 0;
+  background: var(--cinema-gold, #c6a04a);
+  color: #0b0904;
+  display: grid;
+  place-items: center;
+}
+
+.rateio-chatbot-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bright Theme Overrides */
+html[data-theme="bright"] .rateio-chatbot-panel {
+  background: rgba(255, 255, 255, 0.96);
+  color: #173727;
+  border-color: #d4dfd1;
+  box-shadow:
+    0 20px 54px rgba(23, 55, 39, 0.18),
+    0 0 0 1px rgba(180, 140, 50, 0.16);
+}
+
+html[data-theme="bright"] .rateio-chatbot-head {
+  border-bottom-color: #e4ece1;
+  background: linear-gradient(
+    180deg,
+    rgba(180, 140, 50, 0.1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+html[data-theme="bright"] .rateio-chatbot-badge {
+  background: rgba(180, 140, 50, 0.14);
+  border-color: rgba(180, 140, 50, 0.35);
+  color: #8c6a1f;
+}
+
+html[data-theme="bright"] .rateio-chatbot-titles span,
+html[data-theme="bright"] .rateio-chatbot-quick-label {
+  color: #536c5a;
+}
+
+html[data-theme="bright"] .rateio-chatbot-lang {
+  border-color: #d4dfd1;
+  background: #f3f6f0;
+}
+
+html[data-theme="bright"] .rateio-chatbot-lang button {
+  color: #536c5a;
+}
+
+html[data-theme="bright"] .rateio-chatbot-lang button.active {
+  background: #9e7824;
+  color: #ffffff;
+}
+
+html[data-theme="bright"] .rateio-chatbot-icon-btn {
+  border-color: #d4dfd1;
+  background: #f3f6f0;
+  color: #173727;
+}
+
+html[data-theme="bright"] .rateio-chatbot-icon-btn:hover {
+  background: #e6eee3;
+}
+
+html[data-theme="bright"] .rateio-chatbot-msg.is-bot .rateio-chatbot-bubble {
+  background: #f3f6f0;
+  border-color: #dde7da;
+  color: #173727;
+}
+
+html[data-theme="bright"] .rateio-chatbot-msg.is-user .rateio-chatbot-bubble {
+  background: #9e7824;
+  color: #ffffff;
+}
+
+html[data-theme="bright"] .rateio-chatbot-action {
+  background: rgba(180, 140, 50, 0.12);
+  border-color: rgba(158, 120, 36, 0.4);
+  color: #7c5c17;
+}
+
+html[data-theme="bright"] .rateio-chatbot-action:hover {
+  background: rgba(180, 140, 50, 0.22);
+}
+
+html[data-theme="bright"] .rateio-chatbot-chip {
+  background: #ffffff;
+  border-color: #d4dfd1;
+  color: #173727;
+}
+
+html[data-theme="bright"] .rateio-chatbot-chip:hover {
+  background: #f7f3e8;
+  border-color: #b48c32;
+  color: #173727;
+}
+
+html[data-theme="bright"] .rateio-chatbot-form {
+  background: #f8faf6;
+  border-top-color: #e4ece1;
+}
+
+html[data-theme="bright"] .rateio-chatbot-form input {
+  background: #ffffff;
+  border-color: #d4dfd1;
+  color: #173727;
+}
+
+html[data-theme="bright"] .rateio-chatbot-form input::placeholder {
+  color: #6b8172;
+}
+
+html[data-theme="bright"] .rateio-chatbot-send {
+  background: #9e7824;
+  color: #ffffff;
+}
+
+html[data-theme="bright"] .rateio-chatbot-launcher {
+  color: #ffffff;
+  background: linear-gradient(145deg, #c6a04a 0%, #9e7824 100%);
+  box-shadow: 0 12px 28px rgba(23, 55, 39, 0.24);
+}
+
+/* Mobile positioning: stay clear of bottom mobile-nav bar */
+@media (max-width: 600px) {
+  .rateio-chatbot {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .rateio-chatbot-panel {
+    width: calc(100vw - 28px);
+    max-height: min(460px, calc(100dvh - 165px));
+  }
+
+  .rateio-chatbot-launcher {
+    width: 48px;
+    height: 48px;
+  }
+}

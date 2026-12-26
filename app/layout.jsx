@@ -5,6 +5,8 @@ import "./mobile.css";
 import "./themes.css";
 import "./redesign.css";
 import "./cinema-redesign.css";
+import "./chatbot.css";
+import SupportChatbot from "../components/SupportChatbot";
 
 const SITE_URL = "https://rateio.demurigegia0.workers.dev";
 
@@ -135,7 +137,10 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SupportChatbot />
+      </body>
     </html>
   );
 }

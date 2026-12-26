@@ -1,0 +1,390 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  CHATBOT_UI,
+  detectQueryLang,
+  getFaqById,
+  getQuickFaqs,
+  matchFaq,
+} from "../lib/chatbotFaq";
+
+const LANG_STORAGE_KEY = "rateio.chatbot.lang";
+const QUICK_FAQS = getQuickFaqs();
+
+function makeGreetingMessage(lang) {
+  return {
+    id: `greet-${Date.now()}`,
+    role: "bot",
+    text: CHATBOT_UI[lang].greeting,
+    actions: [],
+    followUps: [],
+    isGreeting: true,
+  };
+}
+
+export default function SupportChatbot() {
+  const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState("ka");
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState(() => [makeGreetingMessage("ka")]);
+
+  const listRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "ka" || saved === "en") {
+        setLang(saved);
+        setMessages([makeGreetingMessage(saved)]);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, open]);
+
+  useEffect(() => {
+    if (open) {
+      const id = setTimeout(() => inputRef.current?.focus(), 60);
+      return () => clearTimeout(id);
+    }
+  }, [open]);
+
+  const ui = CHATBOT_UI[lang];
+
+  const switchLang = (nextLang) => {
+    if (nextLang === lang) return;
+    setLang(nextLang);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    } catch {}
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].isGreeting
+        ? [makeGreetingMessage(nextLang)]
+        : prev
+    );
+  };
+
+  const resetChat = () => {
+    setMessages([makeGreetingMessage(lang)]);
+    setInput("");
+  };
+
+  const pushFaqReply = (entry, activeLang, userLabel) => {
+    const userMsg = {
+      id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      role: "user",
+      text: userLabel,
+    };
+
+    const botMsg = entry
+      ? {
+          id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          role: "bot",
+          text: entry.answer[activeLang],
+          actions: entry.actions || [],
+          followUps: (entry.followUps || [])
+            .map((id) => getFaqById(id))
+            .filter(Boolean),
+        }
+      : {
+          id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          role: "bot",
+          text: CHATBOT_UI[activeLang].fallback,
+          actions: [
+            {
+              href: "mailto:demurigegia0@gmail.com",
+              external: true,
+              label: { ka: "მოგვწერე ელფოსტაზე", en: "Email Support" },
+            },
+          ],
+          followUps: QUICK_FAQS.slice(0, 3),
+        };
+
+    setMessages((prev) => [...prev, userMsg, botMsg]);
+  };
+
+  const handleSelectFaq = (entry) => {
+    pushFaqReply(entry, lang, entry.question[lang]);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed) return;
+
+    const replyLang = detectQueryLang(trimmed, lang);
+    if (replyLang !== lang) {
+      setLang(replyLang);
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, replyLang);
+      } catch {}
+    }
+
+    const matched = matchFaq(trimmed);
+    pushFaqReply(matched, replyLang, trimmed);
+    setInput("");
+  };
+
+  return (
+    <div className={`rateio-chatbot${open ? " is-open" : ""}`}>
+      {open && (
+        <section
+          className="rateio-chatbot-panel"
+          role="dialog"
+          aria-label={ui.title}
+        >
+          <header className="rateio-chatbot-head">
+            <div className="rateio-chatbot-brand">
+              <span className="rateio-chatbot-badge" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+              </span>
+              <div className="rateio-chatbot-titles">
+                <strong>{ui.title}</strong>
+                <span>{ui.subtitle}</span>
+              </div>
+            </div>
+
+            <div className="rateio-chatbot-controls">
+              <div
+                className="rateio-chatbot-lang"
+                role="group"
+                aria-label="Language"
+              >
+                <button
+                  type="button"
+                  className={lang === "ka" ? "active" : ""}
+                  onClick={() => switchLang("ka")}
+                >
+                  KA
+                </button>
+                <button
+                  type="button"
+                  className={lang === "en" ? "active" : ""}
+                  onClick={() => switchLang("en")}
+                >
+                  EN
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="rateio-chatbot-icon-btn"
+                onClick={resetChat}
+                title={ui.resetLabel}
+                aria-label={ui.resetLabel}
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="rateio-chatbot-icon-btn"
+                onClick={() => setOpen(false)}
+                title={ui.closeLabel}
+                aria-label={ui.closeLabel}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 6 12 12M6 18 18 6" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div className="rateio-chatbot-body" ref={listRef}>
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`rateio-chatbot-msg is-${msg.role}`}
+              >
+                <div className="rateio-chatbot-bubble">{msg.text}</div>
+
+                {msg.actions && msg.actions.length > 0 && (
+                  <div className="rateio-chatbot-actions">
+                    {msg.actions.map((action) =>
+                      action.external ? (
+                        <a
+                          key={action.href}
+                          href={action.href}
+                          className="rateio-chatbot-action"
+                        >
+                          {action.label[lang]}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <Link
+                          key={action.href}
+                          href={action.href}
+                          className="rateio-chatbot-action"
+                          onClick={() => setOpen(false)}
+                        >
+                          {action.label[lang]}
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      )
+                    )}
+                  </div>
+                )}
+
+                {msg.followUps && msg.followUps.length > 0 && (
+                  <div className="rateio-chatbot-followups">
+                    {msg.followUps.map((faq) => (
+                      <button
+                        key={faq.id}
+                        type="button"
+                        className="rateio-chatbot-chip"
+                        onClick={() => handleSelectFaq(faq)}
+                      >
+                        {faq.question[lang]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {messages.length === 1 && (
+              <div className="rateio-chatbot-quick">
+                <span className="rateio-chatbot-quick-label">
+                  {ui.quickTopicsLabel}
+                </span>
+                <div className="rateio-chatbot-quick-list">
+                  {QUICK_FAQS.map((faq) => (
+                    <button
+                      key={faq.id}
+                      type="button"
+                      className="rateio-chatbot-chip"
+                      onClick={() => handleSelectFaq(faq)}
+                    >
+                      {faq.question[lang]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <form className="rateio-chatbot-form" onSubmit={handleSubmit}>
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={ui.placeholder}
+              aria-label={ui.placeholder}
+              maxLength={240}
+            />
+            <button
+              type="submit"
+              className="rateio-chatbot-send"
+              disabled={!input.trim()}
+              aria-label={ui.sendLabel}
+              title={ui.sendLabel}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </button>
+          </form>
+        </section>
+      )}
+
+      <button
+        type="button"
+        className="rateio-chatbot-launcher"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={open ? ui.closeLabel : ui.launcherLabel}
+        title={open ? ui.closeLabel : ui.title}
+      >
+        {open ? (
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        ) : (
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
