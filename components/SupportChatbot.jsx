@@ -355,14 +355,15 @@ export default function SupportChatbot() {
         aria-label={open ? ui.closeLabel : ui.launcherLabel}
         title={open ? ui.closeLabel : ui.title}
       >
+        {!open && <span className="rateio-chatbot-dot" aria-hidden="true" />}
         {open ? (
           <svg
-            width="20"
-            height="20"
+            width="19"
+            height="19"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="2.1"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -375,13 +376,19 @@ export default function SupportChatbot() {
             height="22"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+            <path
+              d="M12 3.25C6.89 3.25 2.75 6.94 2.75 11.5c0 2.02.82 3.88 2.18 5.31-.25 1.38-.92 2.57-1.64 3.38-.23.26-.07.68.27.71 1.66.15 3.43-.36 4.74-1.15 1.15.32 2.39.5 3.7.5 5.11 0 9.25-3.69 9.25-8.25S17.11 3.25 12 3.25Z"
+              fill="currentColor"
+              fillOpacity="0.16"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinejoin="round"
+            />
+            <circle cx="8.75" cy="11.5" r="1.15" fill="currentColor" />
+            <circle cx="12" cy="11.5" r="1.15" fill="currentColor" />
+            <circle cx="15.25" cy="11.5" r="1.15" fill="currentColor" />
           </svg>
         )}
       </button>
