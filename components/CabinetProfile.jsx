@@ -265,11 +265,6 @@ export default function CabinetProfile({
           {photoError}
         </p>
       )}
-      {!showSettings && (
-        <div className="stats profile-stats">
-          {statsCards}
-        </div>
-      )}
       {showSettings && (
         <>
           <MonthlyWrappedBanner
