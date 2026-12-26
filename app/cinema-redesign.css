@@ -2690,11 +2690,47 @@ html[data-theme="bright"] .title-details.title-details-page .td-star-base {
 
 @media (max-width: 820px) {
   .title-details.title-details-page .td-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
   }
 
   .title-details.title-details-page .td-page-hero-inner {
-    padding-top: 126px;
+    padding-top: 112px;
+  }
+}
+
+@media (max-width: 600px) {
+  .title-details.title-details-page .td-page-hero-inner {
+    padding-top: 84px;
+  }
+
+  .title-details.title-details-page .td-content {
+    padding: 16px 16px 0 !important;
+  }
+
+  .title-details.title-details-page .td-actions {
+    gap: 10px !important;
+  }
+
+  .title-details.title-details-page .td-actions button {
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap;
+  }
+
+  .title-details.title-details-page .td-personal {
+    padding: 18px 16px !important;
+  }
+
+  .title-details.title-details-page .td-stars.td-stars-10 {
+    padding: 10px 6px !important;
+    gap: 2px !important;
+  }
+
+  .title-details.title-details-page .td-status-pill {
+    padding: 9px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
   }
 }
 
