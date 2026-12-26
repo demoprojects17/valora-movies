@@ -4,6 +4,7 @@ import "./releases.css";
 import "./mobile.css";
 import "./themes.css";
 import "./redesign.css";
+import "./cinema-redesign.css";
 
 const SITE_URL = "https://rateio.demurigegia0.workers.dev";
 

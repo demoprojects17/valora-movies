@@ -8,8 +8,13 @@ import {
   shouldShowAds,
 } from "../lib/premium.js";
 
-test("isPremiumUser grants access to admin and server-assigned premium users only", () => {
+import { isAdminUser } from "../lib/admin.js";
+
+test("isPremiumUser grants access to admin, allowlisted premium emails, and server-assigned premium users only", () => {
   assert.equal(isPremiumUser({ email: "demurigegia0@gmail.com" }), true);
+  assert.equal(isPremiumUser({ email: "baskogiorgi@gmail.com" }), true);
+  assert.equal(isPremiumUser({ email: "  BASKOGIORGI@GMAIL.COM " }), true);
+  assert.equal(isAdminUser({ email: "baskogiorgi@gmail.com" }), false);
   assert.equal(
     isPremiumUser({
       email: "member@example.com",

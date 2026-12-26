@@ -137,12 +137,11 @@ export default function ReleaseHome({
     )
     .slice(0, 2);
 
-  const heroTrack = useRef(null),
-    genreTrack = useRef(null),
-    wheelTime = useRef(-Infinity);
-  const heroDrag = useDragScroll(heroTrack);
+  const stripTrack = useRef(null),
+    genreTrack = useRef(null);
+  const stripDrag = useDragScroll(stripTrack);
   const genreDrag = useDragScroll(genreTrack);
-  const [autoplayPaused, setAutoplayPaused] = useState(false);
+  const heroItems = useMemo(() => features.slice(0, 14), [features]);
 
   useEffect(() => {
     if (!pickedStart.current) {
@@ -153,24 +152,56 @@ export default function ReleaseHome({
   }, []);
 
   useEffect(() => {
-    if (!startReady) return;
-    heroTrack.current?.scrollTo({ left: 0, behavior: "auto" });
+    if (!startReady || !heroItems.length) return;
     setSlide(0);
-  }, [startIndex, startReady]);
+  }, [startIndex, startReady, heroItems.length]);
+
+  // Preload 4K (original) hero backdrops in background so poster switching stays sharp and fast
+  useEffect(() => {
+    if (!startReady || !heroItems.length || category) return;
+    const urls = heroItems.map((item) =>
+      upgradeTmdbImage(item.backdrop || item.poster, "original"),
+    );
+    const loaders = urls.map((src) => {
+      if (!src) return null;
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+      return img;
+    });
+    return () => {
+      loaders.forEach((img) => {
+        if (img) img.src = "";
+      });
+    };
+  }, [heroItems, startReady, category]);
+
+  useEffect(() => {
+    const track = stripTrack.current;
+    if (!track) return;
+    const card = track.querySelector(`[data-slide-idx="${slide}"]`);
+    if (!card) return;
+    const cardLeft = card.offsetLeft;
+    const cardRight = cardLeft + card.offsetWidth;
+    const viewLeft = track.scrollLeft;
+    const viewRight = viewLeft + track.clientWidth;
+    // Only scroll if the active card is clipped outside the visible viewport
+    if (cardLeft < viewLeft + 24 || cardRight > viewRight - 24) {
+      const targetLeft =
+        cardLeft - track.clientWidth / 2 + card.offsetWidth / 2;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      track.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  }, [slide, startReady, category]);
 
   function goToSlide(index) {
-    const track = heroTrack.current;
-    if (!track || !features.length) return;
-    const target = wrapSlideIndex(index, features.length);
-    const isWrap = index < 0 || index >= features.length;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    track.scrollTo({
-      left: target * track.clientWidth,
-      behavior: reducedMotion || isWrap ? "auto" : "smooth",
-    });
-    if (reducedMotion || isWrap) setSlide(target);
+    if (!heroItems.length) return;
+    setSlide(wrapSlideIndex(index, heroItems.length));
   }
 
   function scrollGenresRight() {
@@ -184,100 +215,6 @@ export default function ReleaseHome({
         : "smooth",
     });
   }
-
-  useEffect(() => {
-    const track = heroTrack.current;
-    const hero = track?.parentElement;
-    if (!hero || detail || autoplayPaused || !startReady) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lastActivity = Date.now();
-    let delay = 2500;
-    let holding = false;
-    let visible = true;
-    const activity = () => {
-      delay = 10000;
-      lastActivity = Date.now();
-    };
-    const down = () => {
-      holding = true;
-      activity();
-    };
-    const up = () => {
-      holding = false;
-      activity();
-    };
-    const events = [
-      "pointermove",
-      "pointerenter",
-      "pointerleave",
-      "keydown",
-      "wheel",
-      "click",
-      "focusin",
-      "focusout",
-    ];
-    events.forEach((event) =>
-      hero.addEventListener(event, activity, { passive: true }),
-    );
-    hero.addEventListener("pointerdown", down);
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", up);
-    document.addEventListener("visibilitychange", activity);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-        lastActivity = Date.now();
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(hero);
-    const timer = window.setInterval(() => {
-      if (
-        document.hidden ||
-        !visible ||
-        holding ||
-        motion.matches ||
-        hero.querySelector(":focus-visible") ||
-        Date.now() - lastActivity < delay
-      )
-        return;
-      const current = Math.round(track.scrollLeft / track.clientWidth);
-      goToSlide(current + 1);
-      delay = 2500;
-      lastActivity = Date.now();
-    }, 250);
-    return () => {
-      clearInterval(timer);
-      observer.disconnect();
-      events.forEach((event) => hero.removeEventListener(event, activity));
-      hero.removeEventListener("pointerdown", down);
-      window.removeEventListener("pointerup", up);
-      window.removeEventListener("pointercancel", up);
-      document.removeEventListener("visibilitychange", activity);
-    };
-  }, [detail, autoplayPaused, startReady, features.length]);
-
-  useEffect(() => {
-    const track = heroTrack.current;
-    const wheel = (e) => {
-      if (
-        !e.shiftKey ||
-        e.ctrlKey ||
-        Math.abs(e.deltaX) >= Math.abs(e.deltaY) ||
-        !e.deltaY
-      )
-        return;
-      const index = Math.round(track.scrollLeft / track.clientWidth),
-        direction = e.deltaY > 0 ? 1 : -1;
-      e.preventDefault();
-      const now = performance.now();
-      if (now - wheelTime.current < 550) return;
-      wheelTime.current = now;
-      goToSlide(index + direction);
-    };
-    track.addEventListener("wheel", wheel, { passive: false });
-    return () => track.removeEventListener("wheel", wheel);
-  }, []);
 
   const sections = [
     {
@@ -326,179 +263,195 @@ export default function ReleaseHome({
       });
   };
 
-  const indicatorCount = Math.min(3, features.length);
-  const activeIndicator = indicatorCount ? slide % indicatorCount : 0;
+  const activeHero = heroItems[slide] || heroItems[0];
+  const heroYear =
+    activeHero?.year ||
+    String(activeHero?.date || "").match(/\b\d{4}\b/)?.[0] ||
+    "2026";
+  const heroKindLabel =
+    activeHero?.category === "anime"
+      ? w("Anime", "ანიმე")
+      : activeHero?.category === "series"
+        ? w("TV Series", "სერიალი")
+        : w("Movie", "ფილმი");
 
   return (
-    <div className="r-home">
-      <section
-        className="r-hero"
-        data-ready={startReady}
-        aria-label={w("Featured releases", "გამორჩეული ახალი რელიზები")}
-      >
-        <div
-          {...heroDrag}
-          className="r-hero-track"
-          ref={heroTrack}
-          tabIndex={0}
-          aria-label={w(
-            "Swipe between featured releases",
-            "გადაფურცლე გამორჩეული რელიზები",
-          )}
-          onScroll={(e) => {
-            const track = e.currentTarget;
-            if (!startReady || !track.clientWidth) return;
-            setSlide(Math.round(track.scrollLeft / track.clientWidth));
-          }}
+    <div className="r-home cinema-home">
+      {!category && activeHero && (
+        <section
+          className="cinema-hero"
+          data-ready={startReady}
+          aria-label={w("Featured releases", "გამორჩეული ახალი რელიზები")}
           onKeyDown={(e) => {
-            if (
-              e.target === e.currentTarget &&
-              ["ArrowLeft", "ArrowRight"].includes(e.key)
-            ) {
+            if (e.key === "ArrowLeft") {
               e.preventDefault();
-              goToSlide(slide + (e.key === "ArrowRight" ? 1 : -1));
+              goToSlide(slide - 1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              goToSlide(slide + 1);
             }
           }}
         >
-          {features.map((featured, index) => {
-            const heroYear =
-              featured.year ||
-              String(featured.date || "").match(/\b\d{4}\b/)?.[0] ||
-              "2026";
-            return (
-              <article
-                className="r-hero-panel"
-                key={`${startIndex}-${featured.id}`}
-                data-active={slide === index}
-                aria-hidden={slide !== index}
-                inert={slide !== index}
-              >
-                <img
-                  className="r-hero-image"
-                  src={featured.backdrop || featured.poster}
-                  loading={
-                    index === slide ||
-                    index === wrapSlideIndex(slide + 1, features.length) ||
-                    index === wrapSlideIndex(slide - 1, features.length)
-                      ? "eager"
-                      : "lazy"
-                  }
-                  fetchPriority={index === slide ? "high" : undefined}
-                  decoding="async"
-                  alt=""
-                  onError={(e) => {
-                    if (
-                      featured.poster &&
-                      e.currentTarget.src !== featured.poster
-                    ) {
-                      e.currentTarget.src = featured.poster;
-                    }
-                  }}
-                  style={{ objectPosition: featured.position || "center 24%" }}
-                />
-                <div className="r-hero-shade" />
-                <div className="r-hero-content">
-                  <div className="r-kicker">
-                    <span className="r-kicker-dot" />
-                    <span>
-                      {featured.genre} · {heroYear}
-                    </span>
-                  </div>
-                  <h2>{featured.title}</h2>
-                  <p className="r-description">{featured.description}</p>
-                  <div className="r-hero-actions">
-                    <button
-                      type="button"
-                      className="v-button primary"
-                      onClick={() => setDetail(featured)}
-                    >
-                      <Icon name="playFill" size={14} />
-                      {w("Watch Now", "ვრცლად")}
-                    </button>
-                    <button
-                      type="button"
-                      className="v-button ghost"
-                      disabled={isSaved(featured)}
-                      onClick={() => save(featured)}
-                    >
-                      <Icon
-                        name={isSaved(featured) ? "check" : "plus"}
-                        size={16}
-                      />
-                      {isSaved(featured)
-                        ? w("In Watchlist", "შენახულია")
-                        : w("Add to Watchlist", "სანახავ სიაში")}
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        {indicatorCount > 1 && (
-          <div
-            className="r-hero-indicators"
-            role="group"
-            aria-label={w("Slide progress", "სლაიდის ინდიკატორი")}
-          >
-            {Array.from({ length: indicatorCount }, (_, barIndex) => {
-              const isBarActive = barIndex === activeIndicator;
-              return (
-                <button
-                  key={barIndex}
-                  type="button"
-                  className={`r-hero-bar${isBarActive ? " active" : ""}`}
-                  aria-label={
-                    isBarActive
-                      ? w("Current featured slide", "მიმდინარე სლაიდი")
-                      : w("Switch featured slide", "სხვა სლაიდზე გადასვლა")
-                  }
-                  aria-pressed={isBarActive}
-                  onClick={() => goToSlide(slide - activeIndicator + barIndex)}
-                />
-              );
-            })}
+          <div className="cinema-backdrop-wrap" aria-hidden="true">
+            <img
+              className="cinema-backdrop-img"
+              src={upgradeTmdbImage(
+                activeHero.backdrop || activeHero.poster,
+                "original",
+              )}
+              fetchPriority="high"
+              decoding="async"
+              alt=""
+              onError={(e) => {
+                if (
+                  activeHero.poster &&
+                  e.currentTarget.src !== activeHero.poster
+                ) {
+                  e.currentTarget.src = activeHero.poster;
+                }
+              }}
+              style={{ objectPosition: activeHero.position || "62% 20%" }}
+            />
+            <div className="cinema-backdrop-vignette" />
           </div>
-        )}
-        <div
-          className="r-hero-controls"
-          aria-label={w("Featured navigation", "ბანერის გადაფურცვლა")}
-        >
-          <button
-            type="button"
-            className="r-hero-pause"
-            aria-label={
-              autoplayPaused
-                ? w(
-                    "Resume automatic slides",
-                    "ავტომატური გადაფურცვლის გაგრძელება",
-                  )
-                : w(
-                    "Pause automatic slides",
-                    "ავტომატური გადაფურცვლის შეჩერება",
-                  )
-            }
-            aria-pressed={autoplayPaused}
-            onClick={() => setAutoplayPaused((value) => !value)}
-          >
-            <Icon name={autoplayPaused ? "playFill" : "pause"} size={14} />
-          </button>
-          <button
-            type="button"
-            aria-label={w("Previous title", "წინა სათაური")}
-            onClick={() => goToSlide(slide - 1)}
-          >
-            <Icon name="chevronLeft" size={18} />
-          </button>
-          <button
-            type="button"
-            aria-label={w("Next title", "შემდეგი სათაური")}
-            onClick={() => goToSlide(slide + 1)}
-          >
-            <Icon name="chevronRight" size={18} />
-          </button>
-        </div>
-      </section>
+
+          <div className="cinema-hero-inner">
+            <div className="cinema-hero-copy">
+              <h1>{activeHero.title}</h1>
+
+              <div className="cinema-meta-row">
+                <span className="cinema-imdb-pill">IMDb</span>
+                <strong className="cinema-imdb-score">
+                  {activeHero.rating || "8.2"}
+                </strong>
+                <span className="cinema-meta-dot" aria-hidden="true">
+                  •
+                </span>
+                <span>{heroYear}</span>
+                <span className="cinema-meta-sep" aria-hidden="true">
+                  |
+                </span>
+                <span>{heroKindLabel}</span>
+                {activeHero.genre && (
+                  <>
+                    <span className="cinema-meta-sep" aria-hidden="true">
+                      |
+                    </span>
+                    <span>{activeHero.genre}</span>
+                  </>
+                )}
+              </div>
+
+              <p className="cinema-synopsis">
+                {activeHero.description}{" "}
+                <button
+                  type="button"
+                  className="cinema-see-more"
+                  onClick={() => setDetail(activeHero)}
+                >
+                  {w("See more", "ვრცლად")}
+                </button>
+              </p>
+
+              <div className="cinema-hero-actions">
+                <button
+                  type="button"
+                  className="cinema-btn-outline"
+                  onClick={() => onTrailer(activeHero)}
+                >
+                  {w("Watch trailer", "თრეილერი")}
+                </button>
+                <button
+                  type="button"
+                  className="cinema-btn-gold"
+                  onClick={() => setDetail(activeHero)}
+                >
+                  <Icon name="playFill" size={14} />
+                  <span>{w("Watch now", "ნახვა")}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`cinema-btn-save${isSaved(activeHero) ? " is-saved" : ""}`}
+                  aria-label={
+                    isSaved(activeHero)
+                      ? w("In Watchlist", "შენახულია")
+                      : w("Add to Watchlist", "სანახავ სიაში დამატება")
+                  }
+                  title={
+                    isSaved(activeHero)
+                      ? w("In Watchlist", "შენახულია")
+                      : w("Add to Watchlist", "სანახავ სიაში დამატება")
+                  }
+                  disabled={isSaved(activeHero)}
+                  onClick={() => save(activeHero)}
+                >
+                  <Icon
+                    name={isSaved(activeHero) ? "check" : "plus"}
+                    size={18}
+                  />
+                </button>
+              </div>
+
+              <div
+                className="cinema-arrows"
+                aria-label={w("Featured navigation", "ბანერის გადაფურცვლა")}
+              >
+                <button
+                  type="button"
+                  aria-label={w("Previous title", "წინა სათაური")}
+                  onClick={() => goToSlide(slide - 1)}
+                >
+                  <Icon name="chevronLeft" size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={w("Next title", "შემდეგი სათაური")}
+                  onClick={() => goToSlide(slide + 1)}
+                >
+                  <Icon name="chevronRight" size={18} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="cinema-strip-wrap">
+            <div
+              {...stripDrag}
+              ref={stripTrack}
+              className="cinema-strip"
+              role="listbox"
+              aria-label={w("Featured posters", "გამორჩეული პოსტერები")}
+            >
+              {heroItems.map((item, idx) => {
+                const isActive = idx === slide;
+                return (
+                  <button
+                    key={`${startIndex}-${item.id}`}
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    data-slide-idx={idx}
+                    data-active={isActive}
+                    className={`cinema-poster-card${isActive ? " is-active" : ""}`}
+                    onClick={() => setSlide(idx)}
+                  >
+                    <img
+                      src={upgradeTmdbImage(
+                        item.poster || item.backdrop,
+                        "w780",
+                      )}
+                      alt={item.title}
+                      loading={Math.abs(idx - slide) <= 4 ? "eager" : "lazy"}
+                      draggable={false}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+      <div className="cinema-below">
 
       {!category && (
         <section
@@ -1081,6 +1034,7 @@ export default function ReleaseHome({
           }
         />
       )}
+      </div>
     </div>
   );
 }

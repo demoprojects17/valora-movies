@@ -572,11 +572,14 @@ export default function VeloraApp({ initialPage = "discover" }) {
     [edit, setEdit] = useState(null),
     [season, setSeason] = useState(1),
     [episode, setEpisode] = useState(1),
-    [trailer, setTrailer] = useState(null);
+    [trailer, setTrailer] = useState(null),
+    [searchOpen, setSearchOpen] = useState(false),
+    [navScrolled, setNavScrolled] = useState(false);
   const fileRef = useRef(null),
     lbRef = useRef(null),
     titleRef = useRef(null),
     searchRef = useRef(null),
+    topSearchRef = useRef(null),
     trailerSeq = useRef(0);
   const t = (k) => translate(lang, k),
     w = (en, ka) => (lang === "ka" ? ka : en);
@@ -591,6 +594,19 @@ export default function VeloraApp({ initialPage = "discover" }) {
     { id: "seen", label: t("seen"), color: "#1fd68a" },
     { id: "dropped", label: t("dropped"), color: "#e26d6d" },
   ];
+  useEffect(() => {
+    const onScroll = () => {
+      setNavScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    if (searchOpen) {
+      setTimeout(() => topSearchRef.current?.focus(), 20);
+    }
+  }, [searchOpen]);
   useEffect(() => {
     try {
       setLang(localStorage.getItem("velora.lang") === "en" ? "en" : "ka");
@@ -1225,149 +1241,301 @@ export default function VeloraApp({ initialPage = "discover" }) {
             />
           </>
         </aside>
-        <main>
-          <div className="top">
-            <a
-              className="logo top-mobile-logo"
+        <main
+          className={
+            !settings && discover && !releaseCategory && search.trim().length < 2
+              ? "cinema-main is-hero-page"
+              : "cinema-main"
+          }
+        >
+          <header
+            className={`top cinema-top${
+              !settings &&
+              discover &&
+              !releaseCategory &&
+              search.trim().length < 2 &&
+              !navScrolled
+                ? " is-hero-overlay"
+                : " is-solid"
+            }`}
+          >
+            <Link
+              className="cinema-brand"
               href="/"
               aria-label={w("RateIO — Home", "RateIO — მთავარი გვერდი")}
-              style={{ color: "inherit", textDecoration: "none" }}
-            >
-              <i aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-                  <path
-                    d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
-                    fill="url(#rateioMobileLogoGrad)"
-                  />
-                  <path
-                    d="M14 12.1 17.15 4.38A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-2.35 1.45V12.1Z"
-                    fill="#29a95c"
-                    fillOpacity="0.38"
-                  />
-                  <defs>
-                    <linearGradient
-                      id="rateioMobileLogoGrad"
-                      x1="3"
-                      y1="3"
-                      x2="22"
-                      y2="25"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#7ef2a8" />
-                      <stop offset="1" stopColor="#46d47a" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </i>
-              RateIO
-            </a>
-            <div className="top-search">
-              <span className="top-search-icon" aria-hidden="true">
-                <Icon name="search" size={16} />
-              </span>
-              {discover ? (
-                <input
-                  id="catalogSearch"
-                  type="search"
-                  aria-label="Search movies and series"
-                  placeholder={t("catalogSearch")}
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-              ) : (
-                <input
-                  id="q"
-                  type="search"
-                  aria-label="Search"
-                  placeholder={t("searchPlaceholder")}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-              )}
-            </div>
-            <button
-              id="langBtn"
-              type="button"
-              className="lang-btn"
-              title="შეცვალეთ ენა / Switch Language"
               onClick={() => {
-                const next = lang === "ka" ? "en" : "ka";
-                setLang(next);
-                try {
-                  localStorage.setItem("velora.lang", next);
-                } catch {}
+                setReleaseCategory(null);
+                setSearch("");
+                setSearchOpen(false);
               }}
             >
-              <span className="lang-flag" aria-hidden="true">
-                <FlagIcon code={lang} />
-              </span>
-              <span>{lang === "ka" ? "GE" : "EN"}</span>
-              <Icon name="chevronDown" size={13} />
-            </button>
-            <div id="authArea" className="auth-area">
-              {themeButton}
+              <span className="cinema-brand-pill">RATE</span>
+              <span className="cinema-brand-rest">IO</span>
+            </Link>
+
+            <nav
+              className="cinema-nav"
+              aria-label={w("Primary navigation", "მთავარი ნავიგაცია")}
+            >
               <Link
-                href="/settings"
-                className="theme-toggle settings-toggle"
-                aria-label={w("Settings", "პარამეტრები")}
-                title={w("Settings", "პარამეტრები")}
-                aria-current={settings ? "page" : undefined}
+                href="/"
+                className={`cinema-nav-link${
+                  discover && !releaseCategory && search.trim().length < 2
+                    ? " active"
+                    : ""
+                }`}
+                onClick={() => {
+                  setReleaseCategory(null);
+                  setSearch("");
+                  setSearchOpen(false);
+                }}
               >
-                <Icon name="settings" size={18} />
+                {t("home")}
               </Link>
-              {user ? (
+              <button
+                type="button"
+                className={`cinema-nav-link${
+                  (discover && releaseCategory === "movies") ||
+                  (!discover && !settings && view === "Film")
+                    ? " active"
+                    : ""
+                }`}
+                onClick={() => {
+                  if (discover) {
+                    setSearch("");
+                    setReleaseCategory("movies");
+                  } else if (settings) {
+                    router.push("/");
+                  } else {
+                    setView("Film");
+                  }
+                }}
+              >
+                {t("movies")}
+              </button>
+              <button
+                type="button"
+                className={`cinema-nav-link${
+                  (discover && releaseCategory === "anime") ||
+                  (!discover && !settings && view === "Anime")
+                    ? " active"
+                    : ""
+                }`}
+                onClick={() => {
+                  if (discover) {
+                    setSearch("");
+                    setReleaseCategory("anime");
+                  } else if (settings) {
+                    router.push("/");
+                  } else {
+                    setView("Anime");
+                  }
+                }}
+              >
+                {t("anime")}
+              </button>
+              <button
+                type="button"
+                className={`cinema-nav-link${
+                  (discover && releaseCategory === "series") ||
+                  (!discover && !settings && view === "Series")
+                    ? " active"
+                    : ""
+                }`}
+                onClick={() => {
+                  if (discover) {
+                    setSearch("");
+                    setReleaseCategory("series");
+                  } else if (settings) {
+                    router.push("/");
+                  } else {
+                    setView("Series");
+                  }
+                }}
+              >
+                {t("series")}
+              </button>
+              <Link
+                href="/cabinet"
+                className={`cinema-nav-link${
+                  !discover && !settings ? " active" : ""
+                }`}
+              >
+                {t("cabinet")}
+              </Link>
+              <button
+                type="button"
+                className={`cinema-nav-link cinema-nav-ai${
+                  discover && releaseCategory === "recommendations"
+                    ? " active"
+                    : ""
+                }`}
+                onClick={() => {
+                  if (isPremium) openAiFinder();
+                  else setModal("premium");
+                }}
+              >
+                <Icon name="crownFill" size={13} />
+                <span>{isPremium ? w("AI Finder", "AI მრჩეველი") : "Premium"}</span>
+              </button>
+            </nav>
+
+            <div className="cinema-tools">
+              <span className="cinema-divider" aria-hidden="true" />
+              <div
+                className={`top-search cinema-search${
+                  searchOpen || (discover ? search : query) ? " is-open" : ""
+                }`}
+              >
                 <button
                   type="button"
-                  className={`auth-user${isPremium ? " is-premium" : ""}`}
-                  aria-label={w("Open my cabinet", "ჩემი კაბინეტის გახსნა")}
-                  title={t("cabinet")}
-                  onClick={() => router.push("/cabinet")}
-                >
-                  {isPremium && !headerFrameMeta?.image && (
-                    <span className="avatar-premium-crown" aria-hidden="true">
-                      <Icon name="crownFill" size={16} />
-                    </span>
-                  )}
-                  <span
-                    className={`auth-avatar${headerFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
-                  >
-                    <span className="auth-avatar-inner">
-                      <ProfileAvatar
-                        user={user}
-                        fallback={(user.email || "U")[0]}
-                      />
-                    </span>
-                    {headerFrameMeta?.image && (
-                      <img
-                        className="avatar-art-frame"
-                        src={headerFrameMeta.image}
-                        alt=""
-                        aria-hidden="true"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                        }}
-                      />
-                    )}
-                  </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="theme-toggle auth-btn"
-                  aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
-                  title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
+                  className="cinema-search-toggle"
+                  aria-label={w("Search", "ძებნა")}
                   onClick={() => {
-                    setAuthMode("signin");
-                    setEmail("");
-                    setPassword("");
-                    setModal("auth");
+                    if (searchOpen && !(discover ? search : query)) {
+                      setSearchOpen(false);
+                    } else {
+                      setSearchOpen(true);
+                      setTimeout(() => topSearchRef.current?.focus(), 20);
+                    }
                   }}
                 >
-                  <Icon name="user" size={18} />
+                  <Icon name="search" size={18} />
                 </button>
-              )}
+                {discover ? (
+                  <input
+                    ref={topSearchRef}
+                    id="catalogSearch"
+                    type="search"
+                    aria-label="Search movies and series"
+                    placeholder={t("catalogSearch")}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    onBlur={() => {
+                      if (!search.trim()) setSearchOpen(false);
+                    }}
+                  />
+                ) : (
+                  <input
+                    ref={topSearchRef}
+                    id="q"
+                    type="search"
+                    aria-label="Search"
+                    placeholder={t("searchPlaceholder")}
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onBlur={() => {
+                      if (!query.trim()) setSearchOpen(false);
+                    }}
+                  />
+                )}
+              </div>
+              <button
+                id="langBtn"
+                type="button"
+                className="lang-btn cinema-lang-btn"
+                title="შეცვალეთ ენა / Switch Language"
+                onClick={() => {
+                  const next = lang === "ka" ? "en" : "ka";
+                  setLang(next);
+                  try {
+                    localStorage.setItem("velora.lang", next);
+                  } catch {}
+                }}
+              >
+                <span className="lang-flag" aria-hidden="true">
+                  <FlagIcon code={lang} />
+                </span>
+                <span>{lang === "ka" ? "GE" : "EN"}</span>
+              </button>
+              <div id="authArea" className="auth-area">
+                {themeButton}
+                <Link
+                  href="/settings"
+                  className="theme-toggle settings-toggle"
+                  aria-label={w("Settings", "პარამეტრები")}
+                  title={w("Settings", "პარამეტრები")}
+                  aria-current={settings ? "page" : undefined}
+                >
+                  <Icon name="settings" size={18} />
+                </Link>
+                {user ? (
+                  <button
+                    type="button"
+                    className={`auth-user${isPremium ? " is-premium" : ""}`}
+                    aria-label={w("Open my cabinet", "ჩემი კაბინეტის გახსნა")}
+                    title={t("cabinet")}
+                    onClick={() => router.push("/cabinet")}
+                  >
+                    {isPremium && !headerFrameMeta?.image && (
+                      <span className="avatar-premium-crown" aria-hidden="true">
+                        <Icon name="crownFill" size={16} />
+                      </span>
+                    )}
+                    <span
+                      className={`auth-avatar${headerFrameMeta?.image ? " is-art-frame" : avatarFrame !== "none" ? ` avatar-frame-${avatarFrame}` : ""}`}
+                    >
+                      <span className="auth-avatar-inner">
+                        <ProfileAvatar
+                          user={user}
+                          fallback={(user.email || "U")[0]}
+                        />
+                      </span>
+                      {headerFrameMeta?.image && (
+                        <img
+                          className="avatar-art-frame"
+                          src={headerFrameMeta.image}
+                          alt=""
+                          aria-hidden="true"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      )}
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="theme-toggle auth-btn"
+                    aria-label={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
+                    title={w("Sign In / Register", "შესვლა / რეგისტრაცია")}
+                    onClick={() => {
+                      setAuthMode("signin");
+                      setEmail("");
+                      setPassword("");
+                      setModal("auth");
+                    }}
+                  >
+                    <Icon name="user" size={18} />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          </header>
+          {!discover && !settings && (
+            <div className="cinema-cabinet-tabs" role="tablist" aria-label={t("cabinet")}>
+              {[
+                ["library", t("library")],
+                ["Film", t("movies")],
+                ["Anime", t("anime")],
+                ["Series", t("series")],
+                ["want", t("watchlist")],
+                ["done", t("history")],
+              ].map(([tabId, tabLabel]) => (
+                <button
+                  key={tabId}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === tabId}
+                  className={`cinema-cab-tab${view === tabId ? " active" : ""}`}
+                  onClick={() => setView(tabId)}
+                >
+                  {tabLabel}
+                </button>
+              ))}
+            </div>
+          )}
           {!(!settings && discover && search.trim().length < 2) && (
             <div className="page-heading">
               <div>
