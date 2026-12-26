@@ -3695,7 +3695,15 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
   }
 
   .cinema-hero-inner {
-    padding: 86px 20px 12px;
+    padding: 152px 20px 12px;
+  }
+
+  .cinema-hero-copy {
+    gap: 12px;
+  }
+
+  .cinema-synopsis {
+    display: none !important;
   }
 
   .app > main.cinema-main:not(.is-hero-page) {
@@ -3707,7 +3715,7 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
   }
 
   .cinema-meta-row {
-    min-height: 50px;
+    min-height: 44px;
   }
 
   .app .settings-profile .c-hero {
