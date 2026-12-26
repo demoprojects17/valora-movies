@@ -10,7 +10,6 @@ import SiteFooter from "./SiteFooter";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
 import PremiumModal from "./PremiumModal";
-import InstallAppBanner from "./InstallAppBanner";
 import { MonthlyWrappedView } from "./MonthlyWrapped";
 import AdSlot from "./AdSlot";
 import { useRouter } from "next/navigation";
@@ -3165,7 +3164,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
           );
         })}
       </nav>
-      <InstallAppBanner user={user} />
       <div id="toast" role="status" className={`toast${toast ? " show" : ""}`}>
         {toast || ""}
       </div>
