@@ -2284,6 +2284,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           aria-label={authTitle}
         >
           <div className="auth-stage">
+          <div className="auth-stage-main">
           <div className="auth-card">
             <div className="auth-head">
               <h3 id="authTitle">{authTitle}</h3>
@@ -2702,6 +2703,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </div>
             </div>
           )}
+          </div>
+          <SiteFooter onNavigate={handleFooterNavigate} />
         </div>
         </dialog>
       )}

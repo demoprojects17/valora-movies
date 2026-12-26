@@ -3,21 +3,11 @@
 import Link from "next/link";
 import Icon from "./Icon";
 
-export default function SiteFooter({ onNavigate, onScrollTop }) {
+export default function SiteFooter({ onNavigate }) {
   const nav = (target, e) => {
     if (!onNavigate) return;
     e.preventDefault();
     onNavigate(target);
-  };
-
-  const scrollToTop = () => {
-    if (onScrollTop) {
-      onScrollTop();
-      return;
-    }
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
   };
 
   return (
@@ -145,24 +135,7 @@ export default function SiteFooter({ onNavigate, onScrollTop }) {
           <p className="cinema-footer-copy">
             © {new Date().getFullYear()} RateIO · Built for cinema lovers
           </p>
-          <div className="cinema-footer-bottom-right">
-            <a
-              className="cinema-footer-tmdb"
-              href="https://www.themoviedb.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Data by TMDB
-            </a>
-            <button
-              type="button"
-              className="cinema-footer-top-btn"
-              onClick={scrollToTop}
-            >
-              <span>Back to top</span>
-              <span aria-hidden="true">↑</span>
-            </button>
-          </div>
+          <p className="cinema-footer-copy">Created by Demuri Gegia</p>
         </div>
       </div>
     </footer>
