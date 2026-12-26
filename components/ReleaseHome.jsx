@@ -4,7 +4,11 @@ import Icon from "./Icon";
 import ReleaseRow from "./ReleaseRow";
 import AiRecommender from "./AiRecommender";
 import { useDragScroll } from "../lib/useDragScroll";
-import { discoverMoodPage, upgradeTmdbImage } from "../lib/media";
+import {
+  discoverCatalogPage,
+  discoverMoodPage,
+  upgradeTmdbImage,
+} from "../lib/media";
 import {
   featuredReleases,
   localizeRelease,
@@ -129,13 +133,122 @@ export default function ReleaseHome({
     };
   }, [mood, lang]);
 
-  const visibleCatalog = useMemo(
-    () =>
-      mood === "all"
-        ? localizedCatalog
-        : moodResults.map((item) => localizeRelease(item, lang)),
-    [mood, localizedCatalog, moodResults, lang],
-  );
+  const [homeExtras, setHomeExtras] = useState([]);
+  const [catResults, setCatResults] = useState([]),
+    [catPage, setCatPage] = useState(0),
+    [catTotalPages, setCatTotalPages] = useState(500),
+    [catBusy, setCatBusy] = useState(false),
+    [catError, setCatError] = useState("");
+  const catRequest = useRef({ epoch: 0, busy: false });
+  const homeExtrasLoaded = useRef(false);
+
+  const dedupeReleases = (list) => {
+    const seen = new Set();
+    const out = [];
+    for (const item of list) {
+      if (!item || !item.title) continue;
+      const key = item.tmdbId
+        ? `${item.media || item.category}:${item.tmdbId}`
+        : `t:${item.title.toLowerCase()}`;
+      const titleKey = `n:${item.title.toLowerCase()}`;
+      if (seen.has(key) || seen.has(titleKey)) continue;
+      seen.add(key);
+      seen.add(titleKey);
+      out.push(item);
+    }
+    return out;
+  };
+
+  useEffect(() => {
+    if (homeExtrasLoaded.current) return;
+    homeExtrasLoaded.current = true;
+    let cancelled = false;
+    Promise.allSettled([
+      discoverCatalogPage("movies", undefined, 1),
+      discoverCatalogPage("movies", undefined, 2),
+      discoverCatalogPage("anime", undefined, 1),
+      discoverCatalogPage("series", undefined, 1),
+    ]).then((results) => {
+      if (cancelled) return;
+      const items = results.flatMap((r) =>
+        r.status === "fulfilled" ? r.value.items : [],
+      );
+      if (items.length) setHomeExtras(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const isLiveCategory = [
+    "movies",
+    "anime",
+    "series",
+    "trending",
+    "top-rated",
+  ].includes(category);
+
+  async function loadCategoryPages(cat, startPage, count, epoch) {
+    if (catRequest.current.busy) return;
+    catRequest.current.busy = true;
+    setCatBusy(true);
+    setCatError("");
+    try {
+      const pageNumbers = Array.from({ length: count }, (_, i) => startPage + i);
+      const batches = await Promise.all(
+        pageNumbers.map((p) => discoverCatalogPage(cat, undefined, p)),
+      );
+      if (catRequest.current.epoch !== epoch) return;
+      const incoming = batches.flatMap((b) => b.items);
+      const maxPage = Math.max(...batches.map((b) => b.page || startPage));
+      const totalPages = Math.max(...batches.map((b) => b.totalPages || 1));
+      setCatResults((prev) => dedupeReleases([...prev, ...incoming]));
+      setCatPage(maxPage);
+      setCatTotalPages(totalPages);
+    } catch {
+      if (catRequest.current.epoch === epoch) {
+        setCatError(
+          w(
+            "Could not load more titles. Please retry.",
+            "მეტი სათაურის ჩატვირთვა ვერ მოხერხდა. სცადე ხელახლა.",
+          ),
+        );
+      }
+    } finally {
+      if (catRequest.current.epoch === epoch) {
+        catRequest.current.busy = false;
+        setCatBusy(false);
+      }
+    }
+  }
+
+  useEffect(() => {
+    const epoch = ++catRequest.current.epoch;
+    catRequest.current.busy = false;
+    setCatResults([]);
+    setCatPage(0);
+    setCatTotalPages(500);
+    setCatError("");
+    setCatBusy(false);
+    if (
+      ["movies", "anime", "series", "trending", "top-rated"].includes(category)
+    ) {
+      void loadCategoryPages(category, 1, 2, epoch);
+    }
+    return () => {
+      catRequest.current.epoch++;
+    };
+  }, [category]);
+
+  const visibleCatalog = useMemo(() => {
+    if (mood !== "all") {
+      return moodResults.map((item) => localizeRelease(item, lang));
+    }
+    const extraLocalized = (isLiveCategory ? catResults : homeExtras).map(
+      (item) => localizeRelease(item, lang),
+    );
+    return dedupeReleases([...localizedCatalog, ...extraLocalized]);
+  }, [mood, isLiveCategory, localizedCatalog, homeExtras, catResults, moodResults, lang]);
   const watching = items
     .filter(
       (i) => i.status === "watching" && ["Series", "Anime"].includes(i.kind),
@@ -570,7 +683,31 @@ export default function ReleaseHome({
               <span className="r-accent-bar" aria-hidden="true" />
               <h2>{w("Popular Genres", "პოპულარული ჟანრები")}</h2>
             </div>
-            {mood !== "all" && (
+            {mood === "all" && isLiveCategory && (
+        <div className="mood-pagination" aria-live="polite">
+          {catError && <p role="alert">{catError}</p>}
+          {(catBusy || catError || catPage < catTotalPages) && (
+            <button
+              type="button"
+              disabled={catBusy}
+              onClick={() =>
+                loadCategoryPages(
+                  category,
+                  catPage + 1,
+                  2,
+                  catRequest.current.epoch,
+                )
+              }
+            >
+              {catBusy
+                ? w("Loading…", "იტვირთება…")
+                : w("Load more titles", "მეტი ფილმის ჩატვირთვა")}
+            </button>
+          )}
+        </div>
+      )}
+
+      {mood !== "all" && (
               <button
                 type="button"
                 className="r-genre-clear"
@@ -693,14 +830,11 @@ export default function ReleaseHome({
               "Most popular movies, anime and series right now",
               "ყველაზე პოპულარული ფილმები, ანიმეები და სერიალები ახლა",
             ),
-            list: [
-              ...new Map(
-                [...localizedTrending, ...localizedCatalog].map((item) => [
-                  item.id,
-                  item,
-                ]),
-              ).values(),
-            ],
+            list: dedupeReleases([
+              ...localizedTrending,
+              ...catResults.map((item) => localizeRelease(item, lang)),
+              ...localizedCatalog,
+            ]),
           },
           "top-rated": {
             id: "top-rated",
@@ -709,9 +843,10 @@ export default function ReleaseHome({
               "Highest-rated picks across movies, anime and series",
               "ყველაზე მაღალშეფასებული ფილმები, ანიმეები და სერიალები",
             ),
-            list: [...localizedCatalog].sort(
-              (a, b) => (b.rating || 0) - (a.rating || 0),
-            ),
+            list: dedupeReleases([
+              ...catResults.map((item) => localizeRelease(item, lang)),
+              ...localizedCatalog,
+            ]).sort((a, b) => (b.rating || 0) - (a.rating || 0)),
           },
           "new-releases": {
             id: "new-releases",
@@ -882,6 +1017,30 @@ export default function ReleaseHome({
           </section>
         ));
       })()}
+
+      {mood === "all" && isLiveCategory && (
+        <div className="mood-pagination" aria-live="polite">
+          {catError && <p role="alert">{catError}</p>}
+          {(catBusy || catError || catPage < catTotalPages) && (
+            <button
+              type="button"
+              disabled={catBusy}
+              onClick={() =>
+                loadCategoryPages(
+                  category,
+                  catPage + 1,
+                  2,
+                  catRequest.current.epoch,
+                )
+              }
+            >
+              {catBusy
+                ? w("Loading…", "იტვირთება…")
+                : w("Load more titles", "მეტი ფილმის ჩატვირთვა")}
+            </button>
+          )}
+        </div>
+      )}
 
       {mood !== "all" && (
         <div className="mood-pagination" aria-live="polite">

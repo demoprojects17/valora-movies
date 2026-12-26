@@ -18,7 +18,14 @@ export async function GET(request) {
       return Response.json({ error: "Invalid page" }, { status: 400 });
     url.searchParams.set("page", String(page));
   }
-  for (const name of ["query", "language", "with_genres", "sort_by"]) {
+  for (const name of [
+    "query",
+    "language",
+    "with_genres",
+    "with_original_language",
+    "vote_count.gte",
+    "sort_by",
+  ]) {
     if (input.has(name))
       url.searchParams.set(name, input.get(name).slice(0, 200));
   }

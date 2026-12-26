@@ -8,6 +8,7 @@ const {
   searchTitles,
   searchTitlesPage,
   discoverMoodPage,
+  discoverCatalogPage,
   fetchTrailer,
   fetchTitleDetails,
   testConnection,
@@ -418,4 +419,41 @@ test("details never substitute a different title from the same year", async () =
     () => fetchTitleDetails({ title: "Missing", year: "2020", kind: "Film" }),
     /missing/,
   );
+});
+
+test("discoverCatalogPage loads popular movies with posters and genres", async () => {
+  globalThis.fetch = async (url) => {
+    const parsed = new URL(url, "https://velora.test");
+    assert.equal(parsed.searchParams.get("path"), "/discover/movie");
+    assert.equal(parsed.searchParams.get("page"), "2");
+    return response({
+      page: 2,
+      total_pages: 120,
+      results: [
+        {
+          id: 101,
+          title: "Dune: Part Two",
+          release_date: "2024-02-27",
+          poster_path: "/dune2.jpg",
+          genre_ids: [878, 12],
+          vote_average: 8.3,
+          overview: "Epic sci-fi.",
+        },
+        {
+          id: 102,
+          title: "No Poster Film",
+          release_date: "2024-01-01",
+          poster_path: null,
+          genre_ids: [18],
+        },
+      ],
+    });
+  };
+  const page = await discoverCatalogPage("movies", undefined, 2);
+  assert.equal(page.page, 2);
+  assert.equal(page.totalPages, 120);
+  assert.equal(page.items.length, 1);
+  assert.equal(page.items[0].title, "Dune: Part Two");
+  assert.equal(page.items[0].category, "movies");
+  assert.equal(page.items[0].genreEn, "Sci-Fi · Adventure");
 });
