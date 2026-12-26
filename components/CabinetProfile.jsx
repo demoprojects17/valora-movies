@@ -355,33 +355,6 @@ export default function CabinetProfile({
                   </div>
                   <div className="p-row">
                     <div>
-                      {w("Interface language", "ინტერფეისის ენა")}
-                      <p>
-                        {w(
-                          "Choose your preferred language",
-                          "აირჩიე შენთვის მოსახერხებელი ენა",
-                        )}
-                      </p>
-                    </div>
-                    <div
-                      className="p-language"
-                      role="group"
-                      aria-label={w("Interface language", "ინტერფეისის ენა")}
-                    >
-                      {["ka", "en"].map((l) => (
-                        <button
-                          key={l}
-                          aria-pressed={lang === l}
-                          className={lang === l ? "active" : ""}
-                          onClick={() => onLanguage(l)}
-                        >
-                          {l === "ka" ? "ქარ" : "EN"}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="p-row">
-                    <div>
                       {w("Backup", "სარეზერვო ასლი")}
                       <p>
                         {w(

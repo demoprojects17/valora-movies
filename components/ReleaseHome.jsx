@@ -31,11 +31,13 @@ export default function ReleaseHome({
   onOpenPremium,
 }) {
   const w = (en, ka) => (lang === "ka" ? ka : en);
-  const [slide, setSlide] = useState(0),
+  const [slide, setSlide] = useState(7),
     [startIndex, setStartIndex] = useState(0),
     [startReady, setStartReady] = useState(false),
+    [stripPaused, setStripPaused] = useState(false),
     [detail, setDetail] = useState(null);
   const pickedStart = useRef(false);
+  const stripCentered = useRef(false);
   const features = useMemo(
     () =>
       rotateReleases(featuredReleases, startIndex).map((item) =>
@@ -153,13 +155,19 @@ export default function ReleaseHome({
 
   useEffect(() => {
     if (!startReady || !heroItems.length) return;
-    setSlide(0);
+    setSlide(Math.floor(heroItems.length / 2));
   }, [startIndex, startReady, heroItems.length]);
 
-  // Preload 4K (original) hero backdrops in background so poster switching stays sharp and fast
+  // Preload 4K (original) hero backdrops starting from the centered slide outward
   useEffect(() => {
     if (!startReady || !heroItems.length || category) return;
-    const urls = heroItems.map((item) =>
+    const mid = Math.floor(heroItems.length / 2);
+    const ordered = [...heroItems].sort(
+      (a, b) =>
+        Math.abs(heroItems.indexOf(a) - mid) -
+        Math.abs(heroItems.indexOf(b) - mid),
+    );
+    const urls = ordered.map((item) =>
       upgradeTmdbImage(item.backdrop || item.poster, "original"),
     );
     const loaders = urls.map((src) => {
@@ -177,27 +185,44 @@ export default function ReleaseHome({
   }, [heroItems, startReady, category]);
 
   useEffect(() => {
+    if (category) {
+      stripCentered.current = false;
+      return;
+    }
     const track = stripTrack.current;
     if (!track) return;
     const card = track.querySelector(`[data-slide-idx="${slide}"]`);
     if (!card) return;
-    const cardLeft = card.offsetLeft;
-    const cardRight = cardLeft + card.offsetWidth;
-    const viewLeft = track.scrollLeft;
-    const viewRight = viewLeft + track.clientWidth;
-    // Only scroll if the active card is clipped outside the visible viewport
-    if (cardLeft < viewLeft + 24 || cardRight > viewRight - 24) {
-      const targetLeft =
-        cardLeft - track.clientWidth / 2 + card.offsetWidth / 2;
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      track.scrollTo({
-        left: Math.max(0, targetLeft),
-        behavior: reducedMotion ? "auto" : "smooth",
-      });
-    }
+    const targetLeft = Math.max(
+      0,
+      card.offsetLeft - track.clientWidth / 2 + card.offsetWidth / 2,
+    );
+    const isInitial = !stripCentered.current;
+    stripCentered.current = true;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    track.scrollTo({
+      left: targetLeft,
+      behavior: isInitial || reducedMotion ? "auto" : "smooth",
+    });
   }, [slide, startReady, category]);
+
+  useEffect(() => {
+    if (
+      !startReady ||
+      category ||
+      detail ||
+      stripPaused ||
+      heroItems.length < 2
+    )
+      return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSlide((current) => wrapSlideIndex(current + 1, heroItems.length));
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [startReady, category, detail, stripPaused, heroItems.length, slide]);
 
   function goToSlide(index) {
     if (!heroItems.length) return;
@@ -414,7 +439,11 @@ export default function ReleaseHome({
             </div>
           </div>
 
-          <div className="cinema-strip-wrap">
+          <div
+            className="cinema-strip-wrap"
+            onMouseEnter={() => setStripPaused(true)}
+            onMouseLeave={() => setStripPaused(false)}
+          >
             <div
               {...stripDrag}
               ref={stripTrack}
@@ -441,7 +470,7 @@ export default function ReleaseHome({
                         "w780",
                       )}
                       alt={item.title}
-                      loading={Math.abs(idx - slide) <= 4 ? "eager" : "lazy"}
+                      loading={Math.abs(idx - slide) <= 5 ? "eager" : "lazy"}
                       draggable={false}
                     />
                   </button>

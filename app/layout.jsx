@@ -117,7 +117,7 @@ const SITE_SCHEMA = JSON.stringify({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ka" data-theme="night" suppressHydrationWarning>
+    <html lang="en" data-theme="night" suppressHydrationWarning>
       <head>
         <meta
           name="google-site-verification"

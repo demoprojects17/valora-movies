@@ -491,16 +491,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
       type="button"
       className="theme-toggle"
       onClick={toggleTheme}
-      aria-label={
-        theme === "night"
-          ? "ნათელი რეჟიმის ჩართვა / Bright mode"
-          : "ღამის რეჟიმის ჩართვა / Night mode"
-      }
-      title={
-        theme === "night"
-          ? "ნათელი რეჟიმის ჩართვა / Bright mode"
-          : "ღამის რეჟიმის ჩართვა / Night mode"
-      }
+      aria-label={theme === "night" ? "Bright mode" : "Night mode"}
+      title={theme === "night" ? "Bright mode" : "Night mode"}
       aria-pressed={theme === "bright"}
     >
       <Icon name={theme === "night" ? "sun" : "moon"} size={18} />
@@ -532,8 +524,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     toast,
     setToast,
   } = data;
-  const [lang, setLang] = useState("ka"),
-    [avatarFrame, setAvatarFrame] = useState("none"),
+  const lang = "en";
+  const [avatarFrame, setAvatarFrame] = useState("none"),
     [view, setView] = useState("library"),
     [query, setQuery] = useState(""),
     [filter, setFilter] = useState("all"),
@@ -608,13 +600,11 @@ export default function VeloraApp({ initialPage = "discover" }) {
     }
   }, [searchOpen]);
   useEffect(() => {
+    document.documentElement.lang = "en";
     try {
-      setLang(localStorage.getItem("velora.lang") === "en" ? "en" : "ka");
+      localStorage.removeItem("velora.lang");
     } catch {}
   }, []);
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
   useEffect(() => {
     if (authMode === "update") {
       setPassword("");
@@ -986,12 +976,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
       exportBackup={exportBackup}
       onImport={() => fileRef.current?.click()}
       onLetterboxd={() => lbRef.current?.click()}
-      onLanguage={(next) => {
-        setLang(next);
-        try {
-          localStorage.setItem("velora.lang", next);
-        } catch {}
-      }}
       onSignIn={() => {
         setAuthMode("signin");
         setModal("auth");
@@ -1430,24 +1414,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   />
                 )}
               </div>
-              <button
-                id="langBtn"
-                type="button"
-                className="lang-btn cinema-lang-btn"
-                title="შეცვალეთ ენა / Switch Language"
-                onClick={() => {
-                  const next = lang === "ka" ? "en" : "ka";
-                  setLang(next);
-                  try {
-                    localStorage.setItem("velora.lang", next);
-                  } catch {}
-                }}
-              >
-                <span className="lang-flag" aria-hidden="true">
-                  <FlagIcon code={lang} />
-                </span>
-                <span>{lang === "ka" ? "GE" : "EN"}</span>
-              </button>
               <div id="authArea" className="auth-area">
                 {themeButton}
                 <Link
@@ -2137,36 +2103,9 @@ export default function VeloraApp({ initialPage = "discover" }) {
           >
             <Icon name="close" size={18} />
           </button>
-          <div className="auth-brand" aria-hidden="true">
-            <i className="auth-brand-mark">
-              <svg width="38" height="38" viewBox="0 0 28 28" fill="none">
-                <path
-                  d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
-                  fill="url(#rateioAuthLogoGrad)"
-                />
-                <path
-                  d="M14 12.1 17.15 4.38A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-2.35 1.45V12.1Z"
-                  fill="#29a95c"
-                  fillOpacity="0.38"
-                />
-                <defs>
-                  <linearGradient
-                    id="rateioAuthLogoGrad"
-                    x1="3"
-                    y1="3"
-                    x2="22"
-                    y2="25"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stopColor="#7ef2a8" />
-                    <stop offset="1" stopColor="#46d47a" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </i>
-            <span className="auth-brand-name">
-              Rate<span>IO</span>
-            </span>
+          <div className="auth-brand cinema-auth-brand" aria-hidden="true">
+            <span className="cinema-brand-pill">RATE</span>
+            <span className="cinema-brand-rest">IO</span>
           </div>
           <div className="auth-card">
             <div className="auth-head">

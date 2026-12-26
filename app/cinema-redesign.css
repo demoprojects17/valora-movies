@@ -1539,6 +1539,31 @@ html[data-theme="night"] dialog#authDlg .auth-legal-sheet {
   border-color: rgba(198, 160, 74, 0.26) !important;
 }
 
+dialog#authDlg .cinema-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+dialog#authDlg .cinema-auth-brand .cinema-brand-pill {
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: var(--cinema-gold);
+  color: #090a0d;
+  box-shadow: 0 8px 24px rgba(198, 160, 74, 0.28);
+}
+
+dialog#authDlg .cinema-auth-brand .cinema-brand-rest {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cinema-gold);
+}
+
 html[data-theme="night"] dialog#authDlg .auth-brand-mark {
   background: rgba(198, 160, 74, 0.14) !important;
   border-color: rgba(198, 160, 74, 0.38) !important;
