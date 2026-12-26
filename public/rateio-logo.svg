@@ -1,26 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#1d5635" />
-      <stop offset="52%" stop-color="#0b1d13" />
-      <stop offset="100%" stop-color="#060d09" />
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#2b2212" />
+      <stop offset="52%" stop-color="#110e09" />
+      <stop offset="100%" stop-color="#070604" />
     </radialGradient>
-    <linearGradient id="logoGrad" x1="3" y1="3" x2="22" y2="25" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#86f5ae" />
-      <stop offset="1" stop-color="#40cf75" />
+    <linearGradient id="goldMain" x1="140" y1="110" x2="380" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5df9e" />
+      <stop offset="52%" stop-color="#d8b55d" />
+      <stop offset="100%" stop-color="#b68d34" />
+    </linearGradient>
+    <linearGradient id="goldShade" x1="260" y1="260" x2="380" y2="405" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8d6a1f" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#5d4410" stop-opacity="0.18" />
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
-  <rect x="6" y="6" width="500" height="500" rx="106" stroke="#5ce08b" stroke-opacity="0.32" stroke-width="6" />
-  <g transform="translate(88 94) scale(12)">
-    <path
-      d="M2.5 5.2C2.5 3.98 3.48 3 4.7 3h4.1c.9 0 1.71.55 2.05 1.38L14 12.1l3.15-7.72A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-4.7 0L2.7 6.1a2.2 2.2 0 0 1-.2-.9Z"
-      fill="url(#logoGrad)"
-    />
-    <path
-      d="M14 12.1 17.15 4.38A2.22 2.22 0 0 1 19.2 3h4.1c1.22 0 2.2.98 2.2 2.2 0 .31-.07.62-.2.9L16.35 23.8a2.62 2.62 0 0 1-2.35 1.45V12.1Z"
-      fill="#29a95c"
-      fill-opacity="0.38"
-    />
-  </g>
+  <rect x="7" y="7" width="498" height="498" rx="105" stroke="#c6a04a" stroke-opacity="0.42" stroke-width="7" />
+  <path
+    d="M150 124C150 112.954 158.954 104 170 104H272C333.856 104 374 139.2 374 193C374 233.4 350.8 263.4 313.5 274.8L371.4 379.5C377.4 390.4 369.5 404 357 404H313.2C304.2 404 295.9 399.1 291.6 391.2L242.5 292H214V384C214 395.046 205.046 404 194 404H170C158.954 404 150 395.046 150 384V124ZM214 158V238H267C294.2 238 310 223.4 310 198C310 172.6 294.2 158 267 158H214Z"
+    fill="url(#goldMain)"
+  />
+  <path
+    d="M242.5 292L291.6 391.2C295.9 399.1 304.2 404 313.2 404H357C369.5 404 377.4 390.4 371.4 379.5L313.5 274.8C299.6 279.1 283.8 282.2 266 283.5L242.5 292Z"
+    fill="url(#goldShade)"
+  />
 </svg>
