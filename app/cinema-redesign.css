@@ -3783,15 +3783,23 @@ html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
     ) !important;
   }
 
-  .app .cab-card .cab-kind,
-  .app .cab-card .cab-pill,
-  .app .cab-card .cab-score,
-  .app .cab-card .cab-remove,
-  .app .cab-card .cab-plus,
-  .app .cab-card .cab-trailer,
-  .app .cab-card .neon-trigger,
-  .app .cab-card .cab-select-wrap {
+  html[data-theme="night"] .app .cab-card .cab-kind,
+  html[data-theme="night"] .app .cab-card .cab-pill,
+  html[data-theme="night"] .app .cab-card .cab-score,
+  html[data-theme="night"] .app .cab-card .cab-remove,
+  html[data-theme="night"] .app .cab-card .cab-plus,
+  html[data-theme="night"] .app .cab-card .cab-trailer,
+  html[data-theme="night"] .app .cab-card .neon-trigger,
+  html[data-theme="night"] .app .cab-card .cab-select-wrap {
     background: rgba(12, 13, 18, 0.88) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="bright"] .app .cab-card .neon-trigger,
+  html[data-theme="bright"] .app .cab-card .cab-select-wrap {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #111827 !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
     box-shadow: none !important;
   }
 
@@ -5049,5 +5057,183 @@ html[data-theme="bright"] .app .bar.cinema-cab-bar .tab.on {
   .cinema-cab-tab {
     padding: 7px 12px !important;
     font-size: 12.5px !important;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MODE (html[data-theme="bright"]) — FULL CINEMA GOLD POLISH
+   Removes legacy green tints, fixes dark-on-dark cards, aligns mobile nav
+   ========================================================================== */
+html[data-theme="bright"],
+html[data-theme="bright"] body,
+html[data-theme="bright"] .app {
+  background: #f7f7f5 !important;
+  color: #111827;
+}
+
+/* Section accent bars & links (Gold instead of legacy green) */
+html[data-theme="bright"] .r-accent-bar {
+  background: linear-gradient(180deg, #c6a04a 0%, #9e7824 100%) !important;
+}
+
+html[data-theme="bright"] .v-link {
+  color: #525866 !important;
+}
+
+html[data-theme="bright"] .v-link:hover {
+  color: #8c6a1f !important;
+}
+
+/* Popular Genres pills */
+html[data-theme="bright"] .r-genres button,
+html[data-theme="bright"] .r-genre-pill {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #1f2937 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-theme="bright"] .r-genres button:hover,
+html[data-theme="bright"] .r-genres button.active,
+html[data-theme="bright"] .r-genre-pill:hover,
+html[data-theme="bright"] .r-genre-pill.active {
+  background: rgba(180, 140, 50, 0.12) !important;
+  border-color: rgba(180, 140, 50, 0.48) !important;
+  color: #7c5c17 !important;
+}
+
+/* Continue watching cards & empty box (fixes dark-on-dark unreadable card) */
+html[data-theme="bright"] .j-empty,
+html[data-theme="bright"] .j-continue-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: #374151 !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="bright"] .j-continue-info h3 {
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .j-continue-info p,
+html[data-theme="bright"] .j-progress-label {
+  color: #6b7280 !important;
+}
+
+html[data-theme="bright"] .j-track {
+  background: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="bright"] .j-track span {
+  background: linear-gradient(90deg, #c6a04a, #9e7824) !important;
+}
+
+html[data-theme="bright"] .j-next {
+  background: rgba(180, 140, 50, 0.12) !important;
+  border-color: rgba(180, 140, 50, 0.35) !important;
+  color: #7c5c17 !important;
+}
+
+/* Load more titles pagination button */
+html[data-theme="bright"] .mood-pagination button {
+  background: #ffffff !important;
+  border: 1px solid rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="bright"] .mood-pagination button:hover:not(:disabled) {
+  background: #9e7824 !important;
+  border-color: #9e7824 !important;
+  color: #ffffff !important;
+}
+
+/* Mobile bottom navigation bar */
+html[data-theme="bright"] .mobile-nav {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="bright"] .mobile-nav button {
+  color: #64748b !important;
+  background: transparent !important;
+}
+
+html[data-theme="bright"] .mobile-nav button.active {
+  color: #9e7824 !important;
+  background: rgba(180, 140, 50, 0.12) !important;
+}
+
+/* Cabinet tabs, profile card & cabinet media cards */
+html[data-theme="bright"] .cinema-cab-tab {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #4b5563 !important;
+}
+
+html[data-theme="bright"] .cinema-cab-tab.active {
+  background: #9e7824 !important;
+  border-color: #9e7824 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-identity {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-badge,
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-profile-edit-btn {
+  background: rgba(180, 140, 50, 0.1) !important;
+  border-color: rgba(180, 140, 50, 0.36) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .cab-surface {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="bright"] .cab-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.86) 66%,
+    rgba(255, 255, 255, 0.98) 100%
+  ) !important;
+}
+
+html[data-theme="bright"] .cab-progress-bar span,
+html[data-theme="bright"] .cab-progress i {
+  background: linear-gradient(90deg, #c6a04a, #9e7824) !important;
+}
+
+html[data-theme="bright"] .cab-plus {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(180, 140, 50, 0.38) !important;
+  color: #7c5c17 !important;
+  box-shadow: none !important;
+}
+
+/* Search filter pills in Light Mode */
+html[data-theme="bright"] .search-filters .neon-trigger {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="bright"] .search-filter-reset {
+  background: rgba(180, 140, 50, 0.12) !important;
+  border-color: rgba(180, 140, 50, 0.4) !important;
+  color: #7c5c17 !important;
+}
+
+/* Mobile solid header in Light Mode */
+@media (max-width: 600px) {
+  html[data-theme="bright"] .app > main .top.cinema-top.is-solid {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
   }
 }
