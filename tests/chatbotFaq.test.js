@@ -14,6 +14,12 @@ test("detectQueryLang detects Georgian and English queries", () => {
 });
 
 test("matchFaq finds relevant Georgian and English FAQ entries", () => {
+  assert.equal(matchFaq("რაზეა საერთოდ ეს")?.id, "about-site");
+  assert.equal(matchFaq("What is this site about?")?.id, "about-site");
+  assert.equal(matchFaq("გამარჯობა")?.id, "greeting");
+  assert.equal(matchFaq("უფასოა თუ ფასიანია?")?.id, "pricing");
+  assert.equal(matchFaq("ვინ შექმნა ეს საიტი?")?.id, "creator");
+  assert.equal(matchFaq("კარგი ფილმი მირჩიე")?.id, "recommend-ask");
   assert.equal(matchFaq("როგორ დავამატო და შევაფასო ანიმე?")?.id, "add-rate");
   assert.equal(matchFaq("Where is Monthly Wrapped?")?.id, "wrapped");
   assert.equal(matchFaq("Letterboxd import backup")?.id, "import-export");

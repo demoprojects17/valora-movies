@@ -35,6 +35,7 @@ export default function SupportChatbot() {
   const inputRef = useRef(null);
   const typingTimerRef = useRef(null);
   const streamTimerRef = useRef(null);
+  const abortRef = useRef(null);
 
   const clearPendingTimers = () => {
     if (typingTimerRef.current) {
@@ -44,6 +45,10 @@ export default function SupportChatbot() {
     if (streamTimerRef.current) {
       clearInterval(streamTimerRef.current);
       streamTimerRef.current = null;
+    }
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
     }
   };
 
@@ -103,6 +108,44 @@ export default function SupportChatbot() {
     setInput("");
   };
 
+  const startStreamingBotReply = ({ fullText, actions, followUps }) => {
+    const botId = `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setIsTyping(false);
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: botId,
+        role: "bot",
+        text: "",
+        fullText,
+        actions,
+        followUps,
+        streaming: true,
+      },
+    ]);
+
+    let idx = 0;
+    const charsPerTick = 2;
+    streamTimerRef.current = setInterval(() => {
+      idx = Math.min(fullText.length, idx + charsPerTick);
+      const done = idx >= fullText.length;
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === botId
+            ? { ...m, text: fullText.slice(0, idx), streaming: !done }
+            : m
+        )
+      );
+
+      if (done) {
+        clearInterval(streamTimerRef.current);
+        streamTimerRef.current = null;
+      }
+    }, 24);
+  };
+
   const pushFaqReply = (entry, activeLang, userLabel) => {
     clearPendingTimers();
 
@@ -128,8 +171,6 @@ export default function SupportChatbot() {
       ? (entry.followUps || []).map((id) => getFaqById(id)).filter(Boolean)
       : QUICK_FAQS.slice(0, 3);
 
-    const botId = `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-
     setMessages((prev) => [
       ...prev.map((m) =>
         m.streaming ? { ...m, text: m.fullText || m.text, streaming: false } : m
@@ -140,40 +181,7 @@ export default function SupportChatbot() {
 
     typingTimerRef.current = setTimeout(() => {
       typingTimerRef.current = null;
-      setIsTyping(false);
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: botId,
-          role: "bot",
-          text: "",
-          fullText,
-          actions,
-          followUps,
-          streaming: true,
-        },
-      ]);
-
-      let idx = 0;
-      const charsPerTick = 2;
-      streamTimerRef.current = setInterval(() => {
-        idx = Math.min(fullText.length, idx + charsPerTick);
-        const done = idx >= fullText.length;
-
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === botId
-              ? { ...m, text: fullText.slice(0, idx), streaming: !done }
-              : m
-          )
-        );
-
-        if (done) {
-          clearInterval(streamTimerRef.current);
-          streamTimerRef.current = null;
-        }
-      }, 24);
+      startStreamingBotReply({ fullText, actions, followUps });
     }, 440);
   };
 
@@ -181,7 +189,7 @@ export default function SupportChatbot() {
     pushFaqReply(entry, lang, entry.question[lang]);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = input.trim();
     if (!trimmed) return;
@@ -194,9 +202,87 @@ export default function SupportChatbot() {
       } catch {}
     }
 
-    const matched = matchFaq(trimmed);
-    pushFaqReply(matched, replyLang, trimmed);
     setInput("");
+    clearPendingTimers();
+
+    const userMsg = {
+      id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      role: "user",
+      text: trimmed,
+    };
+
+    const historySnapshot = messages
+      .filter((m) => !m.isGreeting)
+      .slice(-6)
+      .map((m) => ({ role: m.role, text: m.fullText || m.text }));
+
+    setMessages((prev) => [
+      ...prev.map((m) =>
+        m.streaming ? { ...m, text: m.fullText || m.text, streaming: false } : m
+      ),
+      userMsg,
+    ]);
+    setIsTyping(true);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const startedAt = Date.now();
+
+    let payload = null;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: trimmed,
+          lang: replyLang,
+          history: historySnapshot,
+        }),
+      });
+      if (res.ok) {
+        payload = await res.json();
+      }
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
+    }
+
+    const remainingDelay = Math.max(0, 420 - (Date.now() - startedAt));
+
+    const matched = matchFaq(trimmed);
+    const fullText =
+      typeof payload?.reply === "string" && payload.reply.trim()
+        ? payload.reply.trim()
+        : matched
+          ? matched.answer[replyLang]
+          : CHATBOT_UI[replyLang].fallback;
+
+    const actions = Array.isArray(payload?.actions)
+      ? payload.actions
+      : matched
+        ? matched.actions || []
+        : [
+            {
+              href: "mailto:demurigegia0@gmail.com",
+              external: true,
+              label: { ka: "მოგვწერე ელფოსტაზე", en: "Email Support" },
+            },
+          ];
+
+    const followUpIds = Array.isArray(payload?.followUpIds)
+      ? payload.followUpIds
+      : matched
+        ? matched.followUps || []
+        : QUICK_FAQS.slice(0, 3).map((f) => f.id);
+
+    const followUps = followUpIds.map((id) => getFaqById(id)).filter(Boolean);
+
+    typingTimerRef.current = setTimeout(() => {
+      typingTimerRef.current = null;
+      startStreamingBotReply({ fullText, actions, followUps });
+    }, remainingDelay);
   };
 
   return (
