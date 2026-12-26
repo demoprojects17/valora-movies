@@ -1802,7 +1802,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
               </span>
             </div>
           )}
-          {(isCabinet || settings) && accountPanel}
+          {((isCabinet && view === "library" && !q) || settings) && accountPanel}
           <div id="view" aria-busy={!ready}>
             {isWrapped ? (
               <MonthlyWrappedView
@@ -2097,43 +2097,48 @@ export default function VeloraApp({ initialPage = "discover" }) {
                   </>
                 ) : (
                   <>
-                    <div className="bar">
-                      <h2>
-                        {q
-                          ? w("Search results", "ძიების შედეგები")
-                          : view === "library"
-                            ? statuses.find((s) => s.id === filter)?.label
-                            : view === "want"
-                              ? t("watchlist")
-                              : view === "done"
-                                ? t("history")
-                                : kinds.find((k) => k.id === view)?.label}
-                      </h2>
-                      {!q &&
-                        view !== "want" &&
-                        [{ id: "all", label: t("all") }, ...statuses].map(
-                          (s) => (
-                            <button
-                              key={s.id}
-                              className={`tab${filter === s.id ? " on" : ""}`}
-                              onClick={() => setFilter(s.id)}
-                            >
-                              {s.label}
-                            </button>
-                          ),
-                        )}
-                      <NeonSelect
-                        variant="status"
-                        className="neon-compact"
-                        ariaLabel="Sort"
-                        value={sort}
-                        options={[
-                          { id: "new", value: "new", label: t("sortRecent"), icon: "clock" },
-                          { id: "rating", value: "rating", label: t("sortRating"), icon: "starFill" },
-                          { id: "title", value: "title", label: t("sortTitle"), icon: "grid" },
-                        ]}
-                        onChange={(next) => setSort(next)}
-                      />
+                    <div className="bar cinema-cab-bar">
+                      <div className="cinema-cab-bar-row">
+                        <h2>
+                          {q
+                            ? w("Search results", "ძიების შედეგები")
+                            : view === "library"
+                              ? statuses.find((s) => s.id === filter)?.label
+                              : view === "want"
+                                ? t("watchlist")
+                                : view === "done"
+                                  ? t("history")
+                                  : kinds.find((k) => k.id === view)?.label}
+                        </h2>
+                        <NeonSelect
+                          variant="status"
+                          className="neon-compact cinema-cab-sort"
+                          ariaLabel="Sort"
+                          value={sort}
+                          options={[
+                            { id: "new", value: "new", label: t("sortRecent"), icon: "clock" },
+                            { id: "rating", value: "rating", label: t("sortRating"), icon: "starFill" },
+                            { id: "title", value: "title", label: t("sortTitle"), icon: "grid" },
+                          ]}
+                          onChange={(next) => setSort(next)}
+                        />
+                      </div>
+                      {!q && view !== "want" && (
+                        <div className="cinema-cab-status-strip">
+                          {[{ id: "all", label: t("all") }, ...statuses].map(
+                            (s) => (
+                              <button
+                                key={s.id}
+                                type="button"
+                                className={`tab${filter === s.id ? " on" : ""}`}
+                                onClick={() => setFilter(s.id)}
+                              >
+                                {s.label}
+                              </button>
+                            ),
+                          )}
+                        </div>
+                      )}
                     </div>
                     {filtered.length ? (
                       cards(filtered, "grid")
