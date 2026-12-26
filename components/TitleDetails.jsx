@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { fetchTitleDetails, upgradeTmdbImage } from "../lib/media";
 import Icon from "./Icon";
 import TitleComments from "./TitleComments";
+import SiteFooter from "./SiteFooter";
 
 export default function TitleDetails({
   item,
@@ -16,6 +17,7 @@ export default function TitleDetails({
   isPremium = false,
   onSignIn,
   onScrollChange,
+  onFooterNavigate,
 }) {
   const pageRef = useRef(null);
   const [data, setData] = useState(null);
@@ -408,16 +410,13 @@ export default function TitleDetails({
           personalRating={personalItem?.rating ?? null}
           onSignIn={onSignIn}
         />
-        <div className="td-foot">
-          <Icon name="moon" size={15} />
-          <span>
-            {w(
-              "Save it for your next movie night.",
-              "შეინახე შენი შემდეგი კინოსაღამოსთვის.",
-            )}
-          </span>
-        </div>
       </div>
+      <SiteFooter
+        onNavigate={onFooterNavigate}
+        onScrollTop={() =>
+          pageRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+        }
+      />
     </section>
   );
 }

@@ -6,6 +6,7 @@ import Icon from "./Icon";
 import TitleDetails from "./TitleDetails";
 import CabinetProfile from "./CabinetProfile";
 import ReleaseHome from "./ReleaseHome";
+import SiteFooter from "./SiteFooter";
 import ProfileAvatar from "./ProfileAvatar";
 import NeonSelect from "./NeonSelect";
 import PremiumModal from "./PremiumModal";
@@ -873,6 +874,43 @@ export default function VeloraApp({ initialPage = "discover" }) {
         : syncState === "err"
           ? w("⚠️ Sync error", "⚠️ სინქრონიზაციის შეცდომა")
           : w("Stored on this device", "შენახულია ამ მოწყობილობაზე");
+  const handleFooterNavigate = (target) => {
+    setModal(null);
+    setDetailItem(null);
+    if (target === "close-overlay") return;
+    if (target === "home") {
+      setReleaseCategory(null);
+      setSearch("");
+      setSearchOpen(false);
+      if (!discover) router.push("/");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (target === "movies" || target === "anime" || target === "series") {
+      if (discover) {
+        setSearch("");
+        setReleaseCategory(target);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (settings) {
+        router.push("/");
+      } else {
+        setView(
+          target === "movies" ? "Film" : target === "anime" ? "Anime" : "Series",
+        );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    if (target === "cabinet") {
+      if (discover || settings) router.push("/cabinet");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (target === "premium") {
+      if (isPremium) openAiFinder();
+      else setModal("premium");
+    }
+  };
   const authTitle =
     authMode === "signup"
       ? w("Create your account", "შექმენი შენი ანგარიში")
@@ -1894,6 +1932,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
             )}
           </div>
           <AdSlot user={user} slot="main-bottom" lang={lang} />
+          <SiteFooter onNavigate={handleFooterNavigate} />
         </main>
       </div>
       <PremiumModal
@@ -2157,6 +2196,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
             user={user}
             isPremium={isPremium}
             onScrollChange={setDetailScrolled}
+            onFooterNavigate={handleFooterNavigate}
             onSignIn={() => {
               setDetailItem(null);
               setAuthMode("signin");

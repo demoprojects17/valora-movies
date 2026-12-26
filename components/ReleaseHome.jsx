@@ -1001,16 +1001,6 @@ export default function ReleaseHome({
           )}
         </section>
       )}
-
-      <div className="r-source-note">
-        <Icon name="clock" size={14} />
-        <span>
-          {w(
-            "Selected releases and favorites. Availability varies by region.",
-            "შერჩეული რელიზები და რჩეული ისტორიები. ხელმისაწვდომობა რეგიონზეა დამოკიდებული.",
-          )}
-        </span>
-      </div>
       </div>
     </div>
   );
