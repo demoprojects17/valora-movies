@@ -2075,7 +2075,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       [
                         ["watching", "secWatching", "library", "watching"],
                         ["want", "secWant", "want", "all"],
-                        ["seen", "secSeen", "done", "all"],
                       ].map(([status, key, next, f]) => {
                         const list = items.filter((i) => i.status === status);
                         return list.length ? (
