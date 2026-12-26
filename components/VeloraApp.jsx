@@ -3143,7 +3143,7 @@ export default function VeloraApp({ initialPage = "discover" }) {
           { id: "movies", label: t("movies"), icon: "film" },
           { id: "anime", label: t("anime"), icon: "spark" },
           { id: "series", label: t("series"), icon: "tv" },
-          { id: "cabinet", label: w("Cabinet", "კაბინეტი"), icon: "settings" },
+          { id: "cabinet", label: w("Cabinet", "კაბინეტი"), icon: "bookmark" },
         ].map((n) => {
           const active =
             n.id === "cabinet"
