@@ -5237,3 +5237,154 @@ html[data-theme="bright"] .search-filter-reset {
     border-bottom-color: rgba(15, 23, 42, 0.08) !important;
   }
 }
+
+/* Complete Cinema Gold / Yellow sweep across ALL remaining Light Mode green elements */
+html[data-theme="bright"] {
+  --acc: #b48c32 !important;
+  --color-brand-500: #b48c32 !important;
+  --line: #e5e2d9 !important;
+  --side: #f3f1eb !important;
+  --ink: #171717 !important;
+  --mute: #64625c !important;
+  --r-muted: #64625c !important;
+}
+
+html[data-theme="bright"] button.primary,
+html[data-theme="bright"] .primary {
+  background: linear-gradient(135deg, #d8b45f 0%, #b48c32 100%) !important;
+  border-color: #b48c32 !important;
+  color: #141006 !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-card:hover .r-card-image,
+html[data-theme="bright"] .r-trend-card:hover {
+  border-color: rgba(180, 140, 50, 0.65) !important;
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.14),
+    0 0 20px rgba(180, 140, 50, 0.22) !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-card-rating svg,
+html[data-theme="bright"] .r-trend-rating svg,
+html[data-theme="bright"] .cab-score svg,
+html[data-theme="bright"] .neon-trigger-lead svg {
+  color: #b48c32 !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-card-save,
+html[data-theme="bright"] .r-trend-save {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #8c6a1f !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-card-save.saved,
+html[data-theme="bright"] .r-trend-save.saved {
+  background: #b48c32 !important;
+  border-color: #b48c32 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-genre-next {
+  background: #ffffff !important;
+  border-color: rgba(180, 140, 50, 0.36) !important;
+  color: #8c6a1f !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-genre-next:hover {
+  background: rgba(180, 140, 50, 0.14) !important;
+  border-color: rgba(180, 140, 50, 0.65) !important;
+}
+
+html[data-theme="bright"] .app .r-home .r-genre-pill svg,
+html[data-theme="bright"] .app .r-home .r-genre-pill.active svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .neon-trigger,
+html[data-theme="bright"] .cab-select-wrap {
+  border-color: rgba(180, 140, 50, 0.34) !important;
+  color: #1f1b12 !important;
+}
+
+html[data-theme="bright"] .neon-trigger:hover,
+html[data-theme="bright"] .neon-trigger.open {
+  border-color: rgba(180, 140, 50, 0.72) !important;
+  box-shadow: 0 0 0 2px rgba(180, 140, 50, 0.16) !important;
+}
+
+html[data-theme="bright"] .cab-kind,
+html[data-theme="bright"] .cab-score {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(180, 140, 50, 0.32) !important;
+  color: #1f1b12 !important;
+}
+
+html[data-theme="bright"] .cab-kind svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .cab-remove {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #4b5563 !important;
+}
+
+html[data-theme="bright"] .stat-icon,
+html[data-theme="bright"] .profile-stat-icon,
+html[data-theme="bright"] .p-stat-icon,
+html[data-theme="bright"] .p-sync-status,
+html[data-theme="bright"] .p-sync-button,
+html[data-theme="bright"] .p-badge,
+html[data-theme="bright"] .p-device,
+html[data-theme="bright"] .notice {
+  background: #fbf7ec !important;
+  border-color: rgba(180, 140, 50, 0.32) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .stat-icon svg,
+html[data-theme="bright"] .profile-stat-icon svg,
+html[data-theme="bright"] .p-stat-icon svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .p-avatar,
+html[data-theme="bright"] .auth-avatar {
+  background: linear-gradient(135deg, #f3e6c4, #fbf5e4) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .c-edit,
+html[data-theme="bright"] .app .settings-profile .c-edit {
+  background: rgba(180, 140, 50, 0.12) !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .c-edit:hover,
+html[data-theme="bright"] .app .settings-profile .c-edit:hover {
+  background: #b48c32 !important;
+  border-color: #b48c32 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="bright"] .toast {
+  background: #fbf7ec !important;
+  border-color: rgba(180, 140, 50, 0.45) !important;
+  color: #1f1b12 !important;
+}
+
+html[data-theme="bright"] .nav.on,
+html[data-theme="bright"] .pill.on {
+  background: rgba(180, 140, 50, 0.14) !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .app .top .top-search input:focus,
+html[data-theme="bright"] .app .top #catalogSearch:focus,
+html[data-theme="bright"] .app .top #q:focus {
+  border-color: rgba(180, 140, 50, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(180, 140, 50, 0.14) !important;
+}
