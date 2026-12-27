@@ -5708,3 +5708,142 @@ html[data-theme="bright"] dialog.profile-edit .pe-alert.success {
   border-color: rgba(180, 140, 50, 0.4) !important;
   color: #7c5c17 !important;
 }
+
+/* Choose a Plan (Premium Modal) — Light Mode Cinema Gold + prevent row clipping */
+dialog.premium-modal .pm-quota-row {
+  gap: 8px !important;
+  padding: 11px 12px !important;
+}
+
+dialog.premium-modal .pm-quota-left {
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+dialog.premium-modal .pm-quota-right {
+  font-size: 12px !important;
+  white-space: nowrap !important;
+  text-align: right;
+}
+
+dialog.premium-modal .pm-best-pill {
+  padding: 2px 7px !important;
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+}
+
+html[data-theme="bright"] dialog#premiumDlg.premium-modal {
+  background-color: #f7f7f5 !important;
+  background-image:
+    radial-gradient(
+      68% 48% at 50% 0%,
+      rgba(198, 160, 74, 0.2) 0%,
+      rgba(198, 160, 74, 0.06) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      48% 40% at 88% 88%,
+      rgba(180, 140, 50, 0.12) 0%,
+      transparent 72%
+    ) !important;
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-header h2,
+html[data-theme="bright"] dialog.premium-modal .pm-card h3,
+html[data-theme="bright"] dialog.premium-modal .pm-price-line b,
+html[data-theme="bright"] dialog.premium-modal .pm-quota-left,
+html[data-theme="bright"] dialog.premium-modal .pm-quota-left strong,
+html[data-theme="bright"] dialog.premium-modal .pm-plus-label {
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-header p,
+html[data-theme="bright"] dialog.premium-modal .pm-card-sub,
+html[data-theme="bright"] dialog.premium-modal .pm-price-line span,
+html[data-theme="bright"] dialog.premium-modal .pm-quota-right,
+html[data-theme="bright"] dialog.premium-modal .pm-toggle {
+  color: #5b5850 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-card.featured {
+  background:
+    radial-gradient(120% 54% at 50% 0%, rgba(198, 160, 74, 0.18) 0%, rgba(255, 255, 255, 0.96) 52%, #ffffff 100%) !important;
+  border-color: #b48c32 !important;
+  box-shadow: 0 18px 44px rgba(158, 120, 36, 0.14) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-switch-track {
+  background: #e5e2d9 !important;
+  border-color: #d6d1c4 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-toggle.on .pm-switch-track {
+  background: #b48c32 !important;
+  border-color: #9e7824 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-quota-box {
+  background: #faf9f5 !important;
+  border-color: rgba(180, 140, 50, 0.24) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-quota-row.selectable + .pm-quota-row.selectable {
+  border-top-color: rgba(180, 140, 50, 0.2) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-quota-row.selectable:hover {
+  background: #f5efe0 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-quota-row.selectable.active {
+  background: #f7eed6 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-quota-left svg,
+html[data-theme="bright"] dialog.premium-modal .pm-list li svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-best-pill {
+  background: #f3e4bd !important;
+  border-color: rgba(180, 140, 50, 0.48) !important;
+  color: #6b4e11 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-list li {
+  color: #272520 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-btn-muted {
+  background: #f3f1eb !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-btn-muted:hover {
+  background: #eae6dc !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-btn-green {
+  background: linear-gradient(135deg, #c6a04a 0%, #9e7824 100%) !important;
+  border-color: #9e7824 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(158, 120, 36, 0.24) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-btn-green:hover {
+  background: linear-gradient(135deg, #d4ae58 0%, #ad852c 100%) !important;
+}
+
+html[data-theme="bright"] dialog.premium-modal .pm-notice {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
