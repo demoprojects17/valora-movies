@@ -93,6 +93,9 @@ export default function ReleaseHome({
   const [mood, setMood] = useState("all");
   useEffect(() => {
     setMood("all");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
   }, [category]);
 
   const genres = [
