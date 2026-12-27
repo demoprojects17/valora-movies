@@ -3652,15 +3652,15 @@ html[data-theme="night"] .app .settings-profile .c-hero-stats .stat:hover {
 }
 
 html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(16, 48, 30, 0.12) !important;
-  box-shadow: 0 6px 18px rgba(15, 38, 26, 0.06) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(180, 140, 50, 0.2) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
   backdrop-filter: blur(8px);
 }
 
 html[data-theme="bright"] .app .settings-profile .c-hero-stats .stat:hover {
-  border-color: rgba(21, 107, 61, 0.28) !important;
-  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(180, 140, 50, 0.45) !important;
+  background: #ffffff !important;
 }
 
 @media (max-width: 960px) {
@@ -5240,13 +5240,16 @@ html[data-theme="bright"] .search-filter-reset {
 
 /* Complete Cinema Gold / Yellow sweep across ALL remaining Light Mode green elements */
 html[data-theme="bright"] {
-  --acc: #b48c32 !important;
-  --color-brand-500: #b48c32 !important;
-  --line: #e5e2d9 !important;
+  --bg: #f7f7f5 !important;
+  --panel: #ffffff !important;
   --side: #f3f1eb !important;
-  --ink: #171717 !important;
+  --line: #e5e2d9 !important;
+  --ink: #111827 !important;
   --mute: #64625c !important;
   --r-muted: #64625c !important;
+  --acc: #b48c32 !important;
+  --color-brand-500: #b48c32 !important;
+  --settings-accent: #9e7824 !important;
 }
 
 html[data-theme="bright"] button.primary,
@@ -5387,4 +5390,275 @@ html[data-theme="bright"] .app .top #catalogSearch:focus,
 html[data-theme="bright"] .app .top #q:focus {
   border-color: rgba(180, 140, 50, 0.65) !important;
   box-shadow: 0 0 0 3px rgba(180, 140, 50, 0.14) !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE — Settings, Account, Movie Evenings, AI Finder & Monthly Wrapped
+   ========================================================================== */
+html[data-theme="bright"] .app .settings-profile {
+  --settings-accent: #9e7824 !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-hero {
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(198, 160, 74, 0.2) 0%, transparent 68%),
+    linear-gradient(120deg, #fffdfa 0%, #f5eedf 100%) !important;
+  border-color: rgba(180, 140, 50, 0.28) !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-eyebrow,
+html[data-theme="bright"] .app .settings-profile .c-panel-header > svg,
+html[data-theme="bright"] .app .settings-profile .c-genre strong {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-feature-panel,
+html[data-theme="bright"] .app .settings-profile .c-taste,
+html[data-theme="bright"] .app .settings-profile .c-shelf,
+html[data-theme="bright"] .app .settings-profile .p-panel,
+html[data-theme="bright"] .p-panel {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-panel-header h3,
+html[data-theme="bright"] .app .settings-profile .c-genre > div:first-child,
+html[data-theme="bright"] .app .settings-profile .c-shelf-item strong,
+html[data-theme="bright"] .p-panel h3,
+html[data-theme="bright"] .p-panel strong,
+html[data-theme="bright"] .p-panel .p-row-value,
+html[data-theme="bright"] .p-panel .p-recent-title {
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-genre-track,
+html[data-theme="bright"] .app .settings-profile .c-watch-progress {
+  background: #ede9df !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-genre-track > span,
+html[data-theme="bright"] .app .settings-profile .c-watch-progress > span {
+  background: linear-gradient(90deg, #c6a04a 0%, #9e7824 100%) !important;
+}
+
+html[data-theme="bright"] .app .settings-profile .c-next {
+  background: linear-gradient(135deg, #dfbe6f 0%, #c6a04a 100%) !important;
+  border-color: #e5c980 !important;
+  color: #141006 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25) !important;
+}
+
+html[data-theme="bright"] .p-admin-badge {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .p-panel button:not(.primary):not(.p-sync-button) {
+  color: #1f2937 !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="bright"] .p-panel .p-sync-button {
+  background: #fbf7ec !important;
+  border-color: rgba(180, 140, 50, 0.4) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .p-panel .p-sync-button:hover {
+  background: #b48c32 !important;
+  border-color: #b48c32 !important;
+  color: #ffffff !important;
+}
+
+/* Premium & AI Taste Recommender — Light Mode Cinema Gold */
+html[data-theme="bright"] .p-premium-badge,
+html[data-theme="bright"] .ai-premium-pill {
+  background: linear-gradient(135deg, #c6a04a 0%, #9e7824 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(158, 120, 36, 0.24) !important;
+}
+
+html[data-theme="bright"] .ai-engine-pill {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.36) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .ai-panel {
+  background:
+    radial-gradient(60% 45% at 10% 0%, rgba(198, 160, 74, 0.14) 0%, transparent 68%),
+    #ffffff !important;
+  border-color: rgba(180, 140, 50, 0.26) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="bright"] .ai-head-copy h2,
+html[data-theme="bright"] .ai-locked-overlay strong {
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .ai-head-copy p,
+html[data-theme="bright"] .ai-card-reason,
+html[data-theme="bright"] .ai-locked-overlay p {
+  color: #5b5850 !important;
+}
+
+html[data-theme="bright"] .ai-kind-pill {
+  background: #f5f4f0 !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #374151 !important;
+}
+
+html[data-theme="bright"] .ai-kind-pill.active {
+  background: rgba(180, 140, 50, 0.16) !important;
+  border-color: #b48c32 !important;
+  color: #6b4e11 !important;
+}
+
+html[data-theme="bright"] .ai-kind-pill.active svg,
+html[data-theme="bright"] .ai-summary-bar svg,
+html[data-theme="bright"] .ai-card-reason svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .ai-mood-wrap input {
+  background: #f8f7f4 !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .ai-mood-wrap input:focus {
+  border-color: #b48c32 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(180, 140, 50, 0.14) !important;
+}
+
+html[data-theme="bright"] .ai-primary-btn {
+  background: linear-gradient(135deg, #c6a04a 0%, #9e7824 100%) !important;
+  border-color: #9e7824 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(158, 120, 36, 0.24) !important;
+}
+
+html[data-theme="bright"] .ai-primary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d4ae58 0%, #ad852c 100%) !important;
+}
+
+html[data-theme="bright"] .ai-summary-bar {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.34) !important;
+  color: #6b4e11 !important;
+}
+
+html[data-theme="bright"] .ai-locked {
+  background: #faf8f2 !important;
+  border-color: rgba(180, 140, 50, 0.25) !important;
+}
+
+html[data-theme="bright"] .ai-lock-icon {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.36) !important;
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .ai-match-badge {
+  background: linear-gradient(135deg, #dfbe6f 0%, #c6a04a 100%) !important;
+  color: #141006 !important;
+}
+
+html[data-theme="bright"] .ai-card-poster {
+  border-color: rgba(180, 140, 50, 0.28) !important;
+}
+
+html[data-theme="bright"] .ai-card-poster:hover {
+  border-color: #b48c32 !important;
+}
+
+/* Monthly Wrapped Banner & Page — Light Mode Cinema Gold */
+html[data-theme="bright"] .mw-banner {
+  border-color: rgba(180, 140, 50, 0.28) !important;
+  background:
+    radial-gradient(60% 140% at 100% 50%, rgba(198, 160, 74, 0.13) 0%, transparent 65%),
+    #ffffff !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="bright"] .mw-open-btn,
+html[data-theme="bright"] .mw-btn-primary,
+html[data-theme="bright"] .mw-nav-btn.mw-nav-primary,
+html[data-theme="bright"] .mw-rank-badge {
+  background: linear-gradient(135deg, #c6a04a 0%, #9e7824 100%) !important;
+  border-color: #9e7824 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(158, 120, 36, 0.22) !important;
+}
+
+html[data-theme="bright"] .mw-card {
+  background: #ffffff !important;
+  border-color: rgba(180, 140, 50, 0.26) !important;
+}
+
+html[data-theme="bright"] .mw-prog-seg.filled,
+html[data-theme="bright"] .mw-bar-fill,
+html[data-theme="bright"] .mw-bar-col.peak .mw-bar-fill,
+html[data-theme="bright"] .mw-kind-track span,
+html[data-theme="bright"] .mw-week-track span,
+html[data-theme="bright"] .mw-mini-bars span.peak {
+  background: linear-gradient(180deg, #d8b45f 0%, #9e7824 100%) !important;
+}
+
+html[data-theme="bright"] .mw-month-pill.active {
+  background: #faf5e6 !important;
+  border-color: #b48c32 !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .mw-eyebrow,
+html[data-theme="bright"] .mw-kpi.accent b,
+html[data-theme="bright"] .mw-graph-head strong,
+html[data-theme="bright"] .mw-kind-chip,
+html[data-theme="bright"] .mw-hero-score,
+html[data-theme="bright"] .mw-runner-rank,
+html[data-theme="bright"] .mw-runner-score,
+html[data-theme="bright"] .mw-kind-top strong,
+html[data-theme="bright"] .mw-week-val {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .mw-kpi,
+html[data-theme="bright"] .mw-graph-box,
+html[data-theme="bright"] .mw-runner,
+html[data-theme="bright"] .mw-taste-card {
+  background: #faf9f6 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="bright"] .mw-kpi.accent,
+html[data-theme="bright"] .mw-hero-pick {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.34) !important;
+}
+
+/* Edit Profile Modal — Light Mode Cinema Gold */
+html[data-theme="bright"] dialog.profile-edit .pe-reset-link {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] dialog.profile-edit .pe-field input:focus {
+  border-color: #b48c32 !important;
+  box-shadow: 0 0 0 3px rgba(180, 140, 50, 0.14) !important;
+}
+
+html[data-theme="bright"] dialog.profile-edit .pe-save {
+  background: linear-gradient(135deg, #c6a04a 0%, #9e7824 100%) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="bright"] dialog.profile-edit .pe-alert.success {
+  background: #faf5e6 !important;
+  border-color: rgba(180, 140, 50, 0.4) !important;
+  color: #7c5c17 !important;
 }
