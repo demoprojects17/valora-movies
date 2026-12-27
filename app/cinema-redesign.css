@@ -136,8 +136,9 @@ html[data-theme="night"] body {
 .cinema-nav {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   justify-self: center;
-  gap: clamp(18px, 2.4vw, 34px);
+  gap: clamp(20px, 2.8vw, 40px);
   margin: 0;
 }
 
@@ -145,13 +146,13 @@ html[data-theme="night"] body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   padding: 8px 2px;
   border: 0;
   background: transparent;
   color: rgba(255, 255, 255, 0.78);
   font: inherit;
-  font-size: 14.5px;
+  font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -173,7 +174,7 @@ html[data-theme="night"] body {
   position: absolute;
   left: 50%;
   bottom: -4px;
-  width: 30px;
+  width: 36px;
   height: 3px;
   border-radius: 999px;
   transform: translateX(-50%);
