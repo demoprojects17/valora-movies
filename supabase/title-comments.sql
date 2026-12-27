@@ -57,6 +57,8 @@ create trigger trg_sync_title_comment_likes_count
   after insert or delete on public.title_comment_likes
   for each row execute function public.sync_title_comment_likes_count();
 
+revoke all on function public.sync_title_comment_likes_count() from public, anon, authenticated;
+
 alter table public.title_comments enable row level security;
 alter table public.title_comment_likes enable row level security;
 
