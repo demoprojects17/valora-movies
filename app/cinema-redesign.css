@@ -5353,8 +5353,36 @@ html[data-theme="bright"] .p-stat-icon svg {
 }
 
 html[data-theme="bright"] .p-avatar,
-html[data-theme="bright"] .auth-avatar {
+html[data-theme="bright"] .auth-avatar,
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-avatar,
+html[data-theme="bright"] .app .settings-profile .c-avatar,
+html[data-theme="bright"] .app .settings-profile .p-avatar {
   background: linear-gradient(135deg, #f3e6c4, #fbf5e4) !important;
+  border-color: rgba(180, 140, 50, 0.55) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover {
+  border-color: rgba(180, 140, 50, 0.28) !important;
+  background: #f5eedd !important;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover .profile-art {
+  background:
+    radial-gradient(68% 120% at 22% 0%, rgba(198, 160, 74, 0.3) 0%, transparent 74%),
+    radial-gradient(58% 100% at 82% 100%, rgba(180, 140, 50, 0.22) 0%, transparent 72%),
+    linear-gradient(135deg, #fbf6e9 0%, #f3e7cb 52%, #efe0be 100%) !important;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover:has(.profile-art):after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(235, 218, 178, 0.38) 100%
+  ) !important;
+}
+
+html[data-theme="bright"] .app #profileDlg .p-cover:has(.profile-art) .p-cover-caption {
   color: #7c5c17 !important;
 }
 
