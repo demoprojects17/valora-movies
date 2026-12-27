@@ -480,20 +480,6 @@ export default function CabinetProfile({
               </section>
             </div>
           </div>
-          <div className="p-account-footer">
-            <p>
-              {w("Your collection is personal.", "შენი კოლექცია პერსონალურია.")}
-            </p>
-            <button
-              id="profLogoutBtn"
-              disabled={!user}
-              className="profile-button p-logout"
-              onClick={onLogout}
-            >
-              {w("Log out", "ანგარიშიდან გამოსვლა")}
-              <Icon name="arrow" size={14} />
-            </button>
-          </div>
         </>
       )}
       {coverCrop && <AvatarCropper file={coverCrop.file} coverAspect={coverCrop.aspect} lang={lang} onClose={() => setCoverCrop(null)} onSave={async (file, crop) => { setCoverBusy(true); try { return await uploadCover(file, crop); } finally { setCoverBusy(false); } }}/>}
