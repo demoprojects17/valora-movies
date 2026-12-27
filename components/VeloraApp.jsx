@@ -1462,23 +1462,6 @@ export default function VeloraApp({ initialPage = "discover" }) {
               >
                 {t("series")}
               </button>
-              <Link
-                href="/cabinet"
-                className={`cinema-nav-link${
-                  !detailItem &&
-                  modal !== "auth" &&
-                  modal !== "premium" &&
-                  isCabinet
-                    ? " active"
-                    : ""
-                }`}
-                onClick={() => {
-                  setModal(null);
-                  setDetailItem(null);
-                }}
-              >
-                {t("cabinet")}
-              </Link>
               <button
                 type="button"
                 className={`cinema-nav-link cinema-nav-ai${
@@ -1652,6 +1635,25 @@ export default function VeloraApp({ initialPage = "discover" }) {
                       </div>
 
                       <div className="cinema-pm-section">
+                        <Link
+                          href="/cabinet"
+                          role="menuitem"
+                          className={`cinema-pm-row${isCabinet ? " is-current" : ""}`}
+                          onClick={() => {
+                            setProfileMenuOpen(false);
+                            setModal(null);
+                            setDetailItem(null);
+                          }}
+                        >
+                          <span className="cinema-pm-icon-well">
+                            <Icon name="bookmark" size={16} />
+                          </span>
+                          <span className="cinema-pm-row-copy">
+                            <strong>{t("cabinet")}</strong>
+                            <small>{w("Saved titles, ratings & history", "შენახული ფილმები და ისტორია")}</small>
+                          </span>
+                          <Icon name="arrow" size={14} className="cinema-pm-trail" />
+                        </Link>
                         <Link
                           href="/settings"
                           role="menuitem"
