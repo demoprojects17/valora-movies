@@ -261,6 +261,24 @@ export default function ReleaseHome({
     genreTrack = useRef(null);
   const stripDrag = useDragScroll(stripTrack);
   const genreDrag = useDragScroll(genreTrack);
+  const [canScrollGenres, setCanScrollGenres] = useState(false);
+
+  useEffect(() => {
+    const el = genreTrack.current;
+    if (!el) return;
+    const measure = () => {
+      setCanScrollGenres(el.scrollWidth > el.clientWidth + 4);
+    };
+    measure();
+    const ro =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    window.addEventListener("resize", measure, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [category, lang]);
   const heroItems = useMemo(() => features.slice(0, 14), [features]);
 
   useEffect(() => {
@@ -814,14 +832,16 @@ export default function ReleaseHome({
                 );
               })}
             </div>
-            <button
-              type="button"
-              className="r-genre-next"
-              aria-label={w("Scroll genres", "ჟანრების გადაწევა")}
-              onClick={scrollGenresRight}
-            >
-              <Icon name="arrow" size={16} />
-            </button>
+            {canScrollGenres && (
+              <button
+                type="button"
+                className="r-genre-next"
+                aria-label={w("Scroll genres", "ჟანრების გადაწევა")}
+                onClick={scrollGenresRight}
+              >
+                <Icon name="arrow" size={16} />
+              </button>
+            )}
           </div>
         </section>
       )}
