@@ -984,7 +984,7 @@ export default function ReleaseHome({
               key={`${mood}-${section.id}`}
               title={section.title}
               lang={lang}
-              scroll={!category}
+              scroll={!category && mood === "all"}
             >
               {section.list.map((item) => {
                 const score = item.rating || item.tmdbRating;
