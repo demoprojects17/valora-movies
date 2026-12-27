@@ -2600,14 +2600,14 @@ html[data-theme="bright"] .title-details.title-details-page .td-thread-empty {
 
 /* Bright mode for Title Details Full Page */
 html[data-theme="bright"] .title-details.title-details-page {
-  background: #f6f7f9;
-  color: #111827;
+  background: #f7f7f5 !important;
+  color: #111827 !important;
 }
 
 html[data-theme="bright"] .title-details.title-details-page .td-cover-shade {
   background:
-    linear-gradient(180deg, rgba(7, 8, 11, 0.58) 0%, rgba(7, 8, 11, 0.18) 38%, rgba(246, 247, 249, 0.85) 84%, #f6f7f9 100%),
-    linear-gradient(90deg, rgba(7, 8, 11, 0.72) 0%, rgba(7, 8, 11, 0.26) 55%, transparent 100%);
+    linear-gradient(180deg, rgba(7, 8, 11, 0.56) 0%, rgba(7, 8, 11, 0.22) 42%, rgba(247, 247, 245, 0.86) 86%, #f7f7f5 100%),
+    linear-gradient(90deg, rgba(7, 8, 11, 0.72) 0%, rgba(7, 8, 11, 0.26) 55%, transparent 100%) !important;
 }
 
 html[data-theme="bright"] .title-details.title-details-page .td-columns {
