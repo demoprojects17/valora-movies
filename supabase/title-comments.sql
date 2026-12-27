@@ -34,6 +34,7 @@ create or replace function public.sync_title_comment_likes_count()
 returns trigger
 language plpgsql
 security definer
+set search_path = public
 as $$
 begin
   if (tg_op = 'INSERT') then
@@ -72,7 +73,7 @@ create policy "RateIO comments authenticated insert"
   on public.title_comments
   for insert
   to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check ((select auth.uid()) = user_id and likes_count = 0);
 
 create policy "RateIO comments owner or admin delete"
   on public.title_comments

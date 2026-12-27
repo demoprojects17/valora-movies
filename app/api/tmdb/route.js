@@ -1,5 +1,14 @@
+import { checkRateLimit } from "../../../lib/security.js";
+
 // The shared TMDB credential stays on the server.
 export async function GET(request) {
+  const rate = checkRateLimit(request, { key: "tmdb", limit: 90, windowMs: 60_000 });
+  if (!rate.allowed) {
+    return Response.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } },
+    );
+  }
   const input = new URL(request.url).searchParams;
   const path = input.get("path") || "";
   if (

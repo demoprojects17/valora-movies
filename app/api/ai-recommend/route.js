@@ -1,6 +1,25 @@
 import { recommendForCollection } from "../../../lib/aiRecommend.js";
+import {
+  checkRateLimit,
+  isPayloadTooLarge,
+  isSameOrigin,
+} from "../../../lib/security.js";
 
 export async function POST(request) {
+  if (!isSameOrigin(request)) {
+    return Response.json({ error: "forbidden_origin" }, { status: 403 });
+  }
+  if (isPayloadTooLarge(request, 96_000)) {
+    return Response.json({ error: "payload_too_large" }, { status: 413 });
+  }
+  const rate = checkRateLimit(request, { key: "ai-recommend", limit: 12, windowMs: 60_000 });
+  if (!rate.allowed) {
+    return Response.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } },
+    );
+  }
+
   const tmdbKey = process.env.TMDB_ACCESS_TOKEN || process.env.TMDB_API_KEY;
   if (!tmdbKey) {
     return Response.json({ error: "catalog_unavailable" }, { status: 503 });
@@ -45,7 +64,7 @@ export async function POST(request) {
       tmdbKey,
       geminiKey,
     });
-    return Response.json(result);
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ error: "recommendation_failed" }, { status: 503 });
   }

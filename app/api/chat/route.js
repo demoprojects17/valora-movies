@@ -5,6 +5,11 @@ import {
   getQuickFaqs,
   matchFaq,
 } from "../../../lib/chatbotFaq.js";
+import {
+  checkRateLimit,
+  isPayloadTooLarge,
+  isSameOrigin,
+} from "../../../lib/security.js";
 
 const SYSTEM_PROMPT = `You are the friendly, concise built-in AI helper inside RateIO (a movies, anime, and TV series tracking & rating web app created by Demuri Gegia).
 
@@ -88,6 +93,20 @@ async function callGemini({ message, history, lang, apiKey }) {
 }
 
 export async function POST(request) {
+  if (!isSameOrigin(request)) {
+    return Response.json({ error: "forbidden_origin" }, { status: 403 });
+  }
+  if (isPayloadTooLarge(request, 16_384)) {
+    return Response.json({ error: "payload_too_large" }, { status: 413 });
+  }
+  const rate = checkRateLimit(request, { key: "chat", limit: 20, windowMs: 60_000 });
+  if (!rate.allowed) {
+    return Response.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } },
+    );
+  }
+
   let body;
   try {
     body = await request.json();
@@ -114,13 +133,16 @@ export async function POST(request) {
     });
 
     if (aiReply) {
-      return Response.json({
-        reply: aiReply,
-        lang,
-        source: "ai",
-        actions: matched?.actions || [],
-        followUpIds: matched?.followUps || [],
-      });
+      return Response.json(
+        {
+          reply: aiReply,
+          lang,
+          source: "ai",
+          actions: matched?.actions || [],
+          followUpIds: matched?.followUps || [],
+        },
+        { headers: { "Cache-Control": "no-store" } },
+      );
     }
   }
 
