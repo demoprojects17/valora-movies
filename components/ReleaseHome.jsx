@@ -54,14 +54,42 @@ export default function ReleaseHome({
       ),
     [startIndex, lang],
   );
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [homeTrending, setHomeTrending] = useState([]);
+
+  const shuffleWithSeed = (list, seed) => {
+    if (!seed || list.length <= 1) return list;
+    const out = [...list];
+    let state = seed >>> 0;
+    for (let i = out.length - 1; i > 0; i--) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = state % (i + 1);
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  };
+
   const localizedCatalog = useMemo(
     () => releaseCatalog.map((item) => localizeRelease(item, lang)),
     [lang],
   );
-  const localizedTrending = useMemo(
-    () => trendingReleases.map((item) => localizeRelease(item, lang)),
-    [lang],
-  );
+  const localizedTrending = useMemo(() => {
+    const base = trendingReleases.map((item) => localizeRelease(item, lang));
+    const live = homeTrending
+      .filter((item) => item && (item.backdrop || item.poster))
+      .map((item) => localizeRelease(item, lang));
+    const combined = [];
+    const seen = new Set();
+    for (const item of [...live, ...base]) {
+      const k = (item.title || "").toLowerCase();
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      combined.push(item);
+    }
+    return shuffleWithSeed(combined, shuffleSeed);
+  }, [lang, homeTrending, shuffleSeed]);
   const [mood, setMood] = useState("all");
   useEffect(() => {
     setMood("all");
@@ -164,18 +192,28 @@ export default function ReleaseHome({
   useEffect(() => {
     if (homeExtrasLoaded.current) return;
     homeExtrasLoaded.current = true;
+    const seed = Math.floor(Math.random() * 0x7fffffff) + 1;
+    setShuffleSeed(seed);
+    const randPage = (max = 5) => Math.floor(Math.random() * max) + 1;
+    const movieP1 = randPage(5);
+    const movieP2 = (movieP1 % 5) + 1;
     let cancelled = false;
     Promise.allSettled([
-      discoverCatalogPage("movies", undefined, 1),
-      discoverCatalogPage("movies", undefined, 2),
-      discoverCatalogPage("anime", undefined, 1),
-      discoverCatalogPage("series", undefined, 1),
+      discoverCatalogPage("movies", undefined, movieP1),
+      discoverCatalogPage("movies", undefined, movieP2),
+      discoverCatalogPage("anime", undefined, randPage(4)),
+      discoverCatalogPage("series", undefined, randPage(4)),
+      discoverCatalogPage("trending", undefined, randPage(3)),
     ]).then((results) => {
       if (cancelled) return;
-      const items = results.flatMap((r) =>
+      const [m1, m2, an, sr, tr] = results;
+      const items = [m1, m2, an, sr].flatMap((r) =>
         r.status === "fulfilled" ? r.value.items : [],
       );
       if (items.length) setHomeExtras(items);
+      if (tr && tr.status === "fulfilled" && tr.value.items.length) {
+        setHomeTrending(tr.value.items);
+      }
     });
     return () => {
       cancelled = true;
@@ -249,8 +287,22 @@ export default function ReleaseHome({
     const extraLocalized = (isLiveCategory ? catResults : homeExtras).map(
       (item) => localizeRelease(item, lang),
     );
-    return dedupeReleases([...localizedCatalog, ...extraLocalized]);
-  }, [mood, isLiveCategory, localizedCatalog, homeExtras, catResults, moodResults, lang]);
+    const merged = dedupeReleases(
+      isLiveCategory
+        ? [...localizedCatalog, ...extraLocalized]
+        : [...extraLocalized, ...localizedCatalog],
+    ).filter((item) => Boolean(item.poster));
+    return isLiveCategory ? merged : shuffleWithSeed(merged, shuffleSeed ^ 0x5f3759df);
+  }, [
+    mood,
+    isLiveCategory,
+    localizedCatalog,
+    homeExtras,
+    catResults,
+    moodResults,
+    lang,
+    shuffleSeed,
+  ]);
   const watching = items
     .filter(
       (i) => i.status === "watching" && ["Series", "Anime"].includes(i.kind),
@@ -723,7 +775,7 @@ export default function ReleaseHome({
             {localizedTrending.map((item) => (
               <article className="r-trend-card" key={item.id}>
                 <img
-                  src={item.backdrop || item.poster}
+                  src={upgradeTmdbImage(item.backdrop || item.poster, "w780")}
                   alt={item.title}
                   loading="lazy"
                 />
@@ -1029,7 +1081,7 @@ export default function ReleaseHome({
                   <article className="r-card" key={item.id}>
                     <div className="r-card-image">
                       <img
-                        src={upgradeTmdbImage(item.poster, "original")}
+                        src={upgradeTmdbImage(item.poster, "w500")}
                         alt={item.title}
                         loading="lazy"
                       />
