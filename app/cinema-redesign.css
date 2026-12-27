@@ -5473,6 +5473,52 @@ html[data-theme="bright"] .p-panel .p-sync-button:hover {
   color: #ffffff !important;
 }
 
+html[data-theme="bright"] .ai-home-strip {
+  background:
+    radial-gradient(65% 140% at 8% 50%, rgba(198, 160, 74, 0.16) 0%, transparent 72%),
+    linear-gradient(120deg, #fffdfa 0%, #f7f0e1 100%) !important;
+  border-color: rgba(180, 140, 50, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="bright"] .ai-home-strip-icon {
+  background: linear-gradient(145deg, #f3e4bd 0%, #e7cf93 100%) !important;
+  border-color: rgba(180, 140, 50, 0.45) !important;
+  color: #6b4e11 !important;
+}
+
+html[data-theme="bright"] .ai-home-strip-icon svg {
+  color: #6b4e11 !important;
+}
+
+html[data-theme="bright"] .ai-home-strip-top strong {
+  color: #111827 !important;
+}
+
+html[data-theme="bright"] .ai-home-strip-copy p {
+  color: #5b5850 !important;
+}
+
+html[data-theme="bright"] .app .p-badge.p-profile-edit-btn,
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-profile-edit-btn {
+  background: #fbf7ec !important;
+  border-color: rgba(180, 140, 50, 0.42) !important;
+  color: #7c5c17 !important;
+}
+
+html[data-theme="bright"] .app .p-badge.p-profile-edit-btn svg,
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-profile-edit-btn svg,
+html[data-theme="bright"] .app .profile-cover-change svg {
+  color: #9e7824 !important;
+}
+
+html[data-theme="bright"] .app .p-badge.p-profile-edit-btn:hover,
+html[data-theme="bright"] .app #profileDlg:not(.settings-profile) .p-profile-edit-btn:hover {
+  background: rgba(180, 140, 50, 0.16) !important;
+  border-color: #b48c32 !important;
+  color: #6b4e11 !important;
+}
+
 /* Premium & AI Taste Recommender — Light Mode Cinema Gold */
 html[data-theme="bright"] .p-premium-badge,
 html[data-theme="bright"] .ai-premium-pill {
