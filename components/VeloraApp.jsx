@@ -513,7 +513,8 @@ export default function VeloraApp({ initialPage = "discover" }) {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("velora.theme", next);
+      localStorage.setItem("rateio.theme", next);
+      localStorage.removeItem("velora.theme");
     } catch {}
   }
   const themeButton = (

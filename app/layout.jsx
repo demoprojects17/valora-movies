@@ -80,7 +80,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#06100c",
+  themeColor: "#07080b",
 };
 
 const SITE_SCHEMA = JSON.stringify({
@@ -133,7 +133,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             // Netlify injects a hosting comment surrounded by text nodes into
             // <head>. Remove only that injected whitespace before hydration.
-            __html: `(function(){for(var n of Array.from(document.head.childNodes)){if(n.nodeType===8&&n.textContent.includes('This site is hosted on Netlify.')){for(var s of [n.previousSibling,n.nextSibling]){if(s&&s.nodeType===3&&!s.textContent.trim())s.remove()}n.remove()}}try{var t=localStorage.getItem('velora.theme');document.documentElement.dataset.theme=t==='bright'?'bright':'night'}catch{}})()`,
+            __html: `(function(){try{if(location.hostname==='velora.demurigegia0.workers.dev'){location.replace('https://rateio.demurigegia0.workers.dev'+location.pathname+location.search+location.hash);return}}catch{}for(var n of Array.from(document.head.childNodes)){if(n.nodeType===8&&n.textContent.includes('This site is hosted on Netlify.')){for(var s of [n.previousSibling,n.nextSibling]){if(s&&s.nodeType===3&&!s.textContent.trim())s.remove()}n.remove()}}try{var t=localStorage.getItem('rateio.theme')||localStorage.getItem('velora.theme');document.documentElement.dataset.theme=t==='bright'?'bright':'night'}catch{}})()`,
           }}
         />
       </head>
