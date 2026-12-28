@@ -140,6 +140,11 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <SupportChatbot />
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ac0dc3d88d024c65973aa27f7665bb96"}'
+        />
       </body>
     </html>
   );
